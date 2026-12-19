@@ -6,4 +6,4 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "hamburguei"
-database_id = "a-preencher-no-deploy"   # npx wrangler d1 create hamburguei → copiar o id aqui
+database_id = "944e30d9-f156-4afa-b30f-a9487657ce5d"
