@@ -1,0 +1,9 @@
+# Cloudflare Pages do Hamburguei: a página estática em public/ e a função da lista em functions/.
+name = "hamburguei"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hamburguei"
+database_id = "a-preencher-no-deploy"   # npx wrangler d1 create hamburguei → copiar o id aqui

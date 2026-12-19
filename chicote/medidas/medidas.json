@@ -1,0 +1,13 @@
+{
+  "publico": "geral",
+  "aparelho": "medio",
+  "base": 17,
+  "razao": 1.25,
+  "minimo": 13,
+  "alvo": 44,
+  "contraste": 4.5,
+  "pesoKB": 1200,
+  "jsKB": 250,
+  "tituloCel": 33,
+  "tituloDesk": 51
+}
