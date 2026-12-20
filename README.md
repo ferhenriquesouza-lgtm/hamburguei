@@ -2,12 +2,13 @@
 
 Feita com a /chicote em 2026-12-19, na marca do Hamburguei (`../marca/`).
 
-**No ar desde 2026-12-19** em https://hamburguei.pages.dev (Cloudflare Pages, conta ferhenriquesouza@gmail.com,
+**No ar desde 2026-12-19** em https://hamburguei.com.br (e www; o endereço definitivo abriu às 21h34) e em
+https://hamburguei.pages.dev (Cloudflare Pages, conta ferhenriquesouza@gmail.com,
 projeto `hamburguei`, ligado ao repositório GitHub `ferhenriquesouza-lgtm/hamburguei`, branch `main`, saída
 `public`). Banco D1 `hamburguei` (id no `wrangler.toml`) com a tabela `lista`; segredo `SAL` gravado no
-projeto. Domínios `hamburguei.com.br` e `www` já ligados ao projeto; valem quando os servidores DNS do
-domínio, no Registro.br, forem `leland.ns.cloudflare.com` e `macy.ns.cloudflare.com` (troca pedida em
-2026-12-19). Esta pasta é um repositório git próprio (nasceu em 2026-12-19); o push usa a chave
+projeto. Domínios `hamburguei.com.br` e `www` ligados ao projeto: no Registro.br, os servidores DNS são
+`leland.ns.cloudflare.com` e `macy.ns.cloudflare.com`, e a zona na Cloudflare tem os dois registros
+CNAME, `@` e `www` → `hamburguei.pages.dev`. Esta pasta é um repositório git próprio (nasceu em 2026-12-19); o push usa a chave
 `GITHUB_PAT_HAMBURGUEI` do chaves.env do Fernando (`GIT_ASKPASS`, nunca na URL do remote).
 
 ## O que tem aqui
@@ -40,7 +41,10 @@ node ../../../.claude/skills/chicote/scripts/chicotada.mjs http://127.0.0.1:8765
    segredo `SAL` com `wrangler pages secret put SAL --project-name hamburguei`.
 4. Domínio: zona `hamburguei.com.br` criada na Cloudflare (plano grátis) e os domínios `hamburguei.com.br`
    e `www` ligados ao projeto pela API; no Registro.br, os servidores DNS passam a ser
-   `leland.ns.cloudflare.com` e `macy.ns.cloudflare.com`.
+   `leland.ns.cloudflare.com` e `macy.ns.cloudflare.com`. Ligar pela API não cria os registros DNS
+   (pelo painel do projeto, em Custom domains, eles nascem sozinhos), e o login do wrangler não edita
+   DNS: os dois CNAME (`@` e `www` → `hamburguei.pages.dev`, proxy ligado) se criam no painel da zona,
+   em DNS › Records.
 5. Conferido em 2026-12-19: página no ar em hamburguei.pages.dev, formulário gravando no D1 (linha de
    teste criada e apagada).
 
