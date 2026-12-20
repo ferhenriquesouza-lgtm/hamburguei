@@ -1,0 +1,67 @@
+/* Hamburguei · admin da lista de espera. Usa os tokens e os componentes do site.css (a marca); aqui só o
+   arranjo desta tela. Regras e porquês no DESIGN.md. */
+:root {
+  color-scheme: light; /* a marca é papel claro: o modo escuro do celular não inverte a tela */
+  --t-detalhe: 15px;   /* fora da escala de propósito: o mínimo de leitura (15) pra cidade, telefone e data, que o Fernando lê no celular */
+  --neutro-8: rgb(28 43 74 / .08); /* marinho a 8%: o neutro das etiquetas no manual da marca */
+  --pilula: 999px;     /* raio da família pílula (filtros) */
+}
+
+.admin { padding: var(--e4) var(--margem) var(--e8); min-height: 70vh; }
+.admin h1 { font-size: clamp(var(--t3), 1.4vw + 22px, var(--t4)); line-height: 1.08; }
+.admin h2 { font-size: var(--t1); }
+.sub { color: var(--texto-suave); font-size: var(--t-detalhe); margin-top: var(--e1); }
+.estado { color: var(--texto-suave); }
+
+/* cabeçalho: marca à esquerda, Sair à direita (Atualizar mora junto da hora, na tela) */
+.topo .marca svg { flex-shrink: 0; }
+.controles { display: flex; gap: var(--e1); }
+.controles[hidden] { display: none; }
+
+/* entrar: uma coluna estreita, o campo e o botão */
+.entrar { max-width: 420px; margin: var(--e4) auto var(--e6); }
+.entrar form { display: grid; gap: var(--e2); margin-top: var(--e4); }
+.entrar .botao { width: 100%; }
+.botao-texto { justify-self: start; min-height: var(--alvo); padding: 0; border: 0; background: none; color: var(--marinho); font: 700 var(--tm1)/1 var(--fonte-texto); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cabeca .sub { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--e2); }
+
+/* a lista: placar e cidades ao lado (4), o livro de chegada no meio (8) */
+.grade { display: grid; gap: var(--e5); margin-top: var(--e4); }
+.placar .numero { font: 800 var(--t6)/1 var(--fonte-titulo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.placar .rotulo { font-weight: 700; margin-top: var(--e1); }
+.placar .quebra { color: var(--texto-suave); }
+.placar .botao { width: 100%; margin-top: var(--e3); }
+.cidades { margin-top: var(--e5); }
+.cidades ol { list-style: none; margin: var(--e2) 0 0; padding: 0; }
+.cidades li { display: flex; justify-content: space-between; gap: var(--e2); padding: var(--e1) 0; border-bottom: 1px solid var(--borda); }
+.cidades li .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cidades .nenhuma { color: var(--texto-suave); border-bottom: 0; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: var(--e1); margin-top: var(--e2); }
+.filtro { min-height: var(--alvo); padding: 0 var(--e2); border-radius: var(--pilula); border: 1px solid var(--borda); background: transparent; color: var(--marinho); font: 700 var(--tm1)/1 var(--fonte-texto); cursor: pointer; transition: background-color var(--dur-curta) var(--curva), color var(--dur-curta) var(--curva); }
+.filtro[aria-pressed="true"] { background: var(--marinho); border-color: var(--marinho); color: var(--papel); }
+.filtro .n { font-variant-numeric: tabular-nums; }
+
+/* livro de chegada: uma linha por cadastro, o mais novo em cima (lista é lista: sem cartão) */
+.registros { list-style: none; margin: var(--e3) 0 0; padding: 0; border-top: 1px solid var(--borda); }
+/* no celular o nº sobe pra cima do nome e o meio ganha a largura do telefone; a partir de 600px vira coluna */
+.registro { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "n acao" "meio acao"; align-items: center; gap: 2px var(--e2); padding: var(--e2) 0; border-bottom: 1px solid var(--borda); }
+.registro .n { grid-area: n; font-size: var(--tm1); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.registro > div { grid-area: meio; min-width: 0; }
+.registro > .botao { grid-area: acao; }
+@media (min-width: 600px) {
+  .registro { grid-template-columns: 5ch 1fr auto; grid-template-areas: "n meio acao"; row-gap: var(--e1); }
+}
+.registro .quem { font-weight: 700; overflow-wrap: anywhere; }
+.registro .onde { font-size: var(--t-detalhe); color: var(--texto-suave); overflow-wrap: anywhere; }
+.registro .onde a { color: inherit; }
+.registro .inteiro { white-space: nowrap; }
+.tipo { display: inline-block; margin-left: var(--e1); padding: 2px var(--e1); border-radius: var(--canto-etiqueta); background: var(--neutro-8); font: 700 var(--tm2)/1.4 var(--fonte-texto); vertical-align: 2px; }
+.vazio, .falha p { color: var(--texto-suave); margin-top: var(--e3); }
+.falha .botao { margin-top: var(--e2); }
+
+@media (min-width: 900px) {
+  .admin { padding: var(--e6) var(--e6) var(--e10); }
+  .grade { grid-template-columns: 4fr 8fr; gap: var(--e8); align-items: start; margin-top: var(--e6); }
+  .lado { position: sticky; top: var(--e3); }
+}

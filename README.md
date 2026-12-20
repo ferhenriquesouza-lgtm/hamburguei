@@ -53,6 +53,22 @@ Editou → `git add` + `commit` + `push` (com `GIT_ASKPASS` apontando pra um scr
 `ferhenriquesouza-lgtm` e a chave `GITHUB_PAT_HAMBURGUEI`). O Cloudflare publica sozinho em 1 a 3 min.
 Mudança não commitada não vai pro ar.
 
+## Admin da lista (hamburguei.com.br/admin)
+Feito em 2026-12-20, só pro Fernando: total de cadastros (pessoas e hamburguerias), de onde vêm, a lista
+em ordem de chegada com o botão de chamar no WhatsApp e a planilha (CSV com `;`, abre no Excel).
+- Tela em `public/admin/` (regras de design no `DESIGN.md`); a parte de dentro em
+  `functions/api/admin/[[rota]].js` (`entrar`, `sair`, `lista`, `planilha`).
+- Senha: segredo `ADMIN_SENHA` do projeto Pages, gravado a partir da chave `HAMBURGUEI_ADMIN_SENHA` do
+  chaves.env do Fernando (ele escolheu pelo cartão da Ratoeira). Sem o segredo, o admin fica desligado.
+- Trocar a senha: o Fernando grava a nova pelo cartão (`pedir_chave`), depois
+  `printf '%s' "$(ratoeira-chave HAMBURGUEI_ADMIN_SENHA)" | wrangler pages secret put ADMIN_SENHA --project-name hamburguei`
+  (o `printf` tira a quebra de linha) e um push pra publicar. Trocar a senha derruba as sessões abertas.
+- Sessão de 30 dias num cookie assinado, só em `/api/admin`. Freio: 5 senhas erradas por endereço em
+  15 min (ou 50 no total) travam por 15 min; tabela `admin_tentativas` (migração `0002`).
+- Página fora do Google e sem cache (`public/_headers`). Nada do formulário vira HTML na tela, e a
+  planilha neutraliza célula que pareça fórmula.
+
 ## Ler a lista
+Pelo admin, ou por comando:
 `npx wrangler d1 execute hamburguei --remote --command "SELECT tipo, whatsapp, cidade, casa, criado_em FROM lista ORDER BY id DESC"`.
 Pedido pra sair da lista: apagar a linha pelo WhatsApp (`DELETE FROM lista WHERE whatsapp = '...'`).
