@@ -17,10 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1C2B4A">
 <link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fontes/baloo-2-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="css/fontes.css">
 <link rel="stylesheet" href="css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Hamburguei","url":"https://hamburguei.com.br/","description":"O passaporte do hambúrguer: cada hamburgueria visitada vira um carimbo.","inLanguage":"pt-BR"}
@@ -30,21 +28,21 @@
 
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Hamburguei, início"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg><span>Hamburguei</span></a>
-  <a class="botao secundario pequeno" href="#lista" data-cta="topo">Entrar na lista</a>
+  <a class="botao secundario pequeno" href="#lista" data-cta="topo">Entra na lista</a>
 </header>
 
 <main id="inicio">
 
   <!-- 1 · a capa e a página de dados -->
-  <section class="painel hero" id="lista" aria-labelledby="titulo">
+  <section class="painel hero" aria-labelledby="titulo">
     <div class="miolo hero-grade">
       <div class="hero-texto">
         <div class="hero-capa">
           <svg class="hero-brasao" viewBox="0 0 24 24" aria-hidden="true" width="150" height="150"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
           <h1 id="titulo">Cada hamburgueria visitada vira um carimbo.</h1>
-          <p class="apoio">O passaporte do hambúrguer está chegando. Entra na lista e ganha o carimbo nº&nbsp;1, de fundador.</p>
+          <p class="apoio">O guia está chegando. Entra na lista e ganha o carimbo nº&nbsp;1, de fundador.</p>
         </div>
-        <form class="lista dados" data-tipo="visitante" action="/api/lista" method="post" novalidate>
+        <form id="lista" class="lista dados" data-tipo="visitante" action="/api/lista" method="post" novalidate>
           <div class="campos">
             <label class="campo"><span>Seu WhatsApp</span><input id="zap1" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(18) 99999-9999" required></label>
             <label class="campo"><span>Sua cidade</span><input id="cidade1" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" required></label>

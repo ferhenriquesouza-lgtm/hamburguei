@@ -113,45 +113,144 @@ form .botao { width: 100%; }
 .num-pag::before, .capa-nome::before, .capa-titulo::before { content: attr(data-t); } /* texto de enfeite: fora da contagem de palavras e do leitor de tela */
 
 /* 1 · a capa e a página de dados */
-.painel.hero { background-color: var(--papel); background-image: radial-gradient(60% 60% at 85% 10%, rgb(217 164 65 / .16), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); overflow: visible; z-index: 2; padding: 0 0 var(--e6); }
+.painel.hero {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--e5);
+  background-color: var(--papel);
+  background-image: radial-gradient(60% 60% at 85% 10%, rgb(217 164 65 / .16), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px);
+}
 .hero-grade { display: grid; }
-/* no celular a capa é o fundo do topo: o título mora nela e a página de dados sai de baixo dela (costura) */
-.hero-capa { position: relative; overflow: hidden; margin: 0 calc(-1 * var(--margem)); padding: var(--e5) var(--margem) var(--e8); border-radius: var(--canto-painel) var(--canto-painel) 0 0; color: var(--papel); background-color: var(--marinho); background-image: radial-gradient(80% 70% at 100% 0%, rgb(217 164 65 / .18), transparent 70%), var(--fio-capa); background-size: auto, cover; }
-.hero-capa h1, .hero-capa .apoio { position: relative; z-index: 1; }
+.hero-texto { min-width: 0; }
+.hero-capa {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--margem));
+  padding: var(--e4) var(--margem) var(--e8);
+  color: var(--papel);
+  background-color: var(--marinho);
+}
+.hero-capa::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--fio-capa) right top / cover;
+  opacity: .28;
+}
 .hero-capa .apoio { color: var(--texto-claro); margin-top: var(--e2); max-width: 34ch; }
-.hero-brasao { position: absolute; right: -26px; top: 22px; width: 150px; height: 150px; color: var(--dourado); opacity: .35; transform: rotate(-8deg); }
-.dados { --pad: 20px; position: relative; z-index: 2; margin-top: calc(-1 * var(--e5)); padding: 20px var(--pad) 0; background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-cartao); box-shadow: var(--sombra-3); overflow: hidden; }
-.dados .campos { display: grid; gap: var(--e2); }
-.passaporte { position: relative; height: 330px; margin-top: var(--e4); perspective: 1600px; } /* a capa abre em 3D a partir da lombada */
-.passaporte-capa { display: none; }
-.pagina-dentro { position: absolute; left: 50%; top: 10px; width: 300px; height: 300px; margin-left: -150px; transform: rotate(3deg); background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: 10px var(--canto-pagina) var(--canto-pagina) 10px; box-shadow: var(--sombra-3); overflow: hidden; }
-.pagina-dentro .carimbo { position: absolute; width: 150px; mix-blend-mode: multiply; transform: rotate(var(--giro)); }
-.pagina-dentro .c1 { left: 14px; top: 16px; --giro: -10deg; }
-.pagina-dentro .c2 { right: 10px; top: 70px; --giro: 8deg; }
-.pagina-dentro .c3 { left: 70px; bottom: 6px; width: 130px; --giro: -4deg; }
-.pagina-dentro .num-pag { right: 18px; }
+.hero-brasao {
+  position: absolute;
+  z-index: -1;
+  right: -18px;
+  top: 18px;
+  width: 136px;
+  height: 136px;
+  color: var(--dourado);
+  opacity: .16;
+}
+.dados {
+  --pad: clamp(16px, 4.5vw, 24px);
+  position: relative;
+  margin-top: calc(-1 * var(--e5));
+  padding: var(--e2) var(--pad) 0;
+  scroll-margin-top: var(--e2);
+  background-color: var(--folha);
+  background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px);
+  border-radius: var(--canto-cartao);
+  box-shadow: var(--sombra-2);
+  overflow: hidden;
+}
+.dados .campos { display: grid; gap: 12px; }
+.dados input::placeholder { color: var(--texto-suave); }
+.dados .tarja { margin-top: 4px; padding-block: 10px; font-size: clamp(12px, 3.25vw, 16px); }
+
+.passaporte {
+  position: relative;
+  width: min(100%, 410px);
+  margin: var(--e4) auto 0;
+  aspect-ratio: 1.13;
+  perspective: 1600px;
+  container-type: inline-size;
+}
+.passaporte-capa {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2.3cqi;
+  top: 14%;
+  left: 6%;
+  width: 60%;
+  height: 82%;
+  padding-top: 12cqi;
+  border-radius: 8px var(--canto-cartao) var(--canto-cartao) 8px;
+  color: var(--dourado);
+  background: var(--marinho) var(--fio-capa) center / cover;
+  box-shadow: inset 5px 0 0 var(--capa-funda), var(--sombra-capa);
+  transform: rotate(-6deg) rotateY(-16deg);
+  transform-origin: 0 50%;
+}
+.simbolo-ouro { width: 22cqi; height: auto; }
+.capa-nome { font: 800 8.5cqi/1 var(--fonte-titulo); letter-spacing: -0.01em; }
+.capa-titulo { font: 700 3.3cqi/1.2 var(--fonte-texto); }
+.chip {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 8cqi;
+  height: 5cqi;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: 22% auto auto 50%;
+  height: 56%;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.pagina-dentro {
+  position: absolute;
+  top: 5%;
+  right: 7%;
+  width: 65%;
+  height: 88%;
+  border-radius: 10px var(--canto-pagina) var(--canto-pagina) 10px;
+  background: var(--folha) repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px);
+  box-shadow: var(--sombra-2);
+  transform: rotate(6deg);
+  overflow: hidden;
+}
+.pagina-dentro .carimbo {
+  position: absolute;
+  width: 42%;
+  mix-blend-mode: multiply;
+  transform: rotate(var(--giro));
+}
+.pagina-dentro .c1 { right: 5%; top: 8%; --giro: -10deg; }
+.pagina-dentro .c2 { right: 8%; top: 37%; --giro: 8deg; }
+.pagina-dentro .c3 { right: 6%; bottom: 10%; width: 38%; --giro: -4deg; }
+.pagina-dentro .num-pag { right: 5%; bottom: 3%; }
+@media (min-width: 600px) {
+  .dados .campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 900px) {
-  .painel.hero { padding: var(--e10) 0 var(--e10); }
-  .hero-grade { grid-template-columns: 6fr 6fr; align-items: center; gap: var(--e6); }
-  .hero-capa { overflow: visible; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--marinho); }
-  /* porquê: título de capa de revista (nível de referência, 56 a 96px); 4 linhas curtas ao lado do passaporte */
-  .hero-capa h1 { font-size: clamp(56px, 4.2vw + 14px, 76px); line-height: 1; letter-spacing: -0.02em; }
+  .painel.hero { padding: var(--e8) 0; }
+  .hero-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); }
+  .hero-capa { margin: 0; padding: 0; background: none; color: var(--marinho); }
+  .hero-capa::before, .hero-brasao { display: none; }
+  .hero-capa h1 { font-size: clamp(44px, 4.2vw, 58px); line-height: 1.04; text-wrap: balance; }
   .hero-capa .apoio { color: var(--texto-suave); font-size: var(--t1); margin-top: var(--e3); }
-  .hero-brasao { display: none; }
-  .dados { --pad: 28px; margin-top: var(--e5); padding-top: 26px; }
-  .dados .campos { grid-template-columns: 1fr 1fr; }
-  .passaporte { height: 640px; margin-top: 0; }
-  .passaporte-capa { display: grid; position: absolute; z-index: 2; left: 0; top: 56px; width: 370px; height: 510px; transform: rotate(-6deg) rotateY(-16deg); transform-origin: 0 50%; justify-items: center; align-content: start; gap: 14px; padding-top: 92px; border-radius: 16px 22px 22px 16px; color: var(--dourado); background-color: var(--marinho); background-image: var(--fio-capa); background-size: cover; box-shadow: inset 7px 0 0 var(--capa-funda), inset 0 0 0 1px rgb(0 0 0 / .25), var(--sombra-capa); }
-  .simbolo-ouro { width: 140px; height: 140px; filter: drop-shadow(0 1px 0 rgb(0 0 0 / .45)) drop-shadow(0 -1px 0 rgb(255 230 170 / .2)); }
-  .capa-nome { font: 800 48px/1 var(--fonte-titulo); letter-spacing: -0.01em; text-shadow: 0 1px 0 rgb(0 0 0 / .45); }
-  .capa-titulo { font: 700 19px/1.2 var(--fonte-texto); }
-  .chip { position: absolute; left: 50%; bottom: 34px; width: 46px; height: 30px; margin-left: -23px; border: 2px solid var(--dourado); border-radius: 6px; opacity: .85; }
-  .chip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--dourado); border-radius: 50%; }
-  .pagina-dentro { left: auto; right: 0; top: 10px; margin: 0; width: 380px; height: 540px; transform: rotate(6deg); }
-  .pagina-dentro .carimbo { width: 152px; }
-  .pagina-dentro .c1 { left: auto; right: 20px; top: 34px; }
-  .pagina-dentro .c2 { right: 30px; top: 200px; }
-  .pagina-dentro .c3 { left: auto; right: 22px; bottom: 54px; width: 140px; }
+  .dados { --pad: 24px; margin-top: var(--e4); padding-top: var(--e3); }
+  .passaporte { width: 100%; margin: 0; aspect-ratio: 1.04; }
+  .passaporte-capa { padding-top: 15cqi; }
 }
 /* a capa se abre e os carimbos batem um por um quando a página abre */
 @keyframes abrir-capa { from { transform: rotate(-6deg) rotateY(0deg); } to { transform: rotate(-6deg) rotateY(-16deg); } }
