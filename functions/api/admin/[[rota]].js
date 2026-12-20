@@ -73,11 +73,13 @@ function sair(request) {
 
 async function lista(env) {
   const db = env.DB;
-  const [itens, tipos, cidades] = await db.batch([
+  const [itens, tipos, cidades, porDia] = await db.batch([
     db.prepare('SELECT id, tipo, casa, cidade, whatsapp, email, criado_em FROM lista ORDER BY id DESC LIMIT 1000'),
     db.prepare('SELECT tipo, COUNT(*) AS n FROM lista GROUP BY tipo'),
     // cidade escrita de jeitos diferentes ("andradina", "Andradina ") conta junto
     db.prepare('SELECT MIN(trim(cidade)) AS cidade, COUNT(*) AS n FROM lista GROUP BY lower(trim(cidade)) ORDER BY n DESC, cidade LIMIT 12'),
+    // cadastros por dia em Brasília (UTC−3, sem horário de verão desde 2019), últimos 15 dias
+    db.prepare("SELECT date(criado_em, '-3 hours') AS dia, COUNT(*) AS n FROM lista WHERE criado_em >= datetime('now', '-15 days') GROUP BY dia ORDER BY dia"),
   ]);
   const porTipo = { visitante: 0, hamburgueria: 0 };
   for (const t of tipos.results) porTipo[t.tipo] = t.n;
@@ -87,6 +89,7 @@ async function lista(env) {
     visitantes: porTipo.visitante,
     hamburguerias: porTipo.hamburgueria,
     cidades: cidades.results,
+    por_dia: porDia.results,
     itens: itens.results,
     agora: new Date().toISOString(),
   });

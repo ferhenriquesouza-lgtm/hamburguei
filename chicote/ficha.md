@@ -85,3 +85,17 @@ lançamento avisa; cidade dá o ranking e diz onde buscar parceiras.
 - Botão → o botão da marca (Vermelho-carimbo, canto 10 px) com relevo de tinta: brilho fino no topo,
   borda inferior mais escura, sombra quente curta.
 - Formulário → a página de dados do passaporte: campos com rótulo em cima, numa página pautada.
+
+## Versão 2 (2026-12-20): "está muito simples"
+O Fernando pediu pra melhorar tudo ("está muito simples") e aprovou a direção da prancha
+(`../../marca/proposta-visual/`, "está melhorando"). Pedidos dele, um por um, e onde estão:
+- **Visual menos simples, em tudo:** o passaporte inteiro em vez de só o carimbo (capa em 3D com o fio
+  de segurança, página de dados, páginas de visto, painel de embarque, cartão de embarque, contracapa);
+  capítulos e porquês em `composicao.md`. O admin também mudou (`../DESIGN.md`).
+- **A história "Quem acha é quem come"** (pedida em 2026-12-19, aprovada no tom de voz): o capítulo 2,
+  a declaração da marca.
+- **Fotos reais:** pedidas ao Fernando (8 a 12 de hambúrguer de hamburguerias, com permissão, e uma
+  dele pra ficha "Quem faz isso?"); sem elas, a página fica inteira com as peças do produto.
+O que não muda: a frase do hero, os formulários (os 3, com os mesmos campos) e a regra de só publicar
+com 100 e com o ok do Fernando. Mudança de marca que veio junto, a confirmar com ele: a letra do
+carimbo (Barlow Condensed) também na faixa do passaporte e no painel de embarque.

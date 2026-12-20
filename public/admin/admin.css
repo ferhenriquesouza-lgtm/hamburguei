@@ -1,5 +1,6 @@
-/* Hamburguei · admin da lista de espera. Usa os tokens e os componentes do site.css (a marca); aqui só o
-   arranjo desta tela. Regras e porquês no DESIGN.md. */
+/* Hamburguei · admin da lista de espera (versão 2, 2026-12-20): a faixa de capa com o placar dourado e o
+   livro de chegada embaixo. Usa os tokens e os componentes do site.css (a marca); aqui só o arranjo desta
+   tela. Regras e porquês no DESIGN.md. */
 :root {
   color-scheme: light; /* a marca é papel claro: o modo escuro do celular não inverte a tela */
   --t-detalhe: 15px;   /* fora da escala de propósito: o mínimo de leitura (15) pra cidade, telefone e data, que o Fernando lê no celular */
@@ -7,61 +8,98 @@
   --pilula: 999px;     /* raio da família pílula (filtros) */
 }
 
-.admin { padding: var(--e4) var(--margem) var(--e8); min-height: 70vh; }
-.admin h1 { font-size: clamp(var(--t3), 1.4vw + 22px, var(--t4)); line-height: 1.08; }
-.admin h2 { font-size: var(--t1); }
-.sub { color: var(--texto-suave); font-size: var(--t-detalhe); margin-top: var(--e1); }
-.estado { color: var(--texto-suave); }
-
-/* cabeçalho: marca à esquerda, Sair à direita (Atualizar mora junto da hora, na tela) */
-.topo .marca svg { flex-shrink: 0; }
-.controles { display: flex; gap: var(--e1); }
-.controles[hidden] { display: none; }
-
-/* entrar: uma coluna estreita, o campo e o botão */
-.entrar { max-width: 420px; margin: var(--e4) auto var(--e6); }
-.entrar form { display: grid; gap: var(--e2); margin-top: var(--e4); }
-.entrar .botao { width: 100%; }
+.admin { display: grid; gap: 12px; }
+.estado { padding: var(--e4) var(--margem); color: var(--texto-suave); }
 .botao-texto { justify-self: start; min-height: var(--alvo); padding: 0; border: 0; background: none; color: var(--marinho); font: 700 var(--tm1)/1 var(--fonte-texto); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.cabeca .sub { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--e2); }
+.botao-texto.claro { color: var(--papel); }
+.sub { font-size: var(--t-detalhe); margin-top: var(--e1); }
 
-/* a lista: placar e cidades ao lado (4), o livro de chegada no meio (8) */
-.grade { display: grid; gap: var(--e5); margin-top: var(--e4); }
-.placar .numero { font: 800 var(--t6)/1 var(--fonte-titulo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.placar .rotulo { font-weight: 700; margin-top: var(--e1); }
-.placar .quebra { color: var(--texto-suave); }
-.placar .botao { width: 100%; margin-top: var(--e3); }
-.cidades { margin-top: var(--e5); }
-.cidades ol { list-style: none; margin: var(--e2) 0 0; padding: 0; }
-.cidades li { display: flex; justify-content: space-between; gap: var(--e2); padding: var(--e1) 0; border-bottom: 1px solid var(--borda); }
-.cidades li .n { font-weight: 700; font-variant-numeric: tabular-nums; }
-.cidades .nenhuma { color: var(--texto-suave); border-bottom: 0; }
+/* entrar: a capa do passaporte, com a página de dados (o formulário) dentro */
+.entrar { position: relative; width: min(100%, 460px); margin: var(--e4) auto; padding: var(--e6) var(--e3) var(--e3); border-radius: 18px 24px 24px 18px; background-image: radial-gradient(80% 50% at 50% 0%, rgb(217 164 65 / .18), transparent 70%), var(--fio-capa); background-size: auto, cover; box-shadow: inset 7px 0 0 var(--capa-funda), var(--sombra-capa); text-align: center; }
+.entrar-simbolo { width: 72px; height: 72px; margin: 0 auto var(--e3); color: var(--dourado); filter: drop-shadow(0 1px 0 rgb(0 0 0 / .45)); }
+.entrar h1 { font-size: var(--t4); color: var(--papel); }
+.entrar .sub { color: var(--texto-claro); margin: var(--e1) auto 0; max-width: 30ch; }
+.entrar-pagina { --pad: 20px; display: grid; gap: var(--e2); margin-top: var(--e5); padding: var(--e3) var(--pad) 0; text-align: left; background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-cartao); box-shadow: var(--sombra-2); overflow: hidden; color: var(--marinho); }
+.entrar-pagina .botao { width: 100%; }
 
+/* a faixa de capa: título à esquerda, o placar dourado à direita */
+.faixa { border-radius: var(--canto-painel); padding: var(--e3) var(--margem) var(--e5); }
+.faixa-topo { display: flex; justify-content: space-between; align-items: center; gap: var(--e2); }
+.marca-capa { display: inline-flex; align-items: center; gap: 8px; min-height: var(--alvo); color: var(--papel); text-decoration: none; font: 800 24px/1 var(--fonte-titulo); letter-spacing: -0.01em; }
+.marca-capa svg { color: var(--dourado); flex-shrink: 0; }
+.faixa-miolo { display: grid; gap: var(--e4); margin-top: var(--e5); }
+.faixa h1 { font-size: clamp(var(--t3), 2.4vw + 18px, 64px); line-height: 1.02; color: var(--papel); }
+.faixa .sub { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--e2); color: var(--texto-claro); }
+.placar .numero { font: 800 clamp(88px, 9vw, 150px)/.9 var(--fonte-titulo); letter-spacing: -0.03em; color: var(--dourado); font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgb(0 0 0 / .25); }
+.placar .rotulo { font: 800 var(--t2)/1 var(--fonte-titulo); color: var(--papel); margin-top: var(--e1); }
+.placar .quebra { color: var(--texto-claro); margin-top: 6px; }
+
+/* o corpo: a página pautada, com o gráfico e o livro de chegada (8) e as cidades (4) */
+.corpo { border-radius: var(--canto-painel); padding: var(--e5) var(--margem) var(--e8); display: grid; gap: var(--e6); }
+.corpo h2 { font-size: var(--t1); }
+.nota { font-size: var(--t-detalhe); color: var(--texto-suave); margin-top: 4px; }
+
+/* gráfico: uma série (marinho), hoje em vermelho com o rótulo "hoje" (nunca só cor); número só em hoje e no maior dia */
+.grafico { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; align-items: end; height: 190px; margin-top: var(--e3); padding-top: 26px; border-bottom: 2px solid var(--marinho); }
+.dia { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; outline-offset: 2px; }
+.dia .barra { display: block; width: min(100%, 34px); min-height: 2px; background: var(--marinho); border-radius: 4px 4px 0 0; }
+.dia.hoje .barra { background: var(--vermelho); }
+.dia .valor { position: absolute; left: 50%; transform: translate(-50%, -6px); font: 700 var(--tm2)/1 var(--fonte-texto); color: var(--marinho); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dia::after { content: attr(data-dica); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 6px 10px; border-radius: 8px; background: var(--marinho); color: var(--papel); font: 700 var(--tm1)/1.2 var(--fonte-texto); white-space: nowrap; box-shadow: var(--sombra-2); opacity: 0; pointer-events: none; transition: opacity var(--dur-curta) var(--curva); }
+.dia::after { display: none; } /* escondida de verdade: senão a dica das barras da ponta alarga a tela do celular */
+.dia:hover::after, .dia:focus-visible::after { display: block; opacity: 1; }
+.dia:nth-child(-n+3)::after { left: 0; transform: none; }
+.dia:nth-last-child(-n+3)::after { left: auto; right: 0; transform: none; }
+.dias-rotulos { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; margin-top: 8px; font: 700 var(--tm2)/1 var(--fonte-texto); color: var(--texto-suave); text-align: center; }
+.dias-rotulos .hoje { color: var(--vermelho); }
+
+/* livro de chegada: uma linha por cadastro, o mais novo em cima, com o carimbinho da cidade */
+.chegada { margin-top: var(--e6); } /* não é .livro: esse nome é do passaporte aberto da página de lançamento */
 .filtros { display: flex; flex-wrap: wrap; gap: var(--e1); margin-top: var(--e2); }
 .filtro { min-height: var(--alvo); padding: 0 var(--e2); border-radius: var(--pilula); border: 1px solid var(--borda); background: transparent; color: var(--marinho); font: 700 var(--tm1)/1 var(--fonte-texto); cursor: pointer; transition: background-color var(--dur-curta) var(--curva), color var(--dur-curta) var(--curva); }
 .filtro[aria-pressed="true"] { background: var(--marinho); border-color: var(--marinho); color: var(--papel); }
 .filtro .n { font-variant-numeric: tabular-nums; }
-
-/* livro de chegada: uma linha por cadastro, o mais novo em cima (lista é lista: sem cartão) */
 .registros { list-style: none; margin: var(--e3) 0 0; padding: 0; border-top: 1px solid var(--borda); }
-/* no celular o nº sobe pra cima do nome e o meio ganha a largura do telefone; a partir de 600px vira coluna */
-.registro { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "n acao" "meio acao"; align-items: center; gap: 2px var(--e2); padding: var(--e2) 0; border-bottom: 1px solid var(--borda); }
+.registro { display: grid; grid-template-columns: 52px 1fr auto; grid-template-areas: "selo n acao" "selo meio acao"; align-items: center; gap: 2px var(--e2); padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.registro .mini { grid-area: selo; width: 52px; height: 52px; transform: rotate(-8deg); mix-blend-mode: multiply; }
+.registro:nth-child(even) .mini { transform: rotate(6deg); }
+.registro .mini svg { width: 100%; height: 100%; }
 .registro .n { grid-area: n; font-size: var(--tm1); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
 .registro > div { grid-area: meio; min-width: 0; }
 .registro > .botao { grid-area: acao; }
-@media (min-width: 600px) {
-  .registro { grid-template-columns: 5ch 1fr auto; grid-template-areas: "n meio acao"; row-gap: var(--e1); }
-}
 .registro .quem { font-weight: 700; overflow-wrap: anywhere; }
 .registro .onde { font-size: var(--t-detalhe); color: var(--texto-suave); overflow-wrap: anywhere; }
 .registro .onde a { color: inherit; }
 .registro .inteiro { white-space: nowrap; }
 .tipo { display: inline-block; margin-left: var(--e1); padding: 2px var(--e1); border-radius: var(--canto-etiqueta); background: var(--neutro-8); font: 700 var(--tm2)/1.4 var(--fonte-texto); vertical-align: 2px; }
 .vazio, .falha p { color: var(--texto-suave); margin-top: var(--e3); }
+.falha { padding: var(--e4) var(--margem); }
 .falha .botao { margin-top: var(--e2); }
 
+/* cidades: barra horizontal, uma cor só (marinho) sobre o trilho a 10% */
+.cidades { list-style: none; margin: var(--e3) 0 0; padding: 0; display: grid; gap: var(--e2); }
+.cidades li { display: grid; gap: 6px; }
+.cidades .linha { display: flex; justify-content: space-between; gap: var(--e2); font-weight: 700; }
+.cidades .linha span:last-child { font-variant-numeric: tabular-nums; }
+.cidades .trilho { display: block; height: 10px; border-radius: 6px; background: rgb(28 43 74 / .1); overflow: hidden; }
+.cidades .trilho i { display: block; height: 100%; border-radius: 6px; background: var(--marinho); }
+.cidades .nenhuma { color: var(--texto-suave); }
+.lado .botao { width: 100%; margin-top: var(--e5); }
+
+/* quem está na tela */
+body[data-tela="painel"] .estado { display: none; }
+@media (min-width: 600px) {
+  .registro { grid-template-columns: 56px 5ch 1fr auto; grid-template-areas: "selo n meio acao"; row-gap: var(--e1); }
+  .registro .mini { width: 56px; height: 56px; }
+}
 @media (min-width: 900px) {
-  .admin { padding: var(--e6) var(--e6) var(--e10); }
-  .grade { grid-template-columns: 4fr 8fr; gap: var(--e8); align-items: start; margin-top: var(--e6); }
+  .faixa { padding: var(--e4) var(--e8) var(--e6); }
+  .faixa-miolo { grid-template-columns: 1fr auto; align-items: end; }
+  .placar { text-align: right; }
+  .corpo { grid-template-columns: 8fr 4fr; gap: var(--e8); padding: var(--e6) var(--e8) var(--e10); align-items: start; }
   .lado { position: sticky; top: var(--e3); }
+  .entrar { padding: var(--e8) var(--e5) var(--e4); margin-top: var(--e10); }
+}
+@media (max-width: 599px) {
+  .dias-rotulos span:not(.marco) { visibility: hidden; } /* no celular, só o primeiro dia, o do meio e hoje */
 }

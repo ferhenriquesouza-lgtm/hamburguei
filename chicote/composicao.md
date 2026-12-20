@@ -1,198 +1,106 @@
-# Composição: página de lançamento do Hamburguei
+# Composição: página de lançamento do Hamburguei (versão 2, 2026-12-20)
 
-Tokens: `medidas/tokens.css` (público geral, aparelho médio) + os da marca (`../../marca/tokens.css`) ·
-Grade: 12 colunas (desktop) / 4 (celular) · Base: 8px · Moldura: painéis de canto 28px sobre a
-"mesa" (papel a 92%: `#E7E1D5`, neutro derivado do Papel do Passaporte, só atrás dos painéis).
+A versão 1 (2026-12-19, no histórico do repositório) mediu 100, mas o Fernando achou "muito simples": o
+carimbo aparecia em quase toda seção, não havia foto e a tela grande sobrava vazia. A versão 2 mostra
+**o passaporte inteiro**, não só o carimbo: a capa (azul com o fio de segurança dourado), a página de
+dados (o formulário, com a faixa de leitura no pé), as páginas de visto (o passo a passo), o painel de
+embarque (o ranking), o cartão de embarque (a hamburgueria) e a contracapa (o rodapé). Proposta aprovada
+em direção pelo Fernando ("está melhorando", 2026-12-20): `../../marca/proposta-visual/`.
 
-Metáfora: **o passaporte** (ficha). Clima: papel claro com luz quente vindo de cima à esquerda (a
-luminária do balcão: radial dourado a 10%), páginas pautadas, a capa marinho nas viradas.
-Ritmo de clima: 1 claro → 2 escuro → 3 claro → 4 claro (pautado) → 5 escuro → 6 claro → 7 escuro.
+Tokens: `site.css` (`:root`), que segue `medidas/tokens.css` (público geral, aparelho médio). A grade é a
+de 12 colunas do `medidas.md`; margem `clamp(20px, 5vw, 40px)`; conteúdo de 1200px.
 
-## Capítulo 1: Hero com o formulário
-- **Estrutura dominante:** frase-pôster + o formulário na coluna do texto; o visual (página de
-  passaporte com carimbos) sangrando à direita e invadindo o capítulo 2 (variação "produto
-  emergindo" do nível de referência).
-- **Eixo:** assimétrico 7/5 no desktop (texto e formulário à esquerda, visual à direita: a exceção
-  do portão `eixo`); centro no celular. Porquê: o formulário é a ação e precisa de largura de leitura
-  (≤ 66ch); o visual prova sem competir.
-- **Colunas (desktop):** texto + formulário 7/12; página de passaporte 5/12, deslocada 48px pra baixo
-  e girada −2° (sai do plano).
-- **Celular (360px):** cabeçalho 56 → h1 → apoio → formulário (WhatsApp, cidade, botão) → micro
-  ("Só avisamos do lançamento.") → página de passaporte (328 px, 3 carimbos), começando dentro da
-  dobra (topo < 640).
-- **Pesos da dobra:**
-  1. a frase do hero: Baloo 2 800, 33px no celular (degrau 3) e 60px a 1440 (acima do mínimo de 56
-     do portão), entrelinha 1,05, aperto −0,015em; marinho sobre papel 12,1:1.
-  2. o botão do formulário (CTA principal): Vermelho-carimbo, 52px de altura, largura da coluna no
-     celular, papel sobre vermelho 4,7:1, único bloco vermelho da dobra.
-  3. a página de passaporte com os carimbos (vermelho em área, mas abaixo do botão).
-  4. a linha de apoio (17px, marinho a 80%).
-- **Rota do olhar:** entra na frase (maior contraste e tamanho) → desce pela apoio → cai nos dois
-  campos → termina no botão vermelho; no desktop, o olho volta pra direita e vê os carimbos
-  (prova), que apontam de volta pro formulário pela inclinação (−2°).
-- **CTA:** o botão do formulário, `data-cta="principal"`, 52px, no celular a 20px da margem e
-  inteiro dentro de 640px; texto "Entra na lista de espera". Redutor de risco embaixo, 14px.
-- **Movimento:** nenhum na entrada (o texto aparece no primeiro quadro). Ao enviar, o carimbo de
-  fundador bate (animação `carimbar` da marca, 0,7 s, uma vez).
-- **Imagem:** a página de passaporte com 4 carimbos (3 no celular), PNG gerados do `carimbo.js` da
-  marca (não é foto; é o produto). Proporção 5:4. O que prova: que a coleção existe e tem cara.
+## Capítulo 1: a capa e a página de dados (hero)
+- **Função:** fisgar e já colher. **Pergunta:** "Isso é pra mim? Como eu entro?"
+- **Celular:** a capa é o fundo do topo do painel (marinho + `fio-rosa.svg` + o símbolo dourado a 35% no
+  canto); o título (33px, 3 linhas a 360px, `medidas.md`) e o apoio moram nela, em papel. A página de dados
+  (o formulário) sai de baixo da capa, subindo 40px por cima dela. Porquê: o botão principal termina em
+  602px, dentro da dobra de 640px (portão `cta-360`), e a primeira tela já tem a peça visual (a capa).
+- **Desktop:** 6/6. Esquerda: título a 74px (4 linhas curtas; o nível de referência pede 56 a 96px, e o
+  `medidas.md` dava 51px pra 2 linhas: a frase tem 6 palavras e vira capa de revista), apoio a 21px e a
+  página de dados com os dois campos lado a lado (Hick: 2 campos, 1 botão). Direita: o passaporte em 3D,
+  capa girada −6° e aberta 16° na lombada (perspectiva de 1600px), a página de dentro a +6° com 3 carimbos
+  que batem um por um (0,5 s, 1,1 s e 1,7 s; a animação da marca, 0,7 s cada).
+- **Pesos:** 1 = o título; 2 = o botão "Entra na lista de espera" (52px, vermelho, o único bloco cheio de
+  ação na dobra); 3 = o passaporte. Rota do olhar: título → passaporte → botão (Z).
+- **Faixa da página de dados:** duas linhas de leitura de passaporte em Barlow Condensed 17px (a letra do
+  carimbo, proposta de 2026-12-20), por CSS, fora do leitor de tela e da contagem de palavras.
 
 ## Costura 1 → 2
-- **Tipo:** elemento que atravessa + sobreposição.
-- **Como:** a página de passaporte do hero desce 64px por cima da borda do painel marinho do
-  capítulo 2 (`margin-bottom: -64px` no visual; o painel 2 tem `padding-top` de 64 + 48).
-- **Por quê:** o carimbo é a resposta da pergunta que o hero deixa ("como é esse carimbo?") e o olho
-  segue o objeto pra dentro da seção escura.
+O fio de segurança da capa continua no painel da história (as ondas douradas do `fio-ondas.svg`): a capa
+abre e a gente está dentro do passaporte.
 
-## Capítulo 2: O seu carimbo, agora (demonstração)
-- **Estrutura dominante:** produto sangrando: o carimbo gerado ao vivo, numa página de papel sobre
-  a capa marinho; texto 5/12 à esquerda, a página de papel 7/12 à direita.
-- **Eixo:** texto à esquerda + visual à direita (exceção); no celular, centro.
-- **Colunas:** 5/12 texto (título "Faz o seu carimbo agora", um campo "Sua cidade" e o botão
-  "Carimbar"), 7/12 a página de papel com o carimbo de 300px (240 no celular).
-- **Pesos:** 1. o carimbo batendo (vermelho sobre papel, 300px); 2. o botão "Carimbar" (contorno,
-  não disputa com o principal); 3. o título.
-- **Rota:** título → campo → botão → o carimbo bate na página à direita (causa e efeito).
-- **CTA:** secundário "Carimbar" (`data-cta`); abaixo do carimbo, a ponte "Quer o de verdade?
-  Entra na lista" (link pro formulário, 44px de alvo).
-- **Movimento:** `carimbar` (0,7 s, `cubic-bezier(.2,.7,.2,1)`), uma vez a cada clique; com
-  `prefers-reduced-motion` o carimbo aparece sem animação.
-- **Imagem:** SVG inline do carimbo (300×300), gerado por `carimbo.js`; a página de papel com
-  pautas (CSS). Prova por demonstração: a pessoa vê o produto funcionando com a cidade dela.
+## Capítulo 2: a história ("Quem acha é quem come")
+- **Função:** dizer por que confiar no ranking. **Pergunta:** "Mais um guia? Quem decide o que é bom?"
+- Painel marinho, eixo central, coluna estreita (820px). A declaração da marca, uma vez na página: Baloo
+  62px, duas cores (papel inteiro e papel a 58%, contraste 4,5:1 pra texto grande), depois 2 frases a 21px
+  e a assinatura do Fernando em dourado. Peso 1 = a declaração.
+- Porquê: é a história aprovada em `../../marca/tom-de-voz.md`; o nível de referência pede uma declaração
+  grande sobre painel de cor forte, uma vez por página.
 
 ## Costura 2 → 3
-- **Tipo:** pergunta-ponte + forma da metáfora.
-- **Como:** a última linha do capítulo 2 é "E como eu ganho o de verdade?"; o título do 3 responde:
-  "Em três carimbos". A borda de baixo do painel marinho tem o canto de 28px e sombra nível 3, como
-  a capa do passaporte fechando sobre a página seguinte.
-- **Por quê:** a demonstração cria a vontade; o capítulo 3 tira o esforço do caminho.
+O carimbo de fundador (240px no desktop, 150px no celular) atravessa a borda de baixo da história e cai
+na página do passaporte aberto (−110px), girado −10°.
 
-## Capítulo 3: Como funciona (em três carimbos)
-- **Estrutura dominante:** escada: três carimbos descendo em diagonal numa página de passaporte
-  longa (cada um uma coluna à direita e 48px abaixo do anterior), com uma linha de texto ao lado
-  de cada um. Nunca três ícones em fila.
-- **Eixo:** diagonal no desktop; no celular, lista com o trilho (a pauta) à esquerda e o carimbo de
-  120px em cada passo.
-- **Colunas:** passos em 4/12 cada, começando nas colunas 1, 5 e 9; a página de passaporte ocupa
-  12/12 (painel de papel pautado).
-- **Pesos:** 1. o terceiro carimbo ("CARIMBO", o resultado, 220px; os outros 180 e 200); 2. o título;
-  3. as três linhas de texto (≤ 12 palavras cada).
-- **Rota:** título → passo 1 → desce em Z até o 3 → link "Entra na lista" embaixo do 3.
-- **CTA:** link-botão secundário pro formulário.
-- **Movimento:** os três carimbos entram com 100ms de diferença (stagger de 300ms no total), uma
-  vez, só `transform`/`opacity`; com reduce, aparecem prontos.
-- **Imagem:** 3 PNG do `carimbo.js` (PASSO 1 VISITA, PASSO 2 CHECK-IN, PASSO 3 CARIMBO).
+## Capítulo 3: em três carimbos (o passaporte aberto)
+- **Função:** explicar e provar por demonstração. **Pergunta:** "Como funciona? Funciona mesmo?"
+- Um livro aberto, centrado (1080px), duas páginas de 6 colunas com a dobra no meio (sombra de 60px no
+  vinco). Esquerda: os 3 vistos (carimbo de 132px + título 21px + uma linha), que batem quando o livro
+  aparece (0, 0,35 s e 0,7 s). Direita, centrada: "Faz o seu carimbo agora", o campo da cidade, o botão
+  "Carimbar" e o carimbo de fundador com a cidade da pessoa (270px). Números das páginas: 14 e 15.
+- **Celular:** as páginas empilham, com a dobra virando sombra no topo da segunda.
+- Pesos: 1 = o carimbo ao vivo; 2 = os vistos. Porquê: ver o próprio carimbo vale mais que ler sobre ele.
 
 ## Costura 3 → 4
-- **Tipo:** fio condutor + pergunta-ponte.
-- **Como:** as pautas da página do capítulo 3 continuam pela página do capítulo 4 (mesmo fundo
-  pautado, sem troca de cor); a última linha do 3 pergunta "E depois do carimbo?" e o título do 4
-  responde "Depois vem o jogo".
-- **Por quê:** são a mesma página do passaporte; o jogo é a continuação natural da coleção.
+Pergunta-ponte no pé da página da direita: "E como eu ganho o de verdade? Entra na lista".
 
-## Capítulo 4: O jogo (ranking e clube)
-- **Estrutura dominante:** bento com hierarquia: 1 card grande (o ranking da cidade, 7/12) + 2
-  cards menores empilhados (o carimbo de fundador, 5/12 em cima; o clube com a etiqueta dourada,
-  5/12 embaixo). O maior é o mais importante: o ranking é o jogo.
-- **Eixo:** centro (grupo de cards centrado; conteúdo de cada card centralizado).
-- **Colunas:** 7/12 + 5/12 (em duas linhas na direita). Celular: coluna única na ordem ranking →
-  fundador → clube.
-- **Pesos:** 1. o card do ranking (papel, sombra nível 2, posição 1 no disco dourado); 2. o carimbo
-  de fundador (vermelho); 3. a etiqueta "Clube" dourada; 4. o CTA principal repetido embaixo dos
-  cards (vermelho, centrado).
-- **Rota:** título → ranking (o nome "Você" na 1ª posição) → fundador → clube → botão.
-- **CTA:** principal repetido ("Entra na lista de espera", `data-cta`), 52px, centrado. Com isso o
-  CTA volta a cada ~1,5 tela no celular (hero, 2, 3, 4, 5, 7).
-- **Movimento:** nenhum.
-- **Imagem:** card do ranking (HTML), PNG do carimbo de fundador (240px), etiqueta dourada.
+## Capítulo 4: depois vem o jogo (o painel de embarque)
+- **Função:** mostrar o depois do carimbo. **Pergunta:** "E aí, o que eu ganho colecionando?"
+- Painel marinho. Desktop 4/8: texto, as abas (Andradina, São Paulo, Brasil), o cartão de fundador e o
+  botão à esquerda; à direita, o painel de partidas com plaquetas que viram (rotateX, 0,34 s, 22 ms de uma
+  pra outra) quando a aba muda. Ouro só na posição 1 (manual da marca). Celular: o painel embaixo, sem a
+  coluna de cidades e com plaquetas de 22×32px (cabe em 320px).
+- Nota "Ranking de exemplo." embaixo: os nomes não são gente real.
+- Pesos: 1 = o painel; 2 = o botão.
 
 ## Costura 4 → 5
-- **Tipo:** sobreposição com a forma da metáfora (a capa).
-- **Como:** o painel marinho do capítulo 5 sobe 32px por cima da página do 4, com canto de 28px e
-  sombra nível 3: a capa do passaporte fechando. Respiro 3× (é a virada: outro público).
-- **Por quê:** muda de leitor (quem visita → quem tem hamburgueria) e o clima muda com ele.
+O cartão de embarque sobe 96px por cima do painel azul (o painel de baixo tem `overflow: visible`), com o
+furo do picote de cima na cor do painel de trás.
 
-## Capítulo 5: Tem uma hamburgueria?
-- **Estrutura dominante:** texto à esquerda (5/12) + card à direita (7/12): a placa do QR Code do
-  balcão (a mesma do manual da marca) como peça visual, com o carimbo "PARCEIRA" da casa.
-- **Eixo:** texto à esquerda + visual à direita (exceção); no celular, centro.
-- **Colunas:** 5/12 texto (título "Tem uma hamburgueria? Entrar é grátis.", três linhas do que a
-  casa ganha: o carimbo dela, a placa do QR Code, a página no guia) + o formulário da casa (nome da
-  hamburgueria, WhatsApp, cidade) com o botão secundário "Cadastra a sua hamburgueria"; 7/12 a placa.
-- **Pesos:** 1. a placa com o carimbo (papel sobre marinho); 2. o botão (contorno em papel, não
-  compete com o principal); 3. o título em papel.
-- **Rota:** título → as três linhas → o formulário → a placa confirma ("é isso que você ganha").
-- **CTA:** secundário `data-cta` ("Cadastra a sua hamburgueria"), 52px.
-- **Movimento:** nenhum.
-- **Imagem:** a placa do QR Code desenhada em HTML (A6), com o carimbo PARCEIRA em PNG. Vaga de
-  foto real do balcão com a placa: prompt em `prompts.md`, reserva = a placa desenhada.
+## Capítulo 5: tem uma hamburgueria? (o cartão de embarque)
+- **Função:** ofertar pro segundo público. **Pergunta:** "E a minha casa?"
+- Um cartão de embarque centrado (1080px): o corpo à esquerda (título, uma frase, 3 campos lado a lado a
+  partir de 700px, botão vermelho) e o canhoto de 330px à direita, separado pelo picote tracejado com os
+  dois furos: o carimbo de parceira num disco de papel e os 4 campos do bilhete (carimbo da casa, placa do
+  QR Code, página no guia: grátis; aparecer mais: opcional). Celular: o canhoto embaixo.
+- Porquê: o bilhete responde "quanto custa" em 4 linhas, sem parágrafo.
 
 ## Costura 5 → 6
-- **Tipo:** pergunta-ponte + continuação de cor.
-- **Como:** o painel marinho termina com "Ficou com alguma dúvida? Normal. A gente também teria."
-  e o capítulo 6 abre em papel com as perguntas como conversa; o gradiente do painel 5 escurece pra
-  baixo (marinho → marinho a 92%) antes de soltar o papel.
-- **Por quê:** a objeção vem logo depois da oferta; a pergunta prepara a resposta.
+Pergunta-ponte: "Ficou com alguma dúvida? Normal. A gente também teria."
 
-## Capítulo 6: Perguntas e quem faz
-- **Estrutura dominante:** conversa: perguntas e respostas como balões (pergunta à direita em
-  papel mais escuro, resposta à esquerda em papel), 4 pares; embaixo, a ficha de quem faz (o
-  Fernando, uma frase) como a página de dados do passaporte.
-- **Eixo:** centro (a coluna da conversa com 8/12, centrada); a ficha centrada.
-- **Colunas:** conversa 8/12 centrada; ficha 6/12 centrada.
-- **Pesos:** 1. a primeira resposta ("É grátis…"); 2. a ficha do Fernando; 3. as outras respostas.
-- **Rota:** pergunta → resposta, quatro vezes → a ficha (confiança) → rodapé com o formulário.
-- **CTA:** nenhum aqui (o rodapé tem o principal); a distância do CTA anterior (cap. 4/5) ao do
-  rodapé fica abaixo de 1,5 tela no celular porque a conversa é curta (≤ 90 palavras).
-- **Movimento:** nenhum.
-- **Imagem:** a ficha do passaporte (HTML) com o espaço marcado pra foto real do Fernando (reserva:
-  o símbolo em disco); `prompts.md` diz o que pedir pra foto (é foto real, não gerada).
+## Capítulo 6: perguntas de quem desconfia (a página de observações)
+- **Função:** desarmar a objeção. **Pergunta:** "E se for furada? Quem é você?"
+- Uma página de passaporte (pautada, página 32) sobre a mesa, centrada (820px), com as 4 perguntas em
+  conversa e a ficha do Fernando com a moldura de foto 3×4 (o símbolo, até chegar a foto dele).
 
-## Costura 6 → 7
-- **Tipo:** sobreposição (a capa de trás do passaporte).
-- **Como:** o rodapé marinho sobe 32px por cima da página do 6, canto 28px, sombra nível 3; dentro
-  dele a última chamada é o formulário compacto.
-- **Por quê:** quem chegou aqui leu tudo: a decisão fica ao alcance do polegar sem subir.
-
-## Capítulo 7: Chamada final e rodapé
-- **Estrutura dominante:** frase-pôster curta ("Garante o carimbo nº 1.") + o formulário compacto +
-  o canhoto (o prático e o legal).
-- **Eixo:** centro.
-- **Pesos:** 1. o botão (CTA principal, `data-cta`); 2. a frase; 3. o prático.
-- **CTA:** principal, 52px, centrado, acima da dobra do rodapé no celular.
+## Capítulo 7: a contracapa (chamada final e rodapé)
+- Painel marinho com o fio de ondas: "Garante o carimbo nº 1." (Baloo 52px), o formulário compacto, o
+  canhoto (Instagram, cidade, link pras hamburguerias, privacidade) e a faixa de leitura do passaporte
+  em papel a 62% no pé.
 
 ## Cabeçalho
-- **Comportamento no celular:** estático e curto (56px), rola junto; depois que o formulário do
-  hero sai da tela, uma **barra inferior fixa** de 64px com o botão "Entra na lista de espera" (área
-  do polegar, Fitts), que some quando um formulário está visível. `padding-bottom` no body quando a
-  barra está ativa. Porquê: página de cadastro de uma tela só; o CTA precisa voltar sem roubar
-  leitura no topo.
-- **Comportamento no desktop:** estático, 64px.
-- **O que ele mostra:** a marca (símbolo + nome, 24px) e um botão secundário "Entrar na lista"
-  (contorno, 44px) que rola até o formulário. Sem menu: cada link é uma saída do funil.
+Estático, 56px no celular e 64px no desktop: a marca e um botão secundário ("Entrar na lista") que leva
+pro formulário do topo. No celular, quando nenhum formulário está na tela, a barra do polegar traz o botão
+principal (88px de altura com a área segura).
 
 ## Rodapé
-- **Forma da metáfora:** o canhoto do bilhete / a última página do passaporte: capa marinho, a
-  chamada e o formulário em cima, uma linha picotada (borda tracejada de 1px a 25%) separando o
-  prático do legal.
-- **Camada 1, última chamada:** "Garante o carimbo nº 1." + formulário (WhatsApp, cidade, botão).
-- **Camada 2, o prático:** Instagram @guiahamburguei (link), "Andradina, SP", "Tem uma hamburgueria?
-  Cadastra aqui" (link pro capítulo 5).
-- **Camada 3, o legal:** "Seus dados só servem pra avisar do lançamento. Nada de spam." + link
-  "Privacidade" (bloco curto no fim da página) + "Hamburguei, 2026" no menor peso.
-- **Costura com o último capítulo:** sobreposição (acima).
+É o capítulo 7: a contracapa do passaporte, com a última chamada, o prático e o legal.
 
-## Efeitos
-- **Carimbo batendo** (capítulo 2 e no envio do formulário): `transform` + `opacity`, 0,7 s, uma vez
-  por clique; reduce → sem animação. É da marca (`tokens.css`).
-- **Escada entrando** (capítulo 3): `transform`/`opacity` com stagger de 100ms via
-  `IntersectionObserver`, uma vez; reduce → pronto.
-- Sem canvas, sem 3D, sem parallax. Orçamento de JS: `carimbo.js` (3 KB) + `site.js` (≤ 6 KB).
-- **Luz e matéria sem imagem:** radial dourado a 10% no topo esquerdo dos painéis claros; pautas
-  (`repeating-linear-gradient` 1px a cada 9px, marinho a 4,5%) nas páginas; nos painéis marinho,
-  radial dourado a 14% vindo de cima (a luz na capa). Sem grão (a marca não usa).
-- **Profundidade:** sombras em 3 camadas, cinza-quente sem cor (`--sombra-1/2/3`), nos cards, na
-  página do hero e nos painéis que sobem; o CTA com relevo de tinta (brilho interno fino no topo,
-  borda inferior mais escura, sombra curta da própria cor a 35%). A marca proibia "sombra e degradê"
-  como estilo (neon, roxo, vidro); a regra ganhou a precisão no guia em 2026-12-19: luz radial suave
-  e sombra de papel sem cor podem, pra dar matéria.
+## Efeitos e movimento
+- 3D: a capa aberta na lombada (perspectiva 1600px) e as plaquetas do painel (perspectiva 320px).
+- Fio de segurança: `fio-rosa.svg` e `fio-ondas.svg` (gerados por `gera-fio.cjs`, ~20 KB cada comprimidos).
+- Movimento com função: a capa abre (1,1 s) e os carimbos batem uma vez ao abrir a página (confirmam a
+  ideia do carimbo); os vistos batem quando o livro aparece; as plaquetas viram ao trocar a aba. Nada
+  infinito, e tudo some com `prefers-reduced-motion`.
+- Sem foto de comida: a marca proíbe foto de banco e comida feita por IA; as fotos reais estão pedidas ao
+  Fernando (`prompts.md`) e entram na página de dentro do passaporte quando chegarem.

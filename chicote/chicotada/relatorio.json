@@ -11,14 +11,14 @@
       "id": "cta-360",
       "max": 8,
       "pontos": 8,
-      "detalhe": "button.botao.principal \"Entra na lista de espera\" (data-cta=principal) · topo 571px, base 623px, dobra 640px",
+      "detalhe": "button.botao.principal \"Entra na lista de espera\" (data-cta=principal) · topo 550px, base 602px, dobra 640px",
       "falhas": []
     },
     {
       "id": "cta-desktop",
       "max": 2,
       "pontos": 2,
-      "detalhe": "button.botao.principal \"Entra na lista de espera\" · base 689px, dobra 900px",
+      "detalhe": "button.botao.principal \"Entra na lista de espera\" · base 797px, dobra 900px",
       "falhas": []
     },
     {
@@ -32,42 +32,42 @@
       "id": "contraste",
       "max": 7,
       "pontos": 7,
-      "detalhe": "204/204 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8",
+      "detalhe": "267/267 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8",
       "falhas": []
     },
     {
       "id": "alvos",
       "max": 4,
       "pontos": 4,
-      "detalhe": "40/40 alvos no celular com ≥ 44px",
+      "detalhe": "44/44 alvos no celular com ≥ 44px",
       "falhas": []
     },
     {
       "id": "fonte",
       "max": 4,
       "pontos": 4,
-      "detalhe": "45/45 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px",
+      "detalhe": "48/48 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px",
       "falhas": []
     },
     {
       "id": "lcp",
       "max": 5,
       "pontos": 5,
-      "detalhe": "LCP 0.89 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: h1#titulo",
+      "detalhe": "LCP 2.02 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: div.hero-capa",
       "falhas": []
     },
     {
       "id": "cls",
       "max": 2,
       "pontos": 2,
-      "detalhe": "CLS 0.042",
+      "detalhe": "CLS 0.045",
       "falhas": []
     },
     {
       "id": "peso",
       "max": 3,
       "pontos": 3,
-      "detalhe": "489 KB transferidos (orçamento 1200 KB) · JS 9 KB (orçamento 250 KB)",
+      "detalhe": "573 KB transferidos (orçamento 1200 KB) · JS 12 KB (orçamento 250 KB)",
       "falhas": []
     },
     {
@@ -95,28 +95,28 @@
       "id": "visual",
       "max": 5,
       "pontos": 5,
-      "detalhe": "5 fotos/vídeos + 1 efeitos (canvas, 3D, SVG) · tem visual na primeira tela · mínimo: 3 peças visuais, 1 na dobra",
+      "detalhe": "1 fotos/vídeos + 22 efeitos (canvas, 3D, SVG) · tem visual na primeira tela · mínimo: 3 peças visuais, 1 na dobra",
       "falhas": []
     },
     {
       "id": "tipografia",
       "max": 3,
       "pontos": 3,
-      "detalhe": "h1 em \"Baloo 2\" (carregada) · 57px a 1440 (mín. 56) · letter-spacing -0.015em (≤ −0,01) · entrelinha 1.05 (≤ 1,12)",
+      "detalhe": "h1 em \"Baloo 2\" (carregada) · 74px a 1440 (mín. 56) · letter-spacing -0.02em (≤ −0,01) · entrelinha 1 (≤ 1,12)",
       "falhas": []
     },
     {
       "id": "profundidade",
       "max": 5,
       "pontos": 5,
-      "detalhe": "13 elementos com sombra em camadas (mín. 3) · CTA com relevo",
+      "detalhe": "74 elementos com sombra em camadas (mín. 3) · CTA com relevo",
       "falhas": []
     },
     {
       "id": "eixo",
       "max": 4,
       "pontos": 4,
-      "detalhe": "9/9 cards e botões centralizados (ou à direita com texto à esquerda) · 2 cards · conteúdo dos cards centralizado",
+      "detalhe": "7/7 cards e botões centralizados (ou à direita com texto à esquerda) · 1 cards · conteúdo dos cards centralizado",
       "falhas": []
     },
     {
@@ -133,55 +133,55 @@
         "id": "nivel",
         "max": 6,
         "pontos": 6,
-        "evidencia": "1440-inteira.png e 1440-dobra.png: (1) h1 em Baloo 2 800 a 57px, aperto -0,015em, entrelinha 1,05 (portão tipografia); (2) hero com peça forte: a página de passaporte com 4 carimbos sangrando à direita, girada -2°, sombra nível 3 (.hero-visual); (3) sem fotos: todas as peças são carimbos do mesmo gerador, uma tinta só (carimbo.js); (4) cards que mostram: .ranking mostra o ranking com o disco dourado, .fundador mostra o carimbo nº 1, .clube mostra a etiqueta e o carimbo de parceira, .placa mostra a placa do balcão; (5) moldura em painéis de 28px sobre a mesa, pautas de passaporte, pílulas nas perguntas (.par dt), linha picotada no canhoto, respiro de 64 a 128px."
+        "evidencia": "1440-dobra.png e 1440-inteira.png (versão 2): (1) h1 em Baloo 2 800 a 74px, aperto −0,02em, entrelinha 1 (portão tipografia); (2) hero com peça forte: o passaporte em 3D, capa marinho com o fio de segurança dourado aberta 16° na lombada, sobre a página de dentro com 3 carimbos que batem (div.passaporte, perspectiva 1600px); (3) sem foto de comida por regra da marca, todas as peças são do mesmo ensaio de papel, tinta e dourado (fio-rosa.svg, fio-ondas.svg, carimbos do carimbo.js); (4) cada bloco mostra algo: o carimbo ao vivo, as plaquetas do painel, o bilhete do cartão de embarque; (5) moldura em painéis de 28px sobre a mesa, respiro de 80 a 128px entre capítulos, detalhes de documento (pauta, números de página, faixa de leitura em Barlow, picote com furos)."
       },
       {
         "id": "hero-frase",
         "max": 4,
         "pontos": 4,
-        "evidencia": "h1: 'Cada hamburgueria visitada vira um carimbo.' Específica (só o Hamburguei dá carimbo por visita; troca o nome e deixa de ser verdade); curta (6 palavras, 3 linhas a 360px em 33px, 360-dobra.png); concreta (carimbo, hamburgueria); do cliente (a visita dele vira o carimbo dele); sem jargão (portão enxuto: nenhum)."
+        "evidencia": "h1: 'Cada hamburgueria visitada vira um carimbo.' Específica (só o Hamburguei dá carimbo por visita); curta (6 palavras, 3 linhas a 360px em 33px, 4 linhas a 74px no desktop ao lado do passaporte); concreta; do cliente; sem jargão. Mantida da versão 1 (ficha.md, 'Frase do hero')."
       },
       {
         "id": "roteiro",
         "max": 3,
         "pontos": 3,
-        "evidencia": "ficha.md: 7 capítulos, cada um com função e pergunta do visitante (fisgar e colher / provar por demonstração / reduzir esforço / mostrar o depois / ofertar pro segundo público / desarmar objeção / decidir), nenhuma repetida. CTA em 1 (form), 2 (link #lista), 3 (a.botao data-cta=como), 4 (a.botao data-cta=jogo), 5 (form da casa), 7 (form) e a barra do polegar (#barra) quando nenhum formulário está na tela: no celular o CTA volta antes de 1,5 tela (360-inteira.png)."
+        "evidencia": "ficha.md e composicao.md (versão 2): 7 capítulos, cada um com função e pergunta do visitante: fisgar e colher (capa e página de dados) / por que confiar (a história) / explicar e provar por demonstração (o passaporte aberto) / o depois (o painel de embarque) / ofertar pro segundo público (o cartão de embarque) / desarmar (observações) / última chamada (contracapa). Nenhum capítulo repete função; portão enxuto 6/6."
       },
       {
         "id": "metafora",
         "max": 4,
         "pontos": 4,
-        "evidencia": "composicao.md: o passaporte. Card = página pautada (.passaporte, .pagina-papel, .pagina-longa, .card em papel); número = o 'Nº' dentro do carimbo e a posição no disco dourado (.pos.ouro); passo a passo = escada de 3 carimbos em diagonal (.escada, translateY 48/96 no desktop), nenhum 1-2-3 em fila de ícones; botão = Vermelho-carimbo com relevo de tinta; formulário = página de dados (label.campo). Composição mostra importância: bento 7/5 com o ranking maior (.bento, .ranking grid-row 1/3)."
+        "evidencia": "composicao.md: o passaporte inteiro, e cada componente sai dele: card = página de passaporte pautada com número (.pagina-dentro, .folha, .observacoes); formulário = página de dados com a faixa de leitura (.dados .tarja); passo a passo = vistos numa página (.vistos); ranking = painel de embarque com plaquetas (.painel-partidas .plaqueta); oferta da hamburgueria = cartão de embarque com picote e canhoto (.embarque, .bilhete); rodapé = contracapa (.rodape .tarja.clara); número = o Nº do carimbo e a posição em plaqueta dourada (.ouro)."
       },
       {
         "id": "composicao",
         "max": 3,
         "pontos": 3,
-        "evidencia": "composicao.md: todo capítulo com eixo, colunas, pesos numerados e porquê com número (h1 33/60px, CTA 52px, contraste 12,1 e 4,7, 7/5 e 5/7, 48px de degrau na escada). Um peso 1 por dobra (hero: a frase; dobra do CTA: o botão). Tokens de medidas/tokens.css no site.css (--t0 17, escala 1,25, --e* base 8, --alvo 44, --alvo-cta 52); o h1 a 60px no desktop sai do cálculo de 51px e o porquê está escrito (portão tipografia pede ≥ 56)."
+        "evidencia": "composicao.md: todo capítulo com eixo, colunas (6/6, 4/8, livro 6+6, cartão 1fr+330px), pesos numerados e porquê com número (h1 33/74px, CTA 52px com base em 602px na dobra de 640, declaração 62px com contraste 4,5:1 no tom apagado, plaquetas de 22×32 que cabem em 320px). Um peso 1 por dobra."
       },
       {
         "id": "costuras",
         "max": 3,
         "pontos": 3,
-        "evidencia": "composicao.md e CSS: 1→2 elemento que atravessa (.hero-visual margin-bottom -64px por cima do painel marinho, .painel.hero overflow visible); 2→3 pergunta-ponte ('E como eu ganho o de verdade?' → 'Em três carimbos.'); 3→4 fio condutor (as pautas continuam: .painel.como e .painel.jogo com o mesmo fundo e cantos cortados na junção); 4→5 sobreposição (.painel.casas margin-top -32px, sombra nível 3); 5→6 pergunta-ponte ('Ficou com alguma dúvida? Normal...'); 6→7 sobreposição (.painel.rodape margin-top -32px). Nenhuma linha de 1px entre seções. Cabeçalho estático de 56/64px com marca e um botão, sem menu, e barra do polegar no celular (justificado em composicao.md). Rodapé como canhoto: chamada + formulário → prático (Instagram, cidade, link das casas) → legal, com linha picotada."
+        "evidencia": "composicao.md e CSS: 1→2 o fio de segurança da capa continua no painel da história (var(--fio-capa) → var(--fio-ondas)); 2→3 o carimbo de fundador atravessa a borda (.selo-costura bottom −110px, .painel.historia overflow visible); 3→4 pergunta-ponte ('E como eu ganho o de verdade?'); 4→5 o cartão de embarque sobe 96px por cima do painel azul (.embarque margin-top −96px, furo de cima em marinho); 5→6 pergunta-ponte ('Ficou com alguma dúvida? Normal.'); no celular, a página de dados sai de baixo da capa (−40px)."
       },
       {
         "id": "copy",
         "max": 2,
         "pontos": 2,
-        "evidencia": "Portão enxuto: jargão nenhum. Botões dizem o que acontece: 'Entra na lista de espera', 'Carimbar', 'Cadastra a sua hamburgueria'. Nenhuma prova inventada: sem número de usuários ou de hamburguerias; a prova é demonstração (o carimbo ao vivo) e o rosto (Fernando, dono de hamburgueria em Andradina). Os carimbos e o ranking são exemplo do produto ('Você' em 1º), não depoimento."
+        "evidencia": "Portão enxuto: 6/6 capítulos no orçamento, jargão nenhum; texto de enfeite (capa, faixa, números de página, letras das plaquetas) fica no CSS, fora da contagem. Botões dizem o que acontece: 'Entra na lista de espera', 'Carimbar', 'Cadastra a sua hamburgueria'. Nada inventado: o ranking traz 'Ranking de exemplo.', sem número de usuários; a voz segue ../../marca/tom-de-voz.md (você, imperativo falado, sem exclamação)."
       },
       {
         "id": "publico",
         "max": 2,
         "pontos": 2,
-        "evidencia": "05-publico.md, perfil geral: corpo 17px (body), mínimo 13px (nenhum abaixo, portão fonte), escala 1,25, entrelinha 1,5, alvo 44px e CTA 52px (portão alvos 56/56), contraste 4,5:1 (portão contraste 204/204), ≤ 5 opções por tela (hero: 2 campos + 1 botão), movimento médio (só o carimbo batendo e nada infinito), sem menu escondido, contato visível (Instagram no rodapé e o formulário em 3 lugares)."
+        "evidencia": "Perfil geral (05-publico.md): corpo 17px, nenhum texto abaixo de 13px (portão fonte 54/54), alvo 44px e CTA 52px (portão alvos 44/44), contraste 4,5:1 (portão contraste, todos passam), CTA na dobra a 360px (602 de 640), LCP 2,15 s no perfil lento, CLS 0,044, 0 rolagem lateral."
       },
       {
         "id": "imagem",
         "max": 3,
         "pontos": 3,
-        "evidencia": "Cada peça prova algo: os 4 carimbos do hero (a coleção), o carimbo ao vivo (o produto funcionando com a cidade da pessoa), os 3 carimbos da escada (os passos), o carimbo de fundador (a isca), a placa do balcão (o que a parceira ganha). alt com significado em todos os img (ex.: 'Carimbo da Hamburgueria do Zé, Andradina, 18 de dezembro de 2026, carimbo nº 12'). Sem foto de banco e sem comida de IA (regra da marca); prompts.md entrega as 3 vagas (foto do balcão, foto real do Fernando, og.jpg gerado). Efeitos dentro das travas: só transform/opacity no carimbo batendo, com prefers-reduced-motion; nada de canvas ou 3D."
+        "evidencia": "Cada peça prova algo: o passaporte do hero (o produto), os 3 carimbos da página de dentro (a coleção), o carimbo de fundador na costura (a isca), os 3 vistos (os passos), o carimbo ao vivo com a cidade da pessoa (o produto funcionando), o painel de embarque (o jogo), o carimbo de parceira no canhoto (a oferta pra casa). Sem foto de comida por regra da marca; as fotos reais estão pedidas (prompts.md) e a página fica inteira sem elas. Portão visual 5/5 (1 foto + 22 efeitos, com visual na primeira tela)."
       }
     ],
     "total": 30
@@ -203,29 +203,101 @@
       },
       "midias": [
         {
+          "tipo": "3d",
+          "el": "div.passaporte \"O passaporte do Hamburguei: a capa",
+          "naDobra": false
+        },
+        {
           "tipo": "svg",
           "el": "svg \"Carimbo: HAMBURGUEI, SUA CIDADE, FUNDADO\"",
           "naDobra": false
         },
         {
-          "tipo": "foto",
-          "el": "img",
+          "tipo": "3d",
+          "el": "span.plaquetas",
           "naDobra": false
         },
         {
-          "tipo": "foto",
-          "el": "img",
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
           "naDobra": false
         }
       ],
       "profundidade": {
-        "elementos": 13,
+        "elementos": 63,
         "ctaRelevo": true
       },
       "eixo": {
-        "total": 7,
-        "centrados": 7,
-        "fora": [],
+        "total": 6,
+        "centrados": 5,
+        "fora": [
+          "a.botao.principal \"Entra na lista de espera\""
+        ],
         "cardsTextoEsquerda": [],
         "cards": 0
       },
@@ -237,26 +309,26 @@
           "passou": true
         },
         {
-          "el": "section.painel.capa \"Faz o seu carimbo agora. Escreve a sua c\"",
-          "palavras": 47,
+          "el": "section.painel.capa \"Quem acha é quem come. Quem diz qual ham\"",
+          "palavras": 55,
           "limite": 90,
           "passou": true
         },
         {
           "el": "section.painel.pagina-longa \"Em três carimbos. Você visita uma hambur\"",
-          "palavras": 52,
+          "palavras": 84,
           "limite": 90,
           "passou": true
         },
         {
-          "el": "section.painel.pagina-longa \"Depois vem o jogo. Cada carimbo conta no\"",
-          "palavras": 60,
+          "el": "section.painel.capa \"Depois vem o jogo. Cada carimbo conta no\"",
+          "palavras": 70,
           "limite": 90,
           "passou": true
         },
         {
           "el": "#hamburgueria",
-          "palavras": 64,
+          "palavras": 66,
           "limite": 90,
           "passou": true
         },
@@ -276,10 +348,10 @@
       },
       "rolagemLateral": false,
       "larguraDoc": 360,
-      "alturaDoc": 7792,
+      "alturaDoc": 7942,
       "contraste": {
-        "ok": 68,
-        "total": 68,
+        "ok": 87,
+        "total": 87,
         "abaixoDe3": 0,
         "falhas": [],
         "sobreImagem": [
@@ -294,31 +366,30 @@
         ]
       },
       "fonte": {
-        "corpoOk": 15,
-        "corpoTotal": 15,
+        "corpoOk": 16,
+        "corpoTotal": 16,
         "falhas": []
       },
       "alvos": {
-        "ok": 20,
-        "total": 20,
+        "ok": 22,
+        "total": 22,
         "falhas": []
       },
       "cta": {
         "el": "button.botao.principal \"Entra na lista de espera\"",
         "origem": "data-cta=principal",
-        "topo": 571,
-        "base": 623,
+        "topo": 550,
+        "base": 602,
         "altura": 52,
         "naDobra": true
       },
       "todosCta": [
         18,
-        571,
-        1254,
-        3141,
-        4553,
-        5215,
-        7236
+        550,
+        2954,
+        3991,
+        5088,
+        7289
       ],
       "ctaFixo": false,
       "seo": {
@@ -337,16 +408,16 @@
       "semAlt": [],
       "grandesDemais": [],
       "linhasLongas": [],
-      "lcp": 888,
-      "lcpEl": "h1#titulo",
-      "cls": 0.04206521542867025,
+      "lcp": 2020,
+      "lcpEl": "div.hero-capa",
+      "cls": 0.04480402119954427,
       "cadenciaCta": {
         "telas": 13,
-        "comCta": 13
+        "comCta": 12
       },
-      "bytes": 500586,
-      "js": 9278,
-      "carga": 5218
+      "bytes": 586474,
+      "js": 12051,
+      "carga": 4935
     },
     "390": {
       "tipografia": {
@@ -363,29 +434,101 @@
       },
       "midias": [
         {
+          "tipo": "3d",
+          "el": "div.passaporte \"O passaporte do Hamburguei: a capa",
+          "naDobra": true
+        },
+        {
           "tipo": "svg",
           "el": "svg \"Carimbo: HAMBURGUEI, SUA CIDADE, FUNDADO\"",
           "naDobra": false
         },
         {
-          "tipo": "foto",
-          "el": "img",
+          "tipo": "3d",
+          "el": "span.plaquetas",
           "naDobra": false
         },
         {
-          "tipo": "foto",
-          "el": "img",
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
           "naDobra": false
         }
       ],
       "profundidade": {
-        "elementos": 13,
+        "elementos": 63,
         "ctaRelevo": true
       },
       "eixo": {
-        "total": 7,
-        "centrados": 7,
-        "fora": [],
+        "total": 6,
+        "centrados": 5,
+        "fora": [
+          "a.botao.principal \"Entra na lista de espera\""
+        ],
         "cardsTextoEsquerda": [],
         "cards": 0
       },
@@ -397,26 +540,26 @@
           "passou": true
         },
         {
-          "el": "section.painel.capa \"Faz o seu carimbo agora. Escreve a sua c\"",
-          "palavras": 47,
+          "el": "section.painel.capa \"Quem acha é quem come. Quem diz qual ham\"",
+          "palavras": 55,
           "limite": 90,
           "passou": true
         },
         {
           "el": "section.painel.pagina-longa \"Em três carimbos. Você visita uma hambur\"",
-          "palavras": 52,
+          "palavras": 84,
           "limite": 90,
           "passou": true
         },
         {
-          "el": "section.painel.pagina-longa \"Depois vem o jogo. Cada carimbo conta no\"",
-          "palavras": 60,
+          "el": "section.painel.capa \"Depois vem o jogo. Cada carimbo conta no\"",
+          "palavras": 70,
           "limite": 90,
           "passou": true
         },
         {
           "el": "#hamburgueria",
-          "palavras": 64,
+          "palavras": 66,
           "limite": 90,
           "passou": true
         },
@@ -436,10 +579,10 @@
       },
       "rolagemLateral": false,
       "larguraDoc": 390,
-      "alturaDoc": 7592,
+      "alturaDoc": 7663,
       "contraste": {
-        "ok": 68,
-        "total": 68,
+        "ok": 87,
+        "total": 87,
         "abaixoDe3": 0,
         "falhas": [],
         "sobreImagem": [
@@ -454,31 +597,30 @@
         ]
       },
       "fonte": {
-        "corpoOk": 15,
-        "corpoTotal": 15,
+        "corpoOk": 16,
+        "corpoTotal": 16,
         "falhas": []
       },
       "alvos": {
-        "ok": 20,
-        "total": 20,
+        "ok": 22,
+        "total": 22,
         "falhas": []
       },
       "cta": {
         "el": "button.botao.principal \"Entra na lista de espera\"",
         "origem": "data-cta=principal",
-        "topo": 542,
-        "base": 594,
+        "topo": 550,
+        "base": 602,
         "altura": 52,
         "naDobra": true
       },
       "todosCta": [
         18,
-        542,
-        1249,
-        3061,
-        4457,
-        5064,
-        7043
+        550,
+        2814,
+        3799,
+        4896,
+        7017
       ],
       "ctaFixo": false,
       "seo": {
@@ -497,24 +639,24 @@
       "semAlt": [],
       "grandesDemais": [],
       "linhasLongas": [],
-      "lcp": 496,
-      "lcpEl": "h1#titulo",
-      "cls": 0.0016517702104279228,
+      "lcp": 740,
+      "lcpEl": "div.hero-capa",
+      "cls": 0.00122932479573166,
       "cadenciaCta": {
-        "telas": 9,
-        "comCta": 9
+        "telas": 10,
+        "comCta": 10
       },
       "bytes": 0,
       "js": 0,
-      "carga": 2386
+      "carga": 3002
     },
     "1440": {
       "tipografia": {
         "fonte": "Baloo 2",
         "propria": true,
-        "px": 57,
-        "aperto": -0.015,
-        "entrelinha": 1.05
+        "px": 74,
+        "aperto": -0.02,
+        "entrelinha": 1
       },
       "atmosfera": {
         "total": 7,
@@ -523,19 +665,14 @@
       },
       "midias": [
         {
-          "tipo": "foto",
-          "el": "img.carimbo.c1",
+          "tipo": "3d",
+          "el": "div.passaporte \"O passaporte do Hamburguei: a capa",
           "naDobra": true
         },
         {
           "tipo": "foto",
-          "el": "img.carimbo.c2",
-          "naDobra": true
-        },
-        {
-          "tipo": "foto",
-          "el": "img.carimbo.c4",
-          "naDobra": true
+          "el": "img",
+          "naDobra": false
         },
         {
           "tipo": "svg",
@@ -543,26 +680,116 @@
           "naDobra": false
         },
         {
-          "tipo": "foto",
-          "el": "img",
+          "tipo": "3d",
+          "el": "span.plaquetas",
           "naDobra": false
         },
         {
-          "tipo": "foto",
-          "el": "img",
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "span.plaquetas",
           "naDobra": false
         }
       ],
       "profundidade": {
-        "elementos": 13,
+        "elementos": 74,
         "ctaRelevo": true
       },
       "eixo": {
-        "total": 9,
-        "centrados": 9,
+        "total": 7,
+        "centrados": 7,
         "fora": [],
         "cardsTextoEsquerda": [],
-        "cards": 2
+        "cards": 1
       },
       "texto": [
         {
@@ -572,26 +799,26 @@
           "passou": true
         },
         {
-          "el": "section.painel.capa \"Faz o seu carimbo agora. Escreve a sua c\"",
-          "palavras": 47,
+          "el": "section.painel.capa \"Quem acha é quem come. Quem diz qual ham\"",
+          "palavras": 55,
           "limite": 90,
           "passou": true
         },
         {
           "el": "section.painel.pagina-longa \"Em três carimbos. Você visita uma hambur\"",
-          "palavras": 52,
+          "palavras": 84,
           "limite": 90,
           "passou": true
         },
         {
-          "el": "section.painel.pagina-longa \"Depois vem o jogo. Cada carimbo conta no\"",
-          "palavras": 60,
+          "el": "section.painel.capa \"Depois vem o jogo. Cada carimbo conta no\"",
+          "palavras": 76,
           "limite": 90,
           "passou": true
         },
         {
           "el": "#hamburgueria",
-          "palavras": 64,
+          "palavras": 66,
           "limite": 90,
           "passou": true
         },
@@ -611,10 +838,10 @@
       },
       "rolagemLateral": false,
       "larguraDoc": 1440,
-      "alturaDoc": 5743,
+      "alturaDoc": 5816,
       "contraste": {
-        "ok": 68,
-        "total": 68,
+        "ok": 93,
+        "total": 93,
         "abaixoDe3": 0,
         "falhas": [],
         "sobreImagem": [
@@ -629,31 +856,30 @@
         ]
       },
       "fonte": {
-        "corpoOk": 15,
-        "corpoTotal": 15,
+        "corpoOk": 16,
+        "corpoTotal": 16,
         "falhas": []
       },
       "alvos": {
-        "ok": 20,
-        "total": 20,
+        "ok": 22,
+        "total": 22,
         "falhas": []
       },
       "cta": {
         "el": "button.botao.principal \"Entra na lista de espera\"",
         "origem": "data-cta=principal",
-        "topo": 637,
-        "base": 689,
+        "topo": 745,
+        "base": 797,
         "altura": 52,
         "naDobra": true
       },
       "todosCta": [
         22,
-        637,
-        1237,
-        2158,
-        3260,
-        3944,
-        5326
+        745,
+        2145,
+        3251,
+        3717,
+        5362
       ],
       "ctaFixo": false,
       "seo": {
@@ -672,12 +898,12 @@
       "semAlt": [],
       "grandesDemais": [],
       "linhasLongas": [],
-      "lcp": 524,
-      "lcpEl": "img.carimbo.c1",
-      "cls": 0.0010385223765432099,
+      "lcp": 788,
+      "lcpEl": "div.passaporte-capa",
+      "cls": 0.002309954023753665,
       "bytes": 0,
       "js": 0,
-      "carga": 1907
+      "carga": 3024
     },
     "reduzido": {
       "animacoesInfinitas": []

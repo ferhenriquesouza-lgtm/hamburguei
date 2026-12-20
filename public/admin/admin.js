@@ -1,5 +1,6 @@
 // Hamburguei · admin da lista de espera. Lê /api/admin/lista (com o cookie da sessão) e monta a tela.
-// Tudo que veio do formulário do site entra como texto (textContent), nunca como HTML.
+// Tudo que veio do formulário do site entra como texto (textContent), nunca como HTML; o carimbinho de
+// cada cadastro sai do carimbo.js, que escapa o texto antes de montar o SVG.
 (() => {
   const $ = (id) => document.getElementById(id);
   const telas = ['abrindo', 'entrar', 'painel', 'falha'];
@@ -8,7 +9,7 @@
 
   function mostrar(qual) {
     for (const t of telas) $(t).hidden = t !== qual;
-    $('controles').hidden = qual !== 'painel';
+    document.body.dataset.tela = qual;
   }
 
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
@@ -22,17 +23,23 @@
   }
 
   const fuso = { timeZone: 'America/Sao_Paulo' };
+  const partes = (data, opcoes) => Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { ...fuso, ...opcoes }).formatToParts(data).map((x) => [x.type, x.value]));
+  const deUtc = (utc) => new Date(String(utc).replace(' ', 'T') + 'Z');
   function quando(utc) {
-    const data = new Date(String(utc).replace(' ', 'T') + 'Z');
-    const p = Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { ...fuso, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-      .formatToParts(data).map((x) => [x.type, x.value]));
+    const p = partes(deUtc(utc), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     return `${p.day}/${p.month} às ${p.hour}h${p.minute}`;
   }
   function horaAgora(iso) {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { ...fuso, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-      .formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+    const p = partes(new Date(iso), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     return `${p.hour}h${p.minute}`;
   }
+  const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+  function dataCarimbo(utc) {
+    const p = partes(deUtc(utc), { day: '2-digit', month: 'numeric', year: 'numeric' });
+    return `${p.day} ${MESES[+p.month - 1]} ${p.year}`;
+  }
+  // AAAA-MM-DD do dia em Brasília (igual ao "dia" que a API devolve)
+  const diaDe = (data) => { const p = partes(data, { day: '2-digit', month: '2-digit', year: 'numeric' }); return `${p.year}-${p.month}-${p.day}`; };
 
   function el(tag, classe, texto) {
     const e = document.createElement(tag);
@@ -41,25 +48,72 @@
     return e;
   }
 
+  // gráfico: os últimos 14 dias, com zero nos dias sem cadastro
+  function desenharDias() {
+    const conta = Object.fromEntries((dados.por_dia || []).map((d) => [d.dia, d.n]));
+    const agora = new Date(dados.agora);
+    const dias = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(agora.getTime() - i * 86400000);
+      const chave = diaDe(d);
+      const [, mes, dia] = chave.split('-');
+      dias.push({ chave, rotulo: `${dia}/${mes}`, n: conta[chave] || 0, hoje: i === 0 });
+    }
+    const maior = Math.max(1, ...dias.map((d) => d.n));
+    const iMaior = dias.reduce((m, d, i) => (d.n > dias[m].n ? i : m), 0);
+    const grafico = $('grafico');
+    const rotulos = $('dias-rotulos');
+    const tabela = $('tabela-dias').tBodies[0];
+    grafico.replaceChildren(); rotulos.replaceChildren(); tabela.replaceChildren();
+    dias.forEach((d, i) => {
+      const nome = d.hoje ? 'hoje' : d.rotulo;
+      const dica = `${nome}: ${plural(d.n, 'cadastro', 'cadastros')}`;
+      const col = el('div', d.hoje ? 'dia hoje' : 'dia');
+      col.tabIndex = 0;
+      col.dataset.dica = dica;
+      col.setAttribute('role', 'img');
+      col.setAttribute('aria-label', dica);
+      const barra = el('span', 'barra');
+      barra.style.height = d.n ? `${(d.n / maior) * 100}%` : '2px';
+      if (d.n && (d.hoje || i === iMaior)) { // número só em hoje e no maior dia (o resto fica no toque)
+        const v = el('span', 'valor', String(d.n));
+        v.style.bottom = `${(d.n / maior) * 100}%`;
+        col.append(v);
+      }
+      col.append(barra);
+      grafico.append(col);
+      const marco = d.hoje || i === 0 || i === 7;
+      rotulos.append(el('span', `${marco ? 'marco' : ''}${d.hoje ? ' hoje' : ''}`.trim() || null, nome));
+      const tr = document.createElement('tr');
+      tr.append(el('td', null, nome), el('td', null, String(d.n)));
+      tabela.append(tr);
+    });
+  }
+
   function desenharLista() {
     const ol = $('registros');
     ol.replaceChildren();
-    const total = dados.itens.length;
     const itens = dados.itens.filter((r) => filtro === 'todos' || r.tipo === filtro);
     itens.forEach((r) => {
       const posicao = dados.total - dados.itens.indexOf(r); // ordem de chegada: o primeiro é o nº 1
       const tel = telefone(r.whatsapp);
       const ehCasa = r.tipo === 'hamburgueria';
+      const cidade = String(r.cidade || '').trim();
       const li = el('li', 'registro');
-      li.append(el('span', 'n', `nº ${posicao}`));
+
+      const mini = el('span', 'mini');
+      mini.setAttribute('aria-hidden', 'true');
+      if (typeof carimboHamburguei === 'function') {
+        mini.innerHTML = carimboHamburguei({ nome: (cidade || 'SUA CIDADE').toUpperCase().slice(0, 22), cidade: ehCasa ? 'PARCEIRA' : 'FUNDADOR', data: dataCarimbo(r.criado_em), semNumero: true, tam: 56, rot: 0, semente: (r.id % 9) + 2 });
+      }
+      li.append(mini, el('span', 'n', `nº ${posicao}`));
 
       const meio = el('div');
       const quem = el('p', ehCasa ? 'quem' : 'quem inteiro', ehCasa ? (r.casa || 'Hamburgueria sem nome') : tel.texto);
       if (ehCasa) quem.append(el('span', 'tipo', 'hamburgueria'));
       meio.append(quem);
-      // cidade, telefone e data; telefone e data nunca quebram no meio
-      const onde = el('p', 'onde');
-      [String(r.cidade || '').trim(), ehCasa ? tel.texto : null, quando(r.criado_em)].filter(Boolean).forEach((t, i) => {
+      const onde = el('p', 'onde'); // cidade, telefone e data; telefone e data nunca quebram no meio
+      [cidade, ehCasa ? tel.texto : null, quando(r.criado_em)].filter(Boolean).forEach((t, i) => {
         if (i) onde.append(', ');
         onde.append(i === 0 ? document.createTextNode(t) : el('span', 'inteiro', t));
       });
@@ -83,9 +137,11 @@
       }
       ol.append(li);
     });
-    $('vazio').hidden = itens.length > 0;
-    if (!itens.length && total) $('vazio').textContent = 'Nenhum cadastro desse tipo ainda.';
-    else if (!total) $('vazio').textContent = 'Ninguém aqui ainda. Quem entrar na lista pelo hamburguei.com.br aparece nesta página, o mais novo em cima.';
+    const vazio = $('vazio');
+    vazio.hidden = itens.length > 0;
+    vazio.textContent = dados.total
+      ? 'Nenhum cadastro desse tipo ainda.'
+      : 'Ninguém aqui ainda. Quem entrar na lista pelo hamburguei.com.br aparece nesta página, o mais novo em cima.';
   }
 
   function desenhar() {
@@ -97,9 +153,17 @@
     const cidades = $('lista-cidades');
     cidades.replaceChildren();
     if (!dados.cidades.length) cidades.append(el('li', 'nenhuma', 'Ninguém ainda.'));
+    const maior = Math.max(1, ...dados.cidades.map((c) => c.n));
     for (const c of dados.cidades) {
       const li = el('li');
-      li.append(el('span', null, c.cidade), el('span', 'n', c.n));
+      const linha = el('span', 'linha');
+      linha.append(el('span', null, c.cidade), el('span', null, String(c.n)));
+      const trilho = el('span', 'trilho');
+      trilho.setAttribute('aria-hidden', 'true');
+      const cheio = el('i');
+      cheio.style.width = `${(c.n / maior) * 100}%`;
+      trilho.append(cheio);
+      li.append(linha, trilho);
       cidades.append(li);
     }
 
@@ -107,9 +171,10 @@
     const nomes = { todos: 'Todos', visitante: 'Pessoas', hamburgueria: 'Hamburguerias' };
     document.querySelectorAll('.filtro').forEach((b) => {
       const f = b.dataset.filtro;
-      b.replaceChildren(document.createTextNode(`${nomes[f]} `), el('span', 'n', contagem[f]));
+      b.replaceChildren(document.createTextNode(`${nomes[f]} `), el('span', 'n', String(contagem[f])));
       b.setAttribute('aria-pressed', String(f === filtro));
     });
+    desenharDias();
     desenharLista();
     mostrar('painel');
   }

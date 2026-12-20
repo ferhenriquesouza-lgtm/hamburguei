@@ -1,15 +1,23 @@
-/* Hamburguei · página de lançamento. Cor, fonte e logo vêm da marca (marca/design-guide.md); medidas do
-   chicote (chicote/medidas/tokens.css, público geral, aparelho médio). Nada fora dos tokens sem porquê. */
+/* Hamburguei · página de lançamento, versão 2 (2026-12-20): o passaporte inteiro (a capa, a página de dados,
+   as páginas de visto, o painel de embarque, o cartão de embarque e a contracapa). Cor, fonte e logo vêm da
+   marca (marca/design-guide.md); medidas do chicote (chicote/medidas/tokens.css); capítulos e porquês em
+   chicote/composicao.md. Nada fora dos tokens sem porquê. O admin (/admin) usa a base daqui (até "a página"). */
 :root {
   /* marca */
   --papel: #F2EEE5; --marinho: #1C2B4A; --vermelho: #C62F2B; --dourado: #D9A441;
-  --mesa: #E7E1D5;                      /* papel a 92%: só atrás dos painéis (composicao.md) */
+  --mesa: #E7E1D5;                      /* papel a 92%: só atrás dos painéis */
+  --folha: #FBF8F2;                     /* a página de dentro do passaporte, um tom mais clara que o papel */
+  --capa-funda: #15213B;                /* marinho com mais tinta: a lombada da capa e o fundo do painel de partidas */
+  --plaqueta: #0F1830;                  /* a plaqueta que vira no painel de partidas */
   --texto-suave: rgb(28 43 74 / .78);
+  --texto-claro: rgb(242 238 229 / .86); /* texto de apoio sobre a capa */
   --borda: rgb(28 43 74 / .15);
   --pauta: rgb(28 43 74 / .045);
+  --fio-capa: url("../img/fio-rosa.svg");   /* o fio de segurança (guilhoché) da capa, gerado por gera-fio.cjs */
+  --fio-ondas: url("../img/fio-ondas.svg");
   --fonte-titulo: "Baloo 2", "Nunito", sans-serif;
   --fonte-texto: "Nunito", "Helvetica Neue", Arial, sans-serif;
-  --fonte-carimbo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fonte-carimbo: "Barlow Condensed", "Arial Narrow", sans-serif; /* o carimbo, a faixa do passaporte e o painel */
   /* medidas (chicote) */
   --t0: 17px; --t1: 21px; --t2: 27px; --t3: 33px; --t4: 42px; --t5: 52px; --t6: 65px;
   --tm1: 14px; --tm2: 13px;
@@ -19,11 +27,12 @@
   --margem: clamp(20px, 5vw, 40px);
   --conteudo: 1200px;
   --alvo: 44px; --alvo-cta: 52px;
-  --canto-painel: 28px; --canto-cartao: 20px; --canto-botao: 10px; --canto-etiqueta: 8px;
+  --canto-painel: 28px; --canto-cartao: 20px; --canto-botao: 10px; --canto-etiqueta: 8px; --canto-pagina: 14px;
   /* profundidade: luz cinza-quente, sem cor (17-atmosfera) */
   --sombra-1: 0 1px 2px rgb(60 45 20 / .12), 0 2px 6px rgb(60 45 20 / .08);
   --sombra-2: 0 2px 4px rgb(60 45 20 / .10), 0 12px 24px -6px rgb(60 45 20 / .18), 0 24px 48px -16px rgb(60 45 20 / .18);
   --sombra-3: 0 4px 8px rgb(60 45 20 / .10), 0 24px 40px -12px rgb(60 45 20 / .24), 0 48px 80px -24px rgb(60 45 20 / .26);
+  --sombra-capa: 0 3px 6px rgb(20 20 40 / .25), 0 30px 60px -18px rgb(10 15 35 / .55), 0 60px 90px -40px rgb(10 15 35 / .45);
   --curva: cubic-bezier(.2, .8, .2, 1);
   --dur-curta: 160ms; --dur-media: 320ms; --dur-carimbo: 700ms;
 }
@@ -48,15 +57,20 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--dourado); outline-offset: 3px; border-radius: 4px; }
 .centro { text-align: center; margin-left: auto; margin-right: auto; }
 .miolo { width: min(100%, var(--conteudo)); margin: 0 auto; padding: 0 var(--margem); }
-.miolo.estreito { max-width: 760px; }
+.miolo.estreito { max-width: 820px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* painéis: a moldura (18-nivel) */
+/* painéis: a moldura */
 .painel { position: relative; border-radius: var(--canto-painel); overflow: clip; isolation: isolate; }
 .painel + .painel { margin-top: 12px; }
-.capa { background-color: var(--marinho); color: var(--papel); background-image: radial-gradient(80% 60% at 50% 0%, rgb(217 164 65 / .16), transparent 70%), linear-gradient(180deg, #1f2f52, var(--marinho) 60%); }
+.capa {
+  background-color: var(--marinho); color: var(--papel);
+  background-image: radial-gradient(70% 55% at 50% 0%, rgb(217 164 65 / .16), transparent 70%), var(--fio-ondas), linear-gradient(180deg, #1f2f52, var(--marinho) 60%);
+  background-size: auto, cover, auto;
+}
 .pagina-longa { background-color: var(--papel); background-image: radial-gradient(60% 50% at 8% 0%, rgb(217 164 65 / .14), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); }
 
-/* botões: o da marca, com relevo de tinta (17-atmosfera) */
+/* botões: o da marca, com relevo de tinta */
 .botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--alvo-cta); padding: 12px 24px; border-radius: var(--canto-botao); font: 700 var(--t0)/1 var(--fonte-texto); text-decoration: none; cursor: pointer; border: 0; transition: transform var(--dur-curta) var(--curva), box-shadow var(--dur-curta) var(--curva); }
 .botao.principal { color: var(--papel); background-color: var(--vermelho); background-image: linear-gradient(180deg, #d13d38, var(--vermelho) 55%, #b32a26); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -2px 0 rgb(90 18 16 / .45), 0 1px 0 #8f201d, 0 10px 22px -8px rgb(198 47 43 / .45), 0 3px 6px rgb(60 45 20 / .18); }
 .botao.principal:hover { transform: translateY(-2px); }
@@ -66,14 +80,14 @@ a { color: inherit; }
 .botao.pequeno { min-height: var(--alvo); padding: 8px 16px; font-size: var(--tm1); }
 form .botao { width: 100%; }
 
-/* cabeçalho: estático, curto, marca + um botão (14-cabecalho) */
+/* cabeçalho: estático, curto, marca + um botão */
 .topo { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--margem); max-width: calc(var(--conteudo) + 2 * var(--margem)); margin: 0 auto 12px; }
 .topo .marca { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 800 24px/1 var(--fonte-titulo); letter-spacing: -0.01em; color: var(--marinho); min-height: var(--alvo); }
 .topo .marca svg { color: var(--vermelho); }
 @media (min-width: 900px) { .topo { height: 64px; } }
 
-/* formulário: a página de dados do passaporte (06-conversao) */
-.lista, .demo-form { display: grid; gap: var(--e2); margin-top: var(--e3); max-width: 440px; }
+/* formulário */
+.lista, .demo-form { display: grid; gap: var(--e2); }
 .campo { display: grid; gap: 6px; }
 .campo > span { font-size: var(--tm1); font-weight: 700; }
 .campo input { width: 100%; min-height: var(--alvo-cta); padding: 10px 14px; border-radius: var(--canto-botao); border: 1px solid var(--borda); background: #fff; color: var(--marinho); font: 400 var(--t0)/1.2 var(--fonte-texto); }
@@ -85,135 +99,215 @@ form .botao { width: 100%; }
 .micro { font-size: var(--tm1); color: var(--texto-suave); text-align: center; }
 .aviso { font-size: var(--tm1); font-weight: 700; min-height: 0; text-align: center; }
 .aviso:empty { display: none; }
-.lista.enviada .campo, .lista.enviada .botao, .lista.enviada .micro { display: none; }
-.sucesso { display: grid; justify-items: center; gap: var(--e2); padding: var(--e3) 0; }
+.lista.enviada .campo, .lista.enviada .campos, .lista.enviada .botao, .lista.enviada .micro { display: none; }
+.sucesso { display: grid; justify-items: center; gap: var(--e2); padding: var(--e3) 0; text-align: center; }
 .sucesso .selo { width: 200px; height: 200px; }
 
-/* 1 · hero */
-.painel.hero { overflow: visible; z-index: 2; }
-.hero-visual { position: relative; z-index: 2; }
-.hero { background-color: var(--papel); background-image: radial-gradient(70% 55% at 12% 0%, rgb(217 164 65 / .18), transparent 70%), radial-gradient(40% 40% at 100% 100%, rgb(198 47 43 / .06), transparent 70%); padding: var(--e5) 0 0; }
-.hero-grade { display: grid; gap: var(--e5); }
-.hero-texto { max-width: 560px; }
-.apoio { margin-top: var(--e2); font-size: var(--t1); line-height: 1.4; color: var(--texto-suave); }
-.passaporte { position: relative; aspect-ratio: 5 / 4; background-color: #FBF8F2; background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border: 1px solid var(--borda); border-radius: var(--canto-cartao); box-shadow: var(--sombra-3); transform: rotate(-2deg); margin: var(--e2) auto 0; width: min(100%, 560px); }
-.passaporte .carimbo { position: absolute; mix-blend-mode: multiply; }
-.passaporte .c1 { width: 50%; left: 4%; top: 6%; transform: rotate(-9deg); }
-.passaporte .c2 { width: 42%; left: 44%; top: 44%; transform: rotate(7deg); }
-.passaporte .c3 { width: 38%; left: 58%; top: 3%; transform: rotate(-4deg); }
-.passaporte .c4 { width: 40%; left: 5%; top: 57%; transform: rotate(11deg); }
-.hero-visual { margin-bottom: -64px; }      /* costura 1 → 2: a página invade o painel marinho */
+/* ---------------- a página ---------------- */
+
+/* peças do passaporte que se repetem */
+.num-pag { position: absolute; bottom: 16px; font: 700 var(--tm1)/1 var(--fonte-carimbo); letter-spacing: .06em; color: var(--texto-suave); }
+.tarja { display: grid; gap: 2px; margin: var(--e2) calc(-1 * var(--pad, 24px)) 0; padding: 12px var(--pad, 24px) 14px; border-top: 1px solid var(--borda); background: rgb(28 43 74 / .035); font: 700 17px/1.3 var(--fonte-carimbo); letter-spacing: .12em; color: var(--texto-suave); white-space: nowrap; overflow: hidden; }
+.tarja::before { content: attr(data-l1); overflow: hidden; }
+.tarja::after { content: attr(data-l2); overflow: hidden; }
+.num-pag::before, .capa-nome::before, .capa-titulo::before { content: attr(data-t); } /* texto de enfeite: fora da contagem de palavras e do leitor de tela */
+
+/* 1 · a capa e a página de dados */
+.painel.hero { background-color: var(--papel); background-image: radial-gradient(60% 60% at 85% 10%, rgb(217 164 65 / .16), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); overflow: visible; z-index: 2; padding: 0 0 var(--e6); }
+.hero-grade { display: grid; }
+/* no celular a capa é o fundo do topo: o título mora nela e a página de dados sai de baixo dela (costura) */
+.hero-capa { position: relative; overflow: hidden; margin: 0 calc(-1 * var(--margem)); padding: var(--e5) var(--margem) var(--e8); border-radius: var(--canto-painel) var(--canto-painel) 0 0; color: var(--papel); background-color: var(--marinho); background-image: radial-gradient(80% 70% at 100% 0%, rgb(217 164 65 / .18), transparent 70%), var(--fio-capa); background-size: auto, cover; }
+.hero-capa h1, .hero-capa .apoio { position: relative; z-index: 1; }
+.hero-capa .apoio { color: var(--texto-claro); margin-top: var(--e2); max-width: 34ch; }
+.hero-brasao { position: absolute; right: -26px; top: 22px; width: 150px; height: 150px; color: var(--dourado); opacity: .35; transform: rotate(-8deg); }
+.dados { --pad: 20px; position: relative; z-index: 2; margin-top: calc(-1 * var(--e5)); padding: 20px var(--pad) 0; background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-cartao); box-shadow: var(--sombra-3); overflow: hidden; }
+.dados .campos { display: grid; gap: var(--e2); }
+.passaporte { position: relative; height: 330px; margin-top: var(--e4); perspective: 1600px; } /* a capa abre em 3D a partir da lombada */
+.passaporte-capa { display: none; }
+.pagina-dentro { position: absolute; left: 50%; top: 10px; width: 300px; height: 300px; margin-left: -150px; transform: rotate(3deg); background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: 10px var(--canto-pagina) var(--canto-pagina) 10px; box-shadow: var(--sombra-3); overflow: hidden; }
+.pagina-dentro .carimbo { position: absolute; width: 150px; mix-blend-mode: multiply; transform: rotate(var(--giro)); }
+.pagina-dentro .c1 { left: 14px; top: 16px; --giro: -10deg; }
+.pagina-dentro .c2 { right: 10px; top: 70px; --giro: 8deg; }
+.pagina-dentro .c3 { left: 70px; bottom: 6px; width: 130px; --giro: -4deg; }
+.pagina-dentro .num-pag { right: 18px; }
 @media (min-width: 900px) {
-  .hero { padding: var(--e10) 0 0; }
-  .hero-grade { grid-template-columns: 7fr 5fr; align-items: start; gap: var(--e8); }
-  .hero-texto { padding-bottom: var(--e10); }
-  .hero-visual { margin-top: var(--e6); margin-bottom: -96px; width: 560px; max-width: none; justify-self: end; align-self: end; margin-right: -72px; }   /* sangra à direita e desce 96px por cima do painel marinho (costura 1 → 2) */
+  .painel.hero { padding: var(--e10) 0 var(--e10); }
+  .hero-grade { grid-template-columns: 6fr 6fr; align-items: center; gap: var(--e6); }
+  .hero-capa { overflow: visible; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--marinho); }
+  /* porquê: título de capa de revista (nível de referência, 56 a 96px); 4 linhas curtas ao lado do passaporte */
+  .hero-capa h1 { font-size: clamp(56px, 4.2vw + 14px, 76px); line-height: 1; letter-spacing: -0.02em; }
+  .hero-capa .apoio { color: var(--texto-suave); font-size: var(--t1); margin-top: var(--e3); }
+  .hero-brasao { display: none; }
+  .dados { --pad: 28px; margin-top: var(--e5); padding-top: 26px; }
+  .dados .campos { grid-template-columns: 1fr 1fr; }
+  .passaporte { height: 640px; margin-top: 0; }
+  .passaporte-capa { display: grid; position: absolute; z-index: 2; left: 0; top: 56px; width: 370px; height: 510px; transform: rotate(-6deg) rotateY(-16deg); transform-origin: 0 50%; justify-items: center; align-content: start; gap: 14px; padding-top: 92px; border-radius: 16px 22px 22px 16px; color: var(--dourado); background-color: var(--marinho); background-image: var(--fio-capa); background-size: cover; box-shadow: inset 7px 0 0 var(--capa-funda), inset 0 0 0 1px rgb(0 0 0 / .25), var(--sombra-capa); }
+  .simbolo-ouro { width: 140px; height: 140px; filter: drop-shadow(0 1px 0 rgb(0 0 0 / .45)) drop-shadow(0 -1px 0 rgb(255 230 170 / .2)); }
+  .capa-nome { font: 800 48px/1 var(--fonte-titulo); letter-spacing: -0.01em; text-shadow: 0 1px 0 rgb(0 0 0 / .45); }
+  .capa-titulo { font: 700 19px/1.2 var(--fonte-texto); }
+  .chip { position: absolute; left: 50%; bottom: 34px; width: 46px; height: 30px; margin-left: -23px; border: 2px solid var(--dourado); border-radius: 6px; opacity: .85; }
+  .chip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--dourado); border-radius: 50%; }
+  .pagina-dentro { left: auto; right: 0; top: 10px; margin: 0; width: 380px; height: 540px; transform: rotate(6deg); }
+  .pagina-dentro .carimbo { width: 152px; }
+  .pagina-dentro .c1 { left: auto; right: 20px; top: 34px; }
+  .pagina-dentro .c2 { right: 30px; top: 200px; }
+  .pagina-dentro .c3 { left: auto; right: 22px; bottom: 54px; width: 140px; }
+}
+/* a capa se abre e os carimbos batem um por um quando a página abre */
+@keyframes abrir-capa { from { transform: rotate(-6deg) rotateY(0deg); } to { transform: rotate(-6deg) rotateY(-16deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .passaporte-capa { animation: abrir-capa 1.1s var(--curva) .15s both; }
+  .pagina-dentro .carimbo { animation: carimbar var(--dur-carimbo) cubic-bezier(.2, .7, .2, 1) both; }
+  .pagina-dentro .c1 { animation-delay: .5s; }
+  .pagina-dentro .c2 { animation-delay: 1.1s; }
+  .pagina-dentro .c3 { animation-delay: 1.7s; }
 }
 
-/* 2 · demonstração */
-.demo { padding: calc(64px + var(--e6)) 0 var(--e8); }
-.demo-grade { display: grid; gap: var(--e5); }
-.demo-texto p { color: rgb(242 238 229 / .85); margin-top: var(--e2); }
-.demo-texto h2 { color: var(--papel); }
-.pagina-papel { background-color: #FBF8F2; background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-cartao); box-shadow: var(--sombra-3); padding: var(--e4); display: grid; place-items: center; min-height: 320px; margin: 0 auto; width: min(100%, 420px); }
+/* 2 · a história: a declaração da marca, uma vez na página */
+.painel.historia { padding: var(--e12) 0 var(--e16); overflow: visible; z-index: 3; }
+.declaracao { font-size: clamp(33px, 3vw + 18px, 62px); line-height: 1.04; letter-spacing: -0.02em; color: var(--papel); max-width: 19ch; }
+.declaracao .apagada { color: rgb(242 238 229 / .58); }
+.historia-texto { margin-top: var(--e4); max-width: 42ch; font-size: var(--t1); color: var(--texto-claro); }
+.assinatura { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: var(--e4); font-weight: 700; color: var(--dourado); }
+.assinatura svg { width: 22px; height: 22px; flex-shrink: 0; }
+.selo-costura { position: absolute; z-index: 4; right: 9%; bottom: -76px; width: 150px; transform: rotate(-10deg); }
+@media (min-width: 900px) { .selo-costura { width: 240px; bottom: -110px; right: 11%; } }
+
+/* 3 · como funciona: o passaporte aberto */
+.como { padding: var(--e12) 0 var(--e10); }
+.livro { display: grid; margin: var(--e6) auto 0; max-width: 1080px; background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-pagina); box-shadow: var(--sombra-3); }
+.folha { position: relative; padding: var(--e5) var(--e3) var(--e8); }
+.folha.direita { box-shadow: inset 0 22px 26px -24px rgb(28 43 74 / .35); } /* a dobra entre as páginas, no celular em pé */
+.vistos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3); }
+.visto { display: grid; grid-template-columns: 104px 1fr; gap: var(--e2); align-items: center; }
+.visto img { width: 104px; height: 104px; mix-blend-mode: multiply; transform: rotate(var(--giro, -6deg)); }
+.visto:nth-child(2) img { --giro: 7deg; }
+.visto:nth-child(3) img { --giro: -3deg; }
+.visto h3 { font-size: var(--t1); }
+.visto p { color: var(--texto-suave); margin-top: 4px; }
+.folha.esquerda .num-pag { left: 28px; }
+.folha.direita .num-pag { right: 28px; }
+.folha.direita { display: grid; justify-items: center; align-content: start; gap: var(--e2); text-align: center; }
+.folha.direita > p { max-width: 34ch; color: var(--texto-suave); }
+.demo-form { width: min(100%, 340px); }
 .demo-selo { width: 240px; height: 240px; display: grid; place-items: center; }
 .demo-selo svg { width: 100%; height: 100%; }
-.ponte { margin-top: var(--e4); font-weight: 700; }
-.ponte a { margin-left: 6px; }
-.ponte.clara { color: var(--papel); padding: 0 var(--margem) var(--e6); }
-.demo .ponte { color: var(--papel); }
-.demo .ponte a { color: var(--dourado); }
+.ponte { font-weight: 700; }
+.ponte a { color: var(--vermelho); }
 @media (min-width: 900px) {
-  .demo { padding: calc(64px + var(--e8)) 0 var(--e10); }
-  .demo-grade { grid-template-columns: 5fr 7fr; align-items: center; gap: var(--e8); }
-  .demo-selo { width: 300px; height: 300px; }
-  .pagina-papel { min-height: 400px; }
+  .livro { grid-template-columns: 1fr 1fr; background-image: linear-gradient(90deg, transparent calc(50% - 30px), rgb(28 43 74 / .11) 50%, transparent calc(50% + 30px)), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); }
+  .folha { padding: var(--e6) var(--e6) var(--e10); }
+  .folha.direita { box-shadow: none; }
+  .visto { grid-template-columns: 132px 1fr; gap: var(--e3); }
+  .visto img { width: 132px; height: 132px; }
+  .demo-selo { width: 270px; height: 270px; }
+}
+/* os vistos batem quando o livro aparece (só com JS e sem pedido de menos movimento) */
+.js-movimento .livro:not(.visivel) .visto img { opacity: 0; }
+.livro.visivel .visto img { animation: carimbar var(--dur-carimbo) cubic-bezier(.2, .7, .2, 1) both; }
+.livro.visivel .visto:nth-child(2) img { animation-delay: .35s; }
+.livro.visivel .visto:nth-child(3) img { animation-delay: .7s; }
+
+/* 4 · o jogo: o painel de embarque */
+.jogo { padding: var(--e10) 0 var(--e16); }
+.jogo-grade { display: grid; gap: var(--e6); }
+.jogo h2 { color: var(--papel); font-size: clamp(var(--t3), 3vw + 10px, 60px); line-height: 1.02; }
+.jogo .apoio { color: var(--texto-claro); margin-top: var(--e2); }
+.abas { display: flex; flex-wrap: wrap; gap: var(--e1); margin-top: var(--e4); }
+.aba { min-height: var(--alvo); padding: 0 18px; border-radius: 999px; border: 1px solid rgb(242 238 229 / .4); background: transparent; color: var(--papel); font: 700 15px/1 var(--fonte-texto); cursor: pointer; transition: background-color var(--dur-curta) var(--curva), color var(--dur-curta) var(--curva); }
+.aba[aria-pressed="true"] { background: var(--dourado); border-color: var(--dourado); color: var(--marinho); }
+.fundador { display: grid; grid-template-columns: 84px 1fr; gap: var(--e2); align-items: center; margin-top: var(--e4); padding: 12px var(--e2); background-color: var(--folha); color: var(--marinho); border-radius: var(--canto-cartao); box-shadow: var(--sombra-2); }
+.fundador img { width: 84px; height: 84px; mix-blend-mode: multiply; transform: rotate(6deg); }
+.fundador p { font-size: 16px; line-height: 1.4; }
+.jogo .botao.principal { margin-top: var(--e4); }
+.painel-partidas { padding: var(--e2) 14px; background-color: var(--capa-funda); border-radius: var(--canto-cartao); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), inset 0 1px 0 rgb(255 255 255 / .08), 0 30px 60px -20px rgb(0 0 0 / .5); }
+.pp-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--e2); max-width: none; margin-bottom: 12px; color: var(--dourado); font-weight: 700; font-size: 15px; }
+.pp-cab b { font: 800 var(--t1)/1.1 var(--fonte-titulo); color: var(--papel); }
+.pp-tabela { width: 100%; border-collapse: collapse; }
+.pp-tabela th { text-align: left; font: 700 var(--tm2)/1 var(--fonte-texto); color: rgb(242 238 229 / .72); padding: 0 6px 10px 0; }
+.pp-tabela td { padding: 6px 6px 6px 0; border-top: 1px solid rgb(255 255 255 / .07); }
+.pp-cidades { display: none; }
+.plaquetas { display: inline-flex; gap: 3px; perspective: 320px; } /* a plaqueta vira em 3D, como no painel de aeroporto */
+.plaqueta { position: relative; display: inline-grid; place-items: center; width: 22px; height: 32px; border-radius: 4px; background: var(--plaqueta); font: 700 21px/1 var(--fonte-carimbo); color: var(--papel); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .05); }
+.plaqueta::before { content: attr(data-c); }
+.plaqueta::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(0 0 0 / .6); }
+.ouro .plaqueta { background: var(--dourado); color: var(--marinho); }
+.plaqueta.vira { animation: virar .34s var(--curva) both; }
+@keyframes virar { 0%, 100% { transform: rotateX(0); } 50% { transform: rotateX(88deg); } }
+.pp-nota { margin-top: 12px; font-size: var(--tm1); color: rgb(242 238 229 / .72); text-align: center; max-width: none; }
+@media (min-width: 600px) {
+  .pp-cidades { display: table-cell; }
+  .plaqueta { width: 30px; height: 44px; font-size: 30px; border-radius: 5px; }
+  .plaquetas { gap: 4px; }
+  .painel-partidas { padding: var(--e3) var(--e4) var(--e3); }
+}
+/* no celular, o painel vem logo depois das abas que mandam nele; o cartão de fundador e o botão, depois */
+@media (max-width: 899px) {
+  .jogo-grade { display: flex; flex-direction: column; gap: 0; }
+  .jogo-texto { display: contents; }
+  .jogo-texto h2 { order: 1; }
+  .jogo .apoio { order: 2; }
+  .abas { order: 3; }
+  .painel-partidas { order: 4; margin-top: var(--e3); }
+  .fundador { order: 5; }
+  .jogo .botao.principal { order: 6; align-self: flex-start; }
+}
+@media (min-width: 900px) {
+  .jogo-grade { grid-template-columns: 4fr 8fr; align-items: center; gap: var(--e8); }
+  .pp-cab b { font-size: var(--t2); }
 }
 
-/* 3 · como funciona: a escada (16-composicoes) */
-.como { padding: var(--e8) 0 var(--e6); margin-top: 12px; }
-.escada { list-style: none; margin: var(--e6) 0 0; padding: 0; display: grid; gap: var(--e6); }
-.passo { display: grid; justify-items: center; text-align: center; gap: var(--e1); opacity: 1; }
-.passo img { width: 180px; mix-blend-mode: multiply; transform: rotate(-7deg); }
-.passo:nth-child(2) img { width: 200px; transform: rotate(5deg); }
-.passo:nth-child(3) img { width: 240px; transform: rotate(-4deg); }
-.passo h3 { margin-top: var(--e2); max-width: 24ch; }
-.passo p { color: var(--texto-suave); max-width: 32ch; }
-.como .ponte { margin-top: var(--e8); }
-.como .ponte { display: grid; justify-items: center; gap: var(--e2); }
-.como .ponte p { font-weight: 700; }
+/* 5 · hamburguerias: o cartão de embarque, que sobe por cima do painel azul (costura 4 → 5) */
+.painel.casas { overflow: visible; z-index: 2; padding: 0 0 var(--e8); }
+.embarque { position: relative; display: grid; max-width: 1080px; margin: calc(-1 * var(--e12)) auto 0; background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-cartao); box-shadow: var(--sombra-3); overflow: hidden; }
+.embarque-corpo { padding: var(--e5) var(--e3); }
+.embarque-corpo h2 { font-size: clamp(var(--t3), 1.6vw + 18px, var(--t5)); line-height: 1.04; max-width: 16ch; }
+.embarque-corpo > p { color: var(--texto-suave); margin-top: var(--e2); }
+.embarque-corpo .lista { margin-top: var(--e4); }
+.campos3 { display: grid; gap: var(--e2); }
+.embarque-canhoto { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--e3); padding: var(--e5) var(--e3); text-align: center; color: var(--papel); background-color: var(--marinho); background-image: radial-gradient(80% 60% at 50% 0%, rgb(217 164 65 / .16), transparent 70%), var(--fio-ondas); background-size: auto, cover; border-top: 2px dashed rgb(242 238 229 / .45); }
+.canhoto-selo { width: 150px; height: 150px; padding: 8px; border-radius: 50%; background: var(--folha); box-shadow: var(--sombra-2); }
+.canhoto-selo img { mix-blend-mode: multiply; transform: rotate(-8deg); }
+.bilhete { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2) var(--e3); margin: 0; width: 100%; max-width: 300px; text-align: left; }
+.bilhete dt { font: 700 var(--tm2)/1.25 var(--fonte-texto); color: rgb(242 238 229 / .74); }
+.bilhete dd { margin: 2px 0 0; font: 800 var(--t1)/1.1 var(--fonte-titulo); color: var(--dourado); }
+.casas .ponte { margin-top: var(--e6); }
+@media (min-width: 700px) { .campos3 { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 900px) {
-  .como { padding: var(--e10) 0 var(--e8); }
-  .escada { grid-template-columns: repeat(3, 1fr); align-items: start; gap: var(--e3); }
-  .passo:nth-child(2) { transform: translateY(48px); }
-  .passo:nth-child(3) { transform: translateY(96px); }
-  .como .ponte { margin-top: calc(var(--e8) + 96px); }
-}
-@media (min-width: 900px) {
-    }
-
-/* 4 · o jogo: bento com hierarquia */
-.painel.jogo { padding: var(--e6) 0 var(--e8); border-top-left-radius: 0; border-top-right-radius: 0; margin-top: -1px; }
-.painel.como { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.apoio-secao { margin-top: var(--e2); color: var(--texto-suave); max-width: 46ch; }
-.bento { display: grid; gap: var(--e3); margin: var(--e6) auto; max-width: 960px; }
-.card { background: #FBF8F2; border: 1px solid var(--borda); border-radius: var(--canto-cartao); box-shadow: var(--sombra-2); padding: var(--e4); text-align: center; display: grid; justify-items: center; align-content: center; gap: var(--e2); }
-.card p { max-width: 30ch; }
-.posicoes { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
-.posicoes li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: var(--e2); padding: var(--e1) 0; border-top: 1px solid var(--borda); text-align: left; }
-.posicoes li:first-child { border-top: 0; }
-.pos { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgb(28 43 74 / .08); font: 800 var(--t0)/1 var(--fonte-titulo); }
-.ouro .pos { background: var(--dourado); }
-.nome { font-weight: 700; }
-.qtd { color: var(--texto-suave); font-size: var(--tm1); }
-.fundador img { width: 240px; mix-blend-mode: multiply; transform: rotate(6deg); }
-.clube img { width: 150px; mix-blend-mode: multiply; transform: rotate(-6deg); }
-.etiqueta { display: inline-flex; align-items: center; background: var(--dourado); color: var(--marinho); font-weight: 700; font-size: var(--tm1); padding: 7px 12px; border-radius: var(--canto-etiqueta); box-shadow: var(--sombra-1); }
-@media (min-width: 900px) {
-  .jogo { padding: var(--e8) 0 var(--e10); }
-  .bento { grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; }
-  .ranking { grid-row: 1 / 3; }
+  .embarque { grid-template-columns: 1fr 330px; }
+  .embarque-corpo { padding: var(--e6) var(--e6) var(--e6); }
+  .embarque-canhoto { border-top: 0; border-left: 2px dashed rgb(242 238 229 / .45); }
+  /* os furos do picote, na cor do painel em volta */
+  .embarque::before, .embarque::after { content: ""; position: absolute; z-index: 2; right: 316px; width: 28px; height: 28px; border-radius: 50%; background: var(--papel); }
+  .embarque::before { top: -14px; background: var(--marinho); } /* em cima, o furo mostra o painel azul de trás */
+  .embarque::after { bottom: -14px; }
 }
 
-/* 5 · hamburguerias */
-.painel.casas { padding: var(--e8) 0 0; margin-top: -32px; box-shadow: var(--sombra-3); }   /* costura 4 → 5: a capa sobe por cima */
-.casas-grade { display: grid; gap: var(--e5); }
-.casas-texto p { color: rgb(242 238 229 / .85); margin-top: var(--e2); }
-.placa-wrap { display: grid; place-items: center; }
-.placa { position: relative; width: min(100%, 320px); aspect-ratio: 105 / 148; background: var(--papel); color: var(--marinho); border-radius: 8px; box-shadow: var(--sombra-3); padding: 24px; transform: rotate(2deg); }
-.placa-titulo { font: 800 var(--t2)/1.05 var(--fonte-titulo); }
-.placa-texto { margin-top: 6px; font-size: 16px; line-height: 1.35; max-width: 22ch; }
-.qr { width: 46%; aspect-ratio: 1; margin-top: var(--e2); border: 3px solid var(--marinho); border-radius: 6px; background-image: repeating-linear-gradient(90deg, var(--marinho) 0 6px, transparent 6px 12px), repeating-linear-gradient(0deg, var(--marinho) 0 6px, transparent 6px 12px); background-blend-mode: multiply; opacity: .9; background-clip: content-box; padding: 8px; }
-.placa-selo { position: absolute; right: 8%; bottom: 14%; width: 42%; mix-blend-mode: multiply; transform: rotate(-8deg); }
-.placa-marca { position: absolute; left: 24px; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; font: 800 var(--t0)/1 var(--fonte-titulo); }
-.placa-marca svg { color: var(--vermelho); }
-@media (min-width: 900px) {
-  .casas { padding: var(--e10) 0 0; }
-  .casas-grade { grid-template-columns: 5fr 7fr; align-items: center; gap: var(--e8); }
-  .placa { width: 360px; }
-}
-
-/* 6 · perguntas: a conversa, centrada */
-.perguntas { background-color: var(--papel); background-image: radial-gradient(60% 50% at 90% 0%, rgb(217 164 65 / .14), transparent 70%); padding: var(--e8) 0 var(--e10); }
+/* 6 · perguntas: a página de observações */
+.perguntas { background-color: var(--mesa); background-image: radial-gradient(60% 50% at 90% 0%, rgb(217 164 65 / .16), transparent 70%); padding: var(--e10) 0; }
+.observacoes { position: relative; padding: var(--e6) var(--e3) var(--e10); background-color: var(--folha); background-image: repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); border-radius: var(--canto-pagina); box-shadow: var(--sombra-2); }
+.observacoes .num-pag { right: 28px; }
 .conversa { margin: var(--e6) 0 0; display: grid; gap: var(--e3); }
 .par { display: grid; justify-items: center; gap: var(--e1); text-align: center; }
 .par dt { display: inline-block; background: var(--mesa); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: var(--tm1); }
 .par dd { margin: 0; max-width: 46ch; }
-.ficha { display: grid; justify-items: center; gap: var(--e2); background: #FBF8F2; border: 1px solid var(--borda); border-radius: var(--canto-cartao); box-shadow: var(--sombra-1); padding: var(--e3); max-width: 460px; }
-.ficha-foto { width: 96px; height: 128px; border-radius: 12px; border: 1px solid var(--borda); background: var(--papel); display: grid; place-items: center; color: var(--vermelho); }
+.ficha { display: grid; justify-items: center; gap: var(--e2); }
+.ficha-foto { position: relative; width: 96px; height: 128px; border-radius: 6px; background-color: var(--papel); background-image: repeating-linear-gradient(135deg, rgb(28 43 74 / .05) 0 8px, transparent 8px 16px); box-shadow: var(--sombra-1); display: grid; place-items: center; color: var(--vermelho); }
 .ficha p { max-width: 36ch; }
+@media (min-width: 900px) { .observacoes { padding: var(--e8) var(--e8) var(--e10); } }
 
-/* 7 · rodapé: o canhoto */
-.painel.rodape { margin-top: -32px; padding: var(--e8) 0 var(--e8); box-shadow: var(--sombra-3); }
-.rodape .chamada { font: 800 var(--t3)/1.05 var(--fonte-titulo); color: var(--papel); }
-.rodape .lista { margin-left: auto; margin-right: auto; }
+/* 7 · a contracapa */
+.painel.rodape { padding: var(--e10) 0 var(--e6); }
+.rodape .chamada { font: 800 clamp(var(--t3), 2vw + 20px, var(--t5))/1.05 var(--fonte-titulo); letter-spacing: -0.02em; color: var(--papel); }
+.rodape .lista { max-width: 440px; margin: var(--e4) auto 0; }
 .rodape .aviso { color: var(--papel); }
-.canhoto { margin-top: var(--e6); padding-top: var(--e4); border-top: 1px dashed rgb(242 238 229 / .3); display: grid; gap: var(--e2); color: rgb(242 238 229 / .85); }
+.canhoto { margin-top: var(--e6); padding-top: var(--e4); border-top: 1px dashed rgb(242 238 229 / .3); display: grid; gap: var(--e2); color: var(--texto-claro); }
 .canhoto a { color: var(--dourado); }
 .pratico { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e2) var(--e3); max-width: none; }
 .pratico a, .pratico span { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 4px; }
 .legal { font-size: 16px; max-width: 60ch; margin: 0 auto; }
 .legal.menor { opacity: .8; }
+.tarja.clara { --pad: 0px; margin: var(--e5) auto 0; max-width: 760px; border-top: 1px dashed rgb(242 238 229 / .3); background: none; color: rgb(242 238 229 / .62); text-align: left; }
 
 /* barra do polegar (celular): o CTA volta sem roubar o topo */
 .barra-polegar { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgb(242 238 229 / .96); border-top: 1px solid var(--borda); z-index: 10; }
@@ -224,3 +318,4 @@ body.com-barra { padding-bottom: 88px; }
 /* o carimbo batendo (marca) */
 @keyframes carimbar { 0% { transform: scale(1.3) rotate(calc(var(--giro, -9deg) + 6deg)); opacity: 0; } 55% { transform: scale(.98) rotate(var(--giro, -9deg)); opacity: 1; } 100% { transform: scale(1) rotate(var(--giro, -9deg)); opacity: 1; } }
 .carimba { animation: carimbar var(--dur-carimbo) cubic-bezier(.2, .7, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .plaqueta.vira, .livro.visivel .visto img { animation: none; } }

@@ -9,28 +9,24 @@
 <link rel="icon" href="/img/simbolo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700&family=Barlow+Condensed:wght@700&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/admin/admin.css">
+<script src="/js/carimbo.js" defer></script>
 <script src="/admin/admin.js" defer></script>
 </head>
-<body>
+<body data-tela="abrindo">
 
-<header class="topo">
-  <a class="marca" href="/" aria-label="Hamburguei, ir pro site"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg><span>Hamburguei</span></a>
-  <div class="controles" id="controles" hidden>
-    <button class="botao secundario pequeno" type="button" id="sair">Sair</button>
-  </div>
-</header>
-
-<main class="painel pagina-longa admin">
+<main class="admin">
 
   <p class="estado" id="abrindo">Abrindo a lista…</p>
 
-  <section class="entrar" id="entrar" hidden aria-labelledby="t-entrar">
+  <!-- entrar: a capa do passaporte com a página de dados -->
+  <section class="entrar capa" id="entrar" hidden aria-labelledby="t-entrar">
+    <svg class="entrar-simbolo" viewBox="0 0 24 24" aria-hidden="true" width="72" height="72"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
     <h1 id="t-entrar">Entrar no admin.</h1>
     <p class="sub">A lista de espera do Hamburguei só abre com a senha.</p>
-    <form id="form-entrar" novalidate>
+    <form id="form-entrar" class="entrar-pagina" novalidate>
       <label class="campo">
         <span>Senha</span>
         <input id="senha" name="senha" type="password" autocomplete="current-password" required>
@@ -38,39 +34,57 @@
       <button class="botao-texto" type="button" id="mostrar" aria-controls="senha" aria-pressed="false">Mostrar a senha</button>
       <button class="botao principal" type="submit" id="botao-entrar">Entrar</button>
       <p class="aviso" id="aviso-entrar" role="status" aria-live="polite"></p>
+      <div class="tarja" aria-hidden="true" data-l1="P&lt;BRAADMIN&lt;&lt;HAMBURGUEI&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;" data-l2="LISTA&lt;DE&lt;ESPERA&lt;&lt;2026&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;"></div>
     </form>
   </section>
 
+  <!-- a lista: a faixa de capa com o placar, e o livro de chegada embaixo -->
   <section class="lista-espera" id="painel" hidden aria-labelledby="t-lista">
-    <div class="cabeca">
-      <h1 id="t-lista">Lista de espera.</h1>
-      <p class="sub"><span id="atualizada" aria-live="polite"></span> <button class="botao-texto" type="button" id="atualizar">Atualizar</button></p>
-    </div>
-
-    <div class="grade">
-      <aside class="lado">
+    <header class="faixa capa">
+      <div class="faixa-topo">
+        <a class="marca-capa" href="/" aria-label="Hamburguei, ir pro site"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg><span>Hamburguei</span></a>
+        <button class="botao secundario claro pequeno" type="button" id="sair">Sair</button>
+      </div>
+      <div class="faixa-miolo">
+        <div>
+          <h1 id="t-lista">Lista de espera.</h1>
+          <p class="sub"><span id="atualizada" aria-live="polite"></span> <button class="botao-texto claro" type="button" id="atualizar">Atualizar</button></p>
+        </div>
         <div class="placar">
           <p class="numero" id="total">0</p>
           <p class="rotulo" id="rotulo-total">cadastros</p>
           <p class="quebra" id="quebra"></p>
-          <a class="botao principal" id="planilha" href="/api/admin/planilha" download>Baixar planilha</a>
         </div>
-        <section class="cidades" aria-labelledby="t-cidades">
-          <h2 id="t-cidades">De onde vêm</h2>
-          <ol id="lista-cidades"></ol>
-        </section>
-      </aside>
+      </div>
+    </header>
 
-      <section class="livro" aria-labelledby="t-livro">
-        <h2 id="t-livro">Quem entrou</h2>
-        <div class="filtros" role="group" aria-label="Mostrar na lista">
-          <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button class="filtro" type="button" data-filtro="visitante" aria-pressed="false">Pessoas</button>
-          <button class="filtro" type="button" data-filtro="hamburgueria" aria-pressed="false">Hamburguerias</button>
-        </div>
-        <ol class="registros" id="registros"></ol>
-        <p class="vazio" id="vazio" hidden>Ninguém aqui ainda. Quem entrar na lista pelo hamburguei.com.br aparece nesta página, o mais novo em cima.</p>
-      </section>
+    <div class="corpo pagina-longa">
+      <div class="principal">
+        <section class="dias" aria-labelledby="t-dias">
+          <h2 id="t-dias">Cadastros por dia</h2>
+          <p class="nota">Os últimos 14 dias. Passe o dedo ou o mouse numa barra pra ver o número.</p>
+          <div class="grafico" id="grafico"></div>
+          <div class="dias-rotulos" id="dias-rotulos" aria-hidden="true"></div>
+          <table class="sr" id="tabela-dias"><caption>Cadastros por dia, últimos 14 dias</caption><thead><tr><th scope="col">dia</th><th scope="col">cadastros</th></tr></thead><tbody></tbody></table>
+        </section>
+
+        <section class="chegada" aria-labelledby="t-livro">
+          <h2 id="t-livro">Quem entrou</h2>
+          <div class="filtros" role="group" aria-label="Mostrar na lista">
+            <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button class="filtro" type="button" data-filtro="visitante" aria-pressed="false">Pessoas</button>
+            <button class="filtro" type="button" data-filtro="hamburgueria" aria-pressed="false">Hamburguerias</button>
+          </div>
+          <ol class="registros" id="registros"></ol>
+          <p class="vazio" id="vazio" hidden></p>
+        </section>
+      </div>
+
+      <aside class="lado" aria-labelledby="t-cidades">
+        <h2 id="t-cidades">De onde vêm</h2>
+        <ol class="cidades" id="lista-cidades"></ol>
+        <a class="botao principal" id="planilha" href="/api/admin/planilha" download>Baixar planilha</a>
+      </aside>
     </div>
   </section>
 

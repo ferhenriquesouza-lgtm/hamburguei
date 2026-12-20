@@ -35,150 +35,181 @@
 
 <main id="inicio">
 
-  <!-- 1 · hero com o formulário -->
+  <!-- 1 · a capa e a página de dados -->
   <section class="painel hero" id="lista" aria-labelledby="titulo">
     <div class="miolo hero-grade">
       <div class="hero-texto">
-        <h1 id="titulo">Cada hamburgueria visitada vira um carimbo.</h1>
-        <p class="apoio">O passaporte do hambúrguer está chegando. Entra na lista e ganha o carimbo nº&nbsp;1, de fundador.</p>
-        <form class="lista" data-tipo="visitante" action="/api/lista" method="post" novalidate>
-          <label class="campo"><span>Seu WhatsApp</span><input id="zap1" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(18) 99999-9999" required></label>
-          <label class="campo"><span>Sua cidade</span><input id="cidade1" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" required></label>
+        <div class="hero-capa">
+          <svg class="hero-brasao" viewBox="0 0 24 24" aria-hidden="true" width="150" height="150"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
+          <h1 id="titulo">Cada hamburgueria visitada vira um carimbo.</h1>
+          <p class="apoio">O passaporte do hambúrguer está chegando. Entra na lista e ganha o carimbo nº&nbsp;1, de fundador.</p>
+        </div>
+        <form class="lista dados" data-tipo="visitante" action="/api/lista" method="post" novalidate>
+          <div class="campos">
+            <label class="campo"><span>Seu WhatsApp</span><input id="zap1" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(18) 99999-9999" required></label>
+            <label class="campo"><span>Sua cidade</span><input id="cidade1" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" required></label>
+          </div>
           <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="botao principal" type="submit" data-cta="principal">Entra na lista de espera</button>
           <p class="micro">Grátis, sem spam.</p>
           <p class="aviso" role="status" aria-live="polite"></p>
+          <div class="tarja" aria-hidden="true" data-l1="P&lt;BRAFUNDADOR&lt;&lt;SUA&lt;CIDADE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;" data-l2="0000001&lt;BRA&lt;2026&lt;HAMBURGUEI&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;"></div>
         </form>
       </div>
-      <div class="passaporte hero-visual" role="img" aria-label="Uma página de passaporte com quatro carimbos de hamburguerias de cidades diferentes">
-        <picture><source srcset="img/carimbos/hero-ze.webp" type="image/webp"><img class="carimbo c1" src="img/carimbos/hero-ze.png" width="520" height="520" alt="Carimbo da Hamburgueria do Zé, Andradina, 18 de dezembro de 2026, carimbo nº 12" fetchpriority="high" decoding="async"></picture>
-        <picture><source srcset="img/carimbos/hero-smash.webp" type="image/webp"><img class="carimbo c2" src="img/carimbos/hero-smash.png" width="440" height="440" alt="Carimbo da Casa do Smash, Araçatuba" decoding="async"></picture>
-        <picture><source srcset="img/carimbos/hero-bendito.webp" type="image/webp"><img class="carimbo c3" src="img/carimbos/hero-bendito.png" width="400" height="400" alt="Carimbo do Bendito Burger, Três Lagoas" decoding="async"></picture>
-        <picture><source srcset="img/carimbos/hero-ponto.webp" type="image/webp"><img class="carimbo c4" src="img/carimbos/hero-ponto.png" width="420" height="420" alt="Carimbo do Ponto do Burger, Curitiba" decoding="async"></picture>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 · o seu carimbo, agora -->
-  <section class="painel capa demo" aria-labelledby="t-demo">
-    <div class="miolo demo-grade">
-      <div class="demo-texto">
-        <h2 id="t-demo">Faz o seu carimbo agora.</h2>
-        <p>Escreve a sua cidade e vê como fica o carimbo nº&nbsp;1 do seu passaporte. É assim que cada visita vai ficar registrada.</p>
-        <form class="demo-form" novalidate>
-          <label class="campo claro"><span>Sua cidade</span><input id="cidade-demo" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" maxlength="28"></label>
-          <button class="botao secundario claro" type="submit" data-cta="demo">Carimbar</button>
-        </form>
-        <p class="ponte">E como eu ganho o de verdade? <a href="#lista">Entra na lista</a></p>
-      </div>
-      <div class="pagina-papel demo-pagina">
-        <div class="demo-selo" id="demo-selo" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · como funciona -->
-  <section class="painel pagina-longa como" aria-labelledby="t-como">
-    <div class="miolo">
-      <h2 id="t-como" class="centro">Em três carimbos.</h2>
-      <ol class="escada">
-        <li class="passo">
-          <picture><source srcset="img/carimbos/passo-1.webp" type="image/webp"><img src="img/carimbos/passo-1.png" width="360" height="360" alt="Carimbo: passo 1, visita, na hamburgueria" decoding="async"></picture>
-          <h3>Você visita uma hamburgueria.</h3>
-          <p>Qualquer uma, em qualquer cidade do Brasil.</p>
-        </li>
-        <li class="passo">
-          <picture><source srcset="img/carimbos/passo-2.webp" type="image/webp"><img src="img/carimbos/passo-2.png" width="400" height="400" alt="Carimbo: passo 2, check-in, pelo app" decoding="async"></picture>
-          <h3>Faz o check-in pelo app, lá dentro.</h3>
-          <p>O BurguerPorte confere que você está lá.</p>
-        </li>
-        <li class="passo">
-          <picture><source srcset="img/carimbos/passo-3.webp" type="image/webp"><img src="img/carimbos/passo-3.png" width="440" height="440" alt="Carimbo: passo 3, carimbo, no passaporte" decoding="async"></picture>
-          <h3>Ganha o carimbo da casa no seu passaporte.</h3>
-          <p>Carimbo, data e o número da sua coleção.</p>
-        </li>
-      </ol>
-      <div class="ponte centro"><p>E depois do carimbo?</p><a class="botao secundario" href="#lista" data-cta="como">Entra na lista</a></div>
-    </div>
-  </section>
-
-  <!-- 4 · o jogo -->
-  <section class="painel pagina-longa jogo" aria-labelledby="t-jogo">
-    <div class="miolo">
-      <h2 id="t-jogo" class="centro">Depois vem o jogo.</h2>
-      <p class="centro apoio-secao">Cada carimbo conta no ranking da sua cidade, do estado e do Brasil. Quem explora mais, sobe.</p>
-      <div class="bento">
-        <article class="card ranking">
-          <h3>Ranking de Andradina</h3>
-          <ol class="posicoes">
-            <li class="ouro"><span class="pos">1</span><span class="nome">Você</span><span class="qtd">12 carimbos</span></li>
-            <li><span class="pos">2</span><span class="nome">Ana</span><span class="qtd">9 carimbos</span></li>
-            <li><span class="pos">3</span><span class="nome">Léo</span><span class="qtd">8 carimbos</span></li>
-          </ol>
-        </article>
-        <article class="card fundador">
-          <picture><source srcset="img/carimbos/fundador.webp" type="image/webp"><img src="img/carimbos/fundador.png" width="480" height="480" alt="Carimbo de fundador do Hamburguei, nº 1" decoding="async"></picture>
-          <p>O carimbo nº&nbsp;1 é seu. Quem entra na lista agora é fundador.</p>
-        </article>
-        <article class="card clube">
-          <span class="etiqueta">Clube</span>
-          <picture><source srcset="img/carimbos/parceira.webp" type="image/webp"><img src="img/carimbos/parceira.png" width="360" height="360" alt="Carimbo de hamburgueria parceira do clube" decoding="async"></picture>
-          <p>Assinatura opcional: benefícios nas parceiras.</p>
-        </article>
-      </div>
-      <p class="centro"><a class="botao principal" href="#lista" data-cta="jogo">Entra na lista de espera</a></p>
-    </div>
-  </section>
-
-  <!-- 5 · tem uma hamburgueria? -->
-  <section class="painel capa casas" id="hamburgueria" aria-labelledby="t-casas">
-    <div class="miolo casas-grade">
-      <div class="casas-texto">
-        <h2 id="t-casas">Tem uma hamburgueria? Entrar é grátis.</h2>
-        <p>A sua casa ganha o carimbo dela, a placa do QR Code pro balcão e uma página no guia. Pagar é só pra aparecer mais.</p>
-        <form class="lista" data-tipo="hamburgueria" action="/api/lista" method="post" novalidate>
-          <label class="campo claro"><span>Nome da hamburgueria</span><input id="casa2" name="casa" type="text" autocomplete="organization" placeholder="Hamburgueria do Zé" required></label>
-          <label class="campo claro"><span>Seu WhatsApp</span><input id="zap2" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(18) 99999-9999" required></label>
-          <label class="campo claro"><span>Cidade</span><input id="cidade2" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" required></label>
-          <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="botao secundario claro" type="submit" data-cta="hamburgueria">Cadastra a sua hamburgueria</button>
-          <p class="aviso" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-      <div class="placa-wrap">
-        <div class="placa" role="img" aria-label="A placa do QR Code que fica no balcão da hamburgueria parceira, com o carimbo da casa">
-          <p class="placa-titulo">Faz o check-in</p>
-          <p class="placa-texto">Aponta a câmera e ganha o carimbo da casa.</p>
-          <div class="qr" aria-hidden="true"></div>
-          <picture><source srcset="img/carimbos/parceira.webp" type="image/webp"><img class="placa-selo" src="img/carimbos/parceira.png" width="360" height="360" alt="" decoding="async"></picture>
-          <span class="placa-marca"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>Hamburguei</span>
+      <div class="passaporte" role="img" aria-label="O passaporte do Hamburguei: a capa azul com o símbolo dourado e, atrás dela, uma página com carimbos de hamburguerias">
+        <div class="pagina-dentro">
+          <picture><source srcset="img/carimbos/hero-ze.webp" type="image/webp"><img class="carimbo c1" src="img/carimbos/hero-ze.png" width="520" height="520" alt="" fetchpriority="high" decoding="async"></picture>
+          <picture><source srcset="img/carimbos/hero-smash.webp" type="image/webp"><img class="carimbo c2" src="img/carimbos/hero-smash.png" width="440" height="440" alt="" decoding="async"></picture>
+          <picture><source srcset="img/carimbos/hero-bendito.webp" type="image/webp"><img class="carimbo c3" src="img/carimbos/hero-bendito.png" width="400" height="400" alt="" decoding="async"></picture>
+          <span class="num-pag" data-t="14"></span>
+        </div>
+        <div class="passaporte-capa">
+          <svg class="simbolo-ouro" viewBox="0 0 24 24" width="140" height="140"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
+          <span class="capa-nome" data-t="Hamburguei"></span>
+          <span class="capa-titulo" data-t="passaporte do hambúrguer"></span>
+          <span class="chip"></span>
         </div>
       </div>
     </div>
-    <p class="ponte centro clara">Ficou com alguma dúvida? Normal. A gente também teria.</p>
   </section>
 
-  <!-- 6 · perguntas e quem faz -->
+  <!-- 2 · a história: quem acha é quem come -->
+  <section class="painel capa historia" aria-labelledby="t-historia">
+    <div class="miolo estreito centro">
+      <h2 id="t-historia" class="declaracao centro"><span>Quem acha é quem come.</span> <span class="apagada">Quem diz qual hambúrguer vale a viagem é quem foi lá.</span></h2>
+      <p class="historia-texto centro">Cada visita vira um carimbo, e só dá nota quem tem o carimbo da casa. A hamburgueria pode pagar pra aparecer mais, mas a nota ela só ganha de quem esteve lá.</p>
+      <p class="assinatura centro"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>Fernando, dono de hamburgueria em Andradina, SP</p>
+    </div>
+    <picture class="selo-costura"><source srcset="img/carimbos/fundador.webp" type="image/webp"><img src="img/carimbos/fundador.png" width="480" height="480" alt="Carimbo de fundador do Hamburguei, nº 1" loading="lazy" decoding="async"></picture>
+  </section>
+
+  <!-- 3 · como funciona: o passaporte aberto -->
+  <section class="painel pagina-longa como" aria-labelledby="t-como">
+    <div class="miolo">
+      <h2 id="t-como" class="centro">Em três carimbos.</h2>
+      <div class="livro">
+        <div class="folha esquerda">
+          <ol class="vistos">
+            <li class="visto">
+              <picture><source srcset="img/carimbos/passo-1.webp" type="image/webp"><img src="img/carimbos/passo-1.png" width="360" height="360" alt="Carimbo: passo 1, visita, na hamburgueria" loading="lazy" decoding="async"></picture>
+              <div><h3>Você visita uma hamburgueria.</h3><p>Qualquer uma, em qualquer cidade do Brasil.</p></div>
+            </li>
+            <li class="visto">
+              <picture><source srcset="img/carimbos/passo-2.webp" type="image/webp"><img src="img/carimbos/passo-2.png" width="400" height="400" alt="Carimbo: passo 2, check-in, pelo app" loading="lazy" decoding="async"></picture>
+              <div><h3>Faz o check-in pelo app, lá dentro.</h3><p>O BurguerPorte confere que você está lá.</p></div>
+            </li>
+            <li class="visto">
+              <picture><source srcset="img/carimbos/passo-3.webp" type="image/webp"><img src="img/carimbos/passo-3.png" width="440" height="440" alt="Carimbo: passo 3, carimbo, no passaporte" loading="lazy" decoding="async"></picture>
+              <div><h3>Ganha o carimbo da casa no seu passaporte.</h3><p>Carimbo, data e o número da sua coleção.</p></div>
+            </li>
+          </ol>
+          <span class="num-pag" data-t="14"></span>
+        </div>
+        <div class="folha direita">
+          <h3>Faz o seu carimbo agora.</h3>
+          <p>Escreve a sua cidade e vê como fica o carimbo nº&nbsp;1 do seu passaporte.</p>
+          <form class="demo-form" novalidate>
+            <label class="campo"><span>Sua cidade</span><input id="cidade-demo" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" maxlength="28"></label>
+            <button class="botao secundario" type="submit" data-cta="demo">Carimbar</button>
+          </form>
+          <div class="demo-selo" id="demo-selo" aria-live="polite"></div>
+          <p class="ponte">E como eu ganho o de verdade? <a href="#lista">Entra na lista</a></p>
+          <span class="num-pag" data-t="15"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · o jogo: o painel de embarque -->
+  <section class="painel capa jogo" aria-labelledby="t-jogo">
+    <div class="miolo jogo-grade">
+      <div class="jogo-texto">
+        <h2 id="t-jogo">Depois vem o jogo.</h2>
+        <p class="apoio">Cada carimbo conta no ranking da sua cidade, do estado e do Brasil. Quem explora mais, sobe.</p>
+        <div class="abas" role="group" aria-label="Ver o ranking de">
+          <button class="aba" type="button" aria-pressed="true" data-quadro="cidade">Andradina</button>
+          <button class="aba" type="button" aria-pressed="false" data-quadro="estado">São Paulo</button>
+          <button class="aba" type="button" aria-pressed="false" data-quadro="brasil">Brasil</button>
+        </div>
+        <div class="fundador">
+          <picture><source srcset="img/carimbos/fundador.webp" type="image/webp"><img src="img/carimbos/fundador.png" width="480" height="480" alt="" loading="lazy" decoding="async"></picture>
+          <p>O carimbo nº&nbsp;1 é seu: quem entra na lista agora é fundador.</p>
+        </div>
+        <a class="botao principal" href="#lista" data-cta="jogo">Entra na lista de espera</a>
+      </div>
+      <div class="painel-partidas">
+        <p class="pp-cab"><b id="pp-titulo">Ranking de Andradina</b><span>dezembro de 2026</span></p>
+        <table class="pp-tabela" aria-describedby="pp-nota">
+          <thead><tr><th scope="col">posição</th><th scope="col">Viajante</th><th scope="col">carimbos</th><th scope="col" class="pp-cidades">cidades</th></tr></thead>
+          <tbody id="pp-linhas">
+            <tr><td class="ouro"><span class="sr">1</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="1"></span></span></td><td><span class="sr">Você</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="V"></span><span class="plaqueta" data-c="O"></span><span class="plaqueta" data-c="C"></span><span class="plaqueta" data-c="Ê"></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span></span></td><td><span class="sr">12</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="1"></span><span class="plaqueta" data-c="2"></span></span></td><td class="pp-cidades"><span class="sr">4</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="4"></span></span></td></tr>
+            <tr><td><span class="sr">2</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="2"></span></span></td><td><span class="sr">Ana</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="A"></span><span class="plaqueta" data-c="N"></span><span class="plaqueta" data-c="A"></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span></span></td><td><span class="sr">9</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="9"></span></span></td><td class="pp-cidades"><span class="sr">3</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="3"></span></span></td></tr>
+            <tr><td><span class="sr">3</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="3"></span></span></td><td><span class="sr">Léo</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="L"></span><span class="plaqueta" data-c="É"></span><span class="plaqueta" data-c="O"></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span></span></td><td><span class="sr">8</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="8"></span></span></td><td class="pp-cidades"><span class="sr">5</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="5"></span></span></td></tr>
+            <tr><td><span class="sr">4</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="4"></span></span></td><td><span class="sr">Bia</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="B"></span><span class="plaqueta" data-c="I"></span><span class="plaqueta" data-c="A"></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span></span></td><td><span class="sr">7</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="7"></span></span></td><td class="pp-cidades"><span class="sr">2</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="2"></span></span></td></tr>
+            <tr><td><span class="sr">5</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="5"></span></span></td><td><span class="sr">Rafa</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="R"></span><span class="plaqueta" data-c="A"></span><span class="plaqueta" data-c="F"></span><span class="plaqueta" data-c="A"></span><span class="plaqueta" data-c=""></span><span class="plaqueta" data-c=""></span></span></td><td><span class="sr">5</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="5"></span></span></td><td class="pp-cidades"><span class="sr">2</span><span class="plaquetas" aria-hidden="true"><span class="plaqueta" data-c="0"></span><span class="plaqueta" data-c="2"></span></span></td></tr>
+          </tbody>
+        </table>
+        <p class="pp-nota" id="pp-nota">Ranking de exemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · tem uma hamburgueria? o cartão de embarque -->
+  <section class="painel pagina-longa casas" id="hamburgueria" aria-labelledby="t-casas">
+    <div class="miolo">
+      <div class="embarque">
+        <div class="embarque-corpo">
+          <h2 id="t-casas">Tem uma hamburgueria? Entrar é grátis.</h2>
+          <p>A sua casa ganha o carimbo dela, a placa do QR Code pro balcão e uma página no guia. Pagar é só pra aparecer mais.</p>
+          <form class="lista" data-tipo="hamburgueria" action="/api/lista" method="post" novalidate>
+            <div class="campos campos3">
+              <label class="campo"><span>Nome da hamburgueria</span><input id="casa2" name="casa" type="text" autocomplete="organization" placeholder="Hamburgueria do Zé" required></label>
+              <label class="campo"><span>Seu WhatsApp</span><input id="zap2" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(18) 99999-9999" required></label>
+              <label class="campo"><span>Cidade</span><input id="cidade2" name="cidade" type="text" autocomplete="address-level2" placeholder="Andradina, SP" required></label>
+            </div>
+            <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="botao principal" type="submit" data-cta="hamburgueria">Cadastra a sua hamburgueria</button>
+            <p class="aviso" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="embarque-canhoto">
+          <div class="canhoto-selo"><picture><source srcset="img/carimbos/parceira.webp" type="image/webp"><img src="img/carimbos/parceira.png" width="360" height="360" alt="Carimbo de hamburgueria parceira do clube" loading="lazy" decoding="async"></picture></div>
+          <dl class="bilhete">
+            <div><dt>carimbo da casa</dt><dd>grátis</dd></div>
+            <div><dt>placa do QR Code</dt><dd>grátis</dd></div>
+            <div><dt>página no guia</dt><dd>grátis</dd></div>
+            <div><dt>aparecer mais</dt><dd>opcional</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="ponte centro">Ficou com alguma dúvida? Normal. A gente também teria.</p>
+    </div>
+  </section>
+
+  <!-- 6 · perguntas: a página de observações -->
   <section class="painel perguntas" aria-labelledby="t-perguntas">
     <div class="miolo estreito">
-      <h2 id="t-perguntas" class="centro">Perguntas de quem desconfia (com razão).</h2>
-      <dl class="conversa">
-        <div class="par"><dt>É grátis mesmo?</dt><dd>Criar o passaporte e colecionar carimbos, sim. O clube é uma assinatura opcional, com benefícios nas parceiras.</dd></div>
-        <div class="par"><dt>Vão me encher de mensagem?</dt><dd>Não. Uma mensagem quando lançar, e só.</dd></div>
-        <div class="par"><dt>Quando lança?</dt><dd>Primeiro em cidades com parceiras. Quem está na lista fica sabendo antes de todo mundo.</dd></div>
-        <div class="par"><dt>Quem faz isso?</dt><dd>
-          <div class="ficha">
-            <div class="ficha-foto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg></div>
-            <p>Fernando, dono de hamburgueria em Andradina, SP. Montou o Hamburguei porque queria um guia que fosse um jogo.</p>
-          </div>
-        </dd></div>
-      </dl>
+      <div class="observacoes">
+        <h2 id="t-perguntas" class="centro">Perguntas de quem desconfia (com razão).</h2>
+        <dl class="conversa">
+          <div class="par"><dt>É grátis mesmo?</dt><dd>Criar o passaporte e colecionar carimbos, sim. O clube é uma assinatura opcional, com benefícios nas parceiras.</dd></div>
+          <div class="par"><dt>Vão me encher de mensagem?</dt><dd>Não. Uma mensagem quando lançar, e só.</dd></div>
+          <div class="par"><dt>Quando lança?</dt><dd>Primeiro em cidades com parceiras. Quem está na lista fica sabendo antes de todo mundo.</dd></div>
+          <div class="par"><dt>Quem faz isso?</dt><dd>
+            <div class="ficha">
+              <div class="ficha-foto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg></div>
+              <p>Fernando, dono de hamburgueria em Andradina, SP. Montou o Hamburguei porque queria um guia que fosse um jogo.</p>
+            </div>
+          </dd></div>
+        </dl>
+        <span class="num-pag" data-t="32"></span>
+      </div>
     </div>
   </section>
 
 </main>
 
-<!-- 7 · chamada final e rodapé -->
+<!-- 7 · a contracapa: chamada final e rodapé -->
 <footer class="painel capa rodape">
   <div class="miolo estreito centro">
     <p class="chamada">Garante o carimbo nº&nbsp;1.</p>
@@ -194,6 +225,7 @@
       <p class="legal">Seus dados só servem pra avisar do lançamento. Nada de spam. <a href="#privacidade">Privacidade</a></p>
       <p class="legal menor" id="privacidade">Privacidade: guardamos o WhatsApp e a cidade que você digitou, só pra avisar do lançamento do Hamburguei. Pediu pra sair, apagamos. Hamburguei, 2026.</p>
     </div>
+    <div class="tarja clara" aria-hidden="true" data-l1="P&lt;BRAHAMBURGUEI&lt;&lt;PASSAPORTE&lt;DO&lt;HAMBURGUER&lt;&lt;&lt;&lt;" data-l2="HAMBURGUEI&lt;COM&lt;BR&lt;&lt;ANDRADINA&lt;SP&lt;&lt;2026&lt;&lt;&lt;&lt;"></div>
   </div>
 </footer>
 

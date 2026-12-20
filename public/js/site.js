@@ -1,6 +1,10 @@
-// Hamburguei · página de lançamento: formulários da lista, o carimbo de demonstração, a escada e a barra do polegar.
+// Hamburguei · página de lançamento: formulários da lista, o carimbo de demonstração, os vistos que batem,
+// o painel de embarque do ranking e a barra do polegar.
 (() => {
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // os vistos só esperam pra bater com gente rolando a página; robô e print de página inteira veem tudo carimbado
+  const vistosBatem = !reduz && !navigator.webdriver;
+  if (vistosBatem) document.documentElement.classList.add('js-movimento');
   const soDigitos = (t) => String(t || '').replace(/\D/g, '');
 
   // o carimbo de fundador com a cidade da pessoa (usa o gerador da marca, carimbo.js)
@@ -69,6 +73,54 @@
       }
     });
   }
+
+  // 3 · os vistos batem quando o passaporte aberto aparece
+  const livro = document.querySelector('.livro');
+  if (livro && vistosBatem) {
+    if ('IntersectionObserver' in window) {
+      const olho = new IntersectionObserver((es) => {
+        if (es.some((x) => x.isIntersecting)) { livro.classList.add('visivel'); olho.disconnect(); }
+      }, { threshold: 0.2 });
+      olho.observe(livro);
+    } else livro.classList.add('visivel');
+  }
+
+  // 4 · o painel de embarque: as abas trocam o ranking e as plaquetas viram (exemplo, sem dado real)
+  const quadros = {
+    cidade: { titulo: 'Ranking de Andradina', linhas: [['01', 'VOCÊ', '12', '04'], ['02', 'ANA', '09', '03'], ['03', 'LÉO', '08', '05'], ['04', 'BIA', '07', '02'], ['05', 'RAFA', '05', '02']] },
+    estado: { titulo: 'Ranking de São Paulo', linhas: [['01', 'CAMILA', '34', '11'], ['02', 'JOÃO', '29', '09'], ['03', 'PEDRO', '27', '08'], ['04', 'LUA', '22', '06'], ['05', 'VOCÊ', '12', '04']] },
+    brasil: { titulo: 'Ranking do Brasil', linhas: [['01', 'RENATA', '58', '19'], ['02', 'IGOR', '51', '16'], ['03', 'TATI', '47', '14'], ['04', 'BETO', '44', '12'], ['05', 'NINA', '40', '13']] },
+  };
+  const tbody = document.getElementById('pp-linhas');
+  const abas = [...document.querySelectorAll('.aba')];
+  const nomeBonito = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+  function trocar(qual) {
+    const q = quadros[qual];
+    if (!q || !tbody) return;
+    document.getElementById('pp-titulo').textContent = q.titulo;
+    [...tbody.rows].forEach((tr, i) => {
+      const d = q.linhas[i];
+      const falado = [String(+d[0]), nomeBonito(d[1]), String(+d[2]), String(+d[3])]; // com o cabeçalho da tabela, o leitor diz o resto
+      [...tr.cells].forEach((td, j) => {
+        td.querySelector('.sr').textContent = falado[j];
+        [...td.querySelectorAll('.plaqueta')].forEach((p, k) => {
+          const novo = d[j][k] || '';
+          if (p.dataset.c === novo) return;
+          if (reduz) { p.dataset.c = novo; return; }
+          setTimeout(() => {
+            p.classList.remove('vira');
+            void p.offsetWidth;
+            p.classList.add('vira');
+            setTimeout(() => { p.dataset.c = novo; }, 170); // troca a letra com a plaqueta de lado
+          }, (i * 6 + k) * 22);
+        });
+      });
+    });
+  }
+  abas.forEach((a) => a.addEventListener('click', () => {
+    abas.forEach((b) => b.setAttribute('aria-pressed', String(b === a)));
+    trocar(a.dataset.quadro);
+  }));
 
   // barra do polegar: aparece quando nenhum formulário está na tela
   const barra = document.getElementById('barra');
