@@ -183,6 +183,45 @@
     mostrar('painel');
   }
 
+  // cliques da vitrine: a mesma barra das cidades (nome e número em cima, barra marinho no trilho a 10%)
+  const ORIGENS = { site: 'na vitrine', insta: 'no Instagram', zap: 'no WhatsApp', direto: 'direto no link', outro: 'de outro lugar' };
+  async function carregarVitrine() {
+    const lista = $('lista-vitrine');
+    const resumo = $('vitrine-resumo');
+    const origens = $('vitrine-origens');
+    try {
+      const r = await fetch('/api/admin/cliques', { credentials: 'same-origin', cache: 'no-store' });
+      if (!r.ok) throw new Error(String(r.status));
+      const v = await r.json();
+      lista.replaceChildren();
+      origens.textContent = '';
+      if (!v.tabela) {
+        resumo.textContent = 'A vitrine ainda não está no ar. Os cliques aparecem aqui quando ela entrar.';
+        return;
+      }
+      const falta = v.sem_afiliado ? ` ${plural(v.sem_afiliado, 'produto ainda está', 'produtos ainda estão')} sem link de afiliado.` : '';
+      resumo.textContent = v.total
+        ? `${plural(v.total, 'clique', 'cliques')} nos últimos 30 dias.${falta}`
+        : `Nenhum clique nos últimos 30 dias.${falta}`;
+      const maior = Math.max(1, ...v.produtos.map((p) => p.n));
+      for (const p of v.produtos) {
+        const li = el('li');
+        const linha = el('span', 'linha');
+        linha.append(el('span', null, p.nome), el('span', null, String(p.n)));
+        const trilho = el('span', 'trilho');
+        trilho.setAttribute('aria-hidden', 'true');
+        const cheio = el('i');
+        cheio.style.width = `${(p.n / maior) * 100}%`;
+        trilho.append(cheio);
+        li.append(linha, trilho);
+        lista.append(li);
+      }
+      if (v.origens.length) origens.textContent = 'De onde: ' + v.origens.map((o) => `${o.n} ${ORIGENS[o.origem] || o.origem}`).join(', ') + '.';
+    } catch {
+      resumo.textContent = 'Não deu pra abrir os cliques agora.';
+    }
+  }
+
   async function carregar(motivo) {
     try {
       const r = await fetch('/api/admin/lista', { credentials: 'same-origin', cache: 'no-store' });
@@ -200,6 +239,7 @@
       if (!r.ok) throw new Error(String(r.status));
       dados = await r.json();
       desenhar();
+      carregarVitrine();
     } catch {
       $('texto-falha').textContent = 'Não deu pra abrir a lista agora. Tenta de novo em um minuto.';
       mostrar('falha');

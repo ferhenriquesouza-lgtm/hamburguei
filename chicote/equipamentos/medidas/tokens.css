@@ -1,0 +1,60 @@
+/* chicote · medidas para público "b2b" em aparelho "medio" (gerado por scripts/medidas.mjs) */
+:root {
+  /* escala tipográfica: base 16px × 1.25^n */
+  --tm2: 10px; /* -2 */
+  --tm1: 13px; /* -1 */
+  --t0: 16px; /* 0 */
+  --t1: 20px; /* 1 */
+  --t2: 25px; /* 2 */
+  --t3: 31px; /* 3 */
+  --t4: 39px; /* 4 */
+  --t5: 49px; /* 5 */
+  --t6: 61px; /* 6 */
+  --t7: 76px; /* 7 */
+  --t-corpo: 16px;
+  --t-minimo: 13px;
+  --t-titulo-cel: 41px;
+  --t-titulo-desk: 63px;
+  --t-titulo: clamp(41px, 2.037vw + 33.7px, 63px);
+
+  /* entrelinha ≈ 1,1 + 0,4 × (corpo ÷ tamanho) */
+  --lh-corpo: 1.5;
+  --lh-titulo: 1.2;
+  --lh-sub: 1.36;
+
+  /* medida da linha */
+  --medida: 66ch;
+
+  /* espaço: base 8px */
+  --e1: 8px;
+  --e2: 16px;
+  --e3: 24px;
+  --e4: 32px;
+  --e5: 40px;
+  --e6: 48px;
+  --e8: 64px;
+  --e10: 80px;
+  --e12: 96px;
+  --e16: 128px;
+  --e-meio: 4px;
+  --secao: clamp(64px, 8vw, 128px);
+
+  /* grade */
+  --colunas: 12;
+  --goteira: clamp(16px, 2vw, 24px);
+  --margem: clamp(16px, 5vw, 40px);
+  --conteudo: 1200px;
+
+  /* toque e acessibilidade */
+  --alvo: 44px;
+  --alvo-cta: 48px;
+  --foco: 2px solid currentColor;
+
+  /* movimento */
+  --curva-entrada: cubic-bezier(.2, .8, .2, 1);
+  --dur-curta: 160ms;
+  --dur-media: 320ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-curta: 0ms; --dur-media: 0ms; }
+}

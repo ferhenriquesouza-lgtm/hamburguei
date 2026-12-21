@@ -71,6 +71,38 @@ em ordem de chegada com o botão de chamar no WhatsApp e a planilha (CSV com `;`
 - Página fora do Google e sem cache (`public/_headers`). Nada do formulário vira HTML na tela, e a
   planilha neutraliza célula que pareça fórmula.
 
+## Vitrine de equipamentos (hamburguei.com.br/equipamentos/)
+Feita em 2026-12-21, pela /chicote (100/100: `chicote/equipamentos/`), **ainda não publicada**. É a lista do
+equipamento de hamburgueria e de quem faz em casa, com o link do Mercado Livre: cada compra pelo link de afiliado paga
+uma comissão pro Hamburguei. O plano inteiro (regras, números, o que o Fernando faz) está em
+`../vitrine-mercado-livre.md`.
+- **Fonte única:** `vitrine/produtos.json` (as seis paradas, a parte de "em casa" e os 19 produtos). `afiliado` é o link
+  que o painel de afiliados do Mercado Livre gera; vazio, o clique vai pro `anuncio`, sem comissão. `visto` é
+  anotação interna (o que se viu no anúncio e quando).
+- **A página:** `node gera-vitrine.cjs` monta `public/equipamentos/index.html` a partir de `vitrine/modelo.html` e do
+  catálogo. Antes de gravar, confere slug, parada, link só do Mercado Livre e as 110 palavras por parada (a mesma
+  conta da chicotada); com problema, não grava. `--conferir` só confere. Estilo em `public/css/equipamentos.css`,
+  movimento em `public/js/equipamentos.js`.
+- **O clique:** os botões apontam pra `/ir/<produto>?de=site` (`functions/ir/[produto].js`): conta o clique na tabela
+  `cliques` (migração `0003`: só produto, origem e hora; robô de prévia de link não conta) e manda pro Mercado Livre.
+  Só vai pra endereço do Mercado Livre que está no catálogo. Quem abre `/equipamentos/?de=insta` leva a origem pro
+  clique. Pra post e story, o link direto é `hamburguei.com.br/ir/<produto>?de=insta` (ou `zap`).
+- **Admin:** o quadro "Cliques na vitrine" (últimos 30 dias, por produto e por origem) em `/admin`, rota
+  `/api/admin/cliques`. Antes da migração, diz que a vitrine ainda não está no ar.
+- **Carimbos e imagem do link:** `node gera-imagens.cjs parada-1 parada-2 parada-3 parada-4 parada-5 parada-6 em-casa
+  conferida og-equipamentos` (os carimbos das paradas saem do catálogo; a imagem do link, de `og-equipamentos.html`).
+- **Trocar um link ou um produto:** muda o `produtos.json`, roda `node gera-vitrine.cjs`, mede de novo
+  (`node ../../../.claude/skills/chicote/scripts/chicotada.mjs <endereço local>/equipamentos/ --publico b2b --saida
+  chicote/equipamentos/chicotada --rubrica chicote/equipamentos/chicotada/rubrica.json`) e publica. Trocar só o link
+  de afiliado não muda a página: só o `/ir/`.
+- **Prévia só pro time:** `node gera-vitrine.cjs --previa ../../../playground/hamburguei-vitrine` monta a mesma página
+  na raiz da pasta, com os arquivos que ela usa, e o botão indo direto pro anúncio (os Publicados não têm o `/ir/`).
+  Abre em https://apps.originalandradina.com.br/hamburguei-vitrine/ com o login da Ratoeira (desde 2026-12-21).
+  Mudou a vitrine, roda de novo e a versão se grava; tirar a prévia é apagar a pasta.
+- **Publicar (só com o ok do Fernando):** `npx wrangler d1 migrations apply hamburguei --remote` (cria a tabela
+  `cliques`), depois commit e push no `main`. Testado localmente com `npx wrangler pages dev public` e um `.dev.vars`
+  de teste, em 2026-12-21: página, clique, origem, robô, produto inexistente e o quadro do admin.
+
 ## Ler a lista
 Pelo admin, ou por comando:
 `npx wrangler d1 execute hamburguei --remote --command "SELECT tipo, whatsapp, cidade, casa, criado_em FROM lista ORDER BY id DESC"`.

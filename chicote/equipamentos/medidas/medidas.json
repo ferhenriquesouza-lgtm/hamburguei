@@ -1,0 +1,13 @@
+{
+  "publico": "b2b",
+  "aparelho": "medio",
+  "base": 16,
+  "razao": 1.25,
+  "minimo": 13,
+  "alvo": 44,
+  "contraste": 4.5,
+  "pesoKB": 1200,
+  "jsKB": 250,
+  "tituloCel": 41,
+  "tituloDesk": 63
+}

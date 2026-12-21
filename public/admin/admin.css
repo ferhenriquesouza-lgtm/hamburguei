@@ -84,6 +84,9 @@
 .cidades .trilho i { display: block; height: 100%; border-radius: 6px; background: var(--marinho); }
 .cidades .nenhuma { color: var(--texto-suave); }
 .lado .botao { width: 100%; margin-top: var(--e5); }
+/* cliques da vitrine: embaixo da planilha, com a mesma barra das cidades */
+.vitrine-cliques { display: grid; margin-top: var(--e6); padding-top: var(--e4); border-top: 1px solid var(--borda); }
+.vitrine-cliques .botao-texto { margin-top: var(--e2); }
 
 /* quem está na tela */
 body[data-tela="painel"] .estado { display: none; }
@@ -102,3 +105,6 @@ body[data-tela="painel"] .estado { display: none; }
 @media (max-width: 599px) {
   .dias-rotulos span:not(.marco) { visibility: hidden; } /* no celular, só o primeiro dia, o do meio e hoje */
 }
+
+/* a coluna da direita só gruda ao rolar quando cabe inteira na janela (com o quadro da vitrine ela passa de 900px) */
+@media (min-width: 900px) and (max-height: 1099px) { .lado { position: static; } }

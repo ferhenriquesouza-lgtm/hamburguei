@@ -1,7 +1,10 @@
-// Admin da lista de espera (só o Fernando): POST /api/admin/entrar e /sair, GET /api/admin/lista e /planilha.
+// Admin da lista de espera (só o Fernando): POST /api/admin/entrar e /sair, GET /api/admin/lista, /planilha e /cliques
+// (os cliques da vitrine de equipamentos nos últimos 30 dias).
 // A senha mora no segredo ADMIN_SENHA do Cloudflare Pages, nunca no código. A sessão é um cookie assinado
 // com uma chave que nasce da senha e do SAL: trocar a senha derruba todas as sessões abertas.
 // Sem ADMIN_SENHA, o admin fica desligado (503).
+
+import catalogo from '../../../vitrine/produtos.json';
 
 import plataforma from '../../../admin-privado/plataforma.txt';
 
@@ -97,6 +100,31 @@ async function lista(env) {
   });
 }
 
+// cliques da vitrine (/ir/<produto>), últimos 30 dias: por produto e por origem (?de=). Antes da migração 0003, vazio.
+async function cliques(env) {
+  const db = env.DB;
+  const nomes = new Map(catalogo.produtos.map((p) => [p.slug, p.nome]));
+  const semAfiliado = catalogo.produtos.filter((p) => !p.afiliado).length;
+  try {
+    const [total, produtos, origens] = await db.batch([
+      db.prepare("SELECT COUNT(*) AS n FROM cliques WHERE criado_em >= datetime('now', '-30 days')"),
+      db.prepare("SELECT produto, COUNT(*) AS n FROM cliques WHERE criado_em >= datetime('now', '-30 days') GROUP BY produto ORDER BY n DESC, produto LIMIT 10"),
+      db.prepare("SELECT origem, COUNT(*) AS n FROM cliques WHERE criado_em >= datetime('now', '-30 days') GROUP BY origem ORDER BY n DESC, origem LIMIT 6"),
+    ]);
+    return json({
+      ok: true,
+      tabela: true,
+      total: total.results[0]?.n || 0,
+      produtos: produtos.results.map((r) => ({ produto: r.produto, nome: nomes.get(r.produto) || r.produto, n: r.n })),
+      origens: origens.results,
+      sem_afiliado: semAfiliado,
+      itens: catalogo.produtos.length,
+    });
+  } catch {
+    return json({ ok: true, tabela: false, total: 0, produtos: [], origens: [], sem_afiliado: semAfiliado, itens: catalogo.produtos.length });
+  }
+}
+
 // "(18) 99999-1000": texto, pra planilha não virar número científico
 function telefone(digitos) {
   let d = String(digitos || '').replace(/\D/g, '');
@@ -147,6 +175,7 @@ export async function onRequest({ request, env, params }) {
     }
     if (rota === 'lista' && metodo === 'GET') return await lista(env);
     if (rota === 'planilha' && metodo === 'GET') return await planilha(env);
+    if (rota === 'cliques' && metodo === 'GET') return await cliques(env);
     return json({ ok: false, erro: 'rota' }, 404);
   } catch (e) {
     return json({ ok: false, erro: 'servidor' }, 500);

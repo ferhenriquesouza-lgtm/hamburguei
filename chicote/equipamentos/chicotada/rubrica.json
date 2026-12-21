@@ -1,0 +1,49 @@
+{
+  "itens": [
+    {
+      "id": "nivel",
+      "pontos": 6,
+      "evidencia": "Teste do nível contra a página de lançamento do próprio site (100/100, site/chicote/chicotada/1440-dobra.png). 1) Tipografia: h1 em Baloo 2 800 carregada, 60px a 1440, -0,015em, entrelinha 1,04 (portão tipografia 3/3). 2) Peça visual do hero: o mapa de rotas numa página pautada do passaporte, girada 1,5°, com sombra de nível 3 e os seis carimbos da marca ligados pelo pontilhado, que são também os links das paradas (1440-dobra.png, 360-dobra.png). 3) Um só tratamento: toda imagem da página é carimbo da marca com a mesma tinta falhada do carimbo.js, sem foto de banco misturada. 4) Os cards mostram: cada etiqueta mostra o número que decide a compra em 40 a 52px (boca 10, 5 mm, inox 304), não um ícone (1440-inteira.png). 5) Moldura e detalhe: painéis de 28px sobre a mesa, pílula nos nomes do mapa, cordões de 2px até o varal, pauta a 4,5%, furo com reforço na etiqueta."
+    },
+    {
+      "id": "hero-frase",
+      "pontos": 4,
+      "evidencia": "h1 'Equipa a cozinha sem comprar duas vezes.' (7 palavras, 3 linhas a 360px em 33px, 360-dobra.png). Específica: quem vende quer que você compre de novo, quem promete 'sem comprar duas vezes' é quem indica. Concreta: cozinha. Do cliente: o dinheiro dele e a dor de comprar errado. Curta e sem jargão. Os 5 testes em ficha.md."
+    },
+    {
+      "id": "roteiro",
+      "pontos": 3,
+      "evidencia": "11 capítulos com função única (ficha.md, Roteiro): hero, a desconfiança ('E por que confiar numa lista com link?'), seis paradas que respondem cada uma a uma pergunta diferente (que moedor, que chapa, que prensa, que fritadeira, que bisnaga, que caixa), em casa (segundo público), perguntas e contracapa. CTA: cada etiqueta tem 'Ver no Mercado Livre', então há botão em toda tela da lista no celular (360-inteira.png). O total de 874 palavras passa do aviso de ~770 porque a página é um catálogo de 19 itens; cada parada ficou dentro das 110 (gera-vitrine.cjs confere antes de gravar)."
+    },
+    {
+      "id": "metafora",
+      "pontos": 4,
+      "evidencia": "Metáfora escrita em ficha.md: a rota do hambúrguer na cozinha, seis paradas, e cada equipamento é uma etiqueta de bagagem. Card = etiqueta (cantos chanfrados, furo com reforço, cordão até o varal: .etq e .etiqueta::before); divisor = o pontilhado da rota (.parada-grade::before) que continua de uma parada pra outra; número = o número da etiqueta (.etq-numero); passo a passo = o mapa de rotas do hero; botão = o botão da marca. Composição com hierarquia (16-composicoes, linha com marcos): a etiqueta principal tem 1,5× a largura e número de 52px contra 40px; as outras penduram em cordões de 30 e 40px e giram até 7° no eixo do cordão. Nenhum passo 1-2-3 em fila de ícones."
+    },
+    {
+      "id": "composicao",
+      "pontos": 3,
+      "evidencia": "composicao.md com eixo, colunas, pesos e porquê com número em cada capítulo: hero 6/6 com pesos título (12,1:1) > botão (52px, único vermelho da dobra) > mapa; varal em 1,5fr/1fr/1fr depois de 132 + 32px; carimbos de 30% e 25% com a conta da posição (x − 90) ÷ 600. Um peso 1 por dobra. Medidas dos tokens do site.css, que cumprem o perfil b2b de medidas/medidas.md."
+    },
+    {
+      "id": "costuras",
+      "pontos": 3,
+      "evidencia": "Toda transição tem costura escrita em composicao.md: 1→2 sobreposição (o mapa desce 56/88px sobre o painel azul); 2→3 elemento que atravessa (o carimbo 'lista conferida' cai na primeira parada); entre as paradas, fio condutor (o pontilhado atravessa a folha única, sem vão); 8→9 pergunta-ponte e troca de página ('Faz hambúrguer em casa?', página marinho com a rota continuando); 9→10 sobreposição (a página de observações sobre a mesa); 10→11 a conversa continua (as perguntas terminam e a contracapa faz a última, 'E o hambúrguer que vale a viagem?'). Cabeçalho estático justificado; rodapé é a contracapa do passaporte, com chamada, prático e legal (1440-inteira.png)."
+    },
+    {
+      "id": "copy",
+      "pontos": 2,
+      "evidencia": "Revisada com copy-that-sells (diagnóstico) e humanizer: sem título-slogan, sem lista de três, sem 'segura o calor' repetido, sem termo técnico. Botões dizem o que acontece ('Ver o que comprar', 'Ver no Mercado Livre', 'Entra na lista de espera'). Nenhuma prova inventada: faixas de preço e números vêm dos anúncios conferidos em 2026-12-21 (produtos.json, campo visto). Condição escrita na ficha: a frase 'Entra só o que ele colocaria na cozinha dele' só vai ao ar depois de o Fernando conferir a lista."
+    },
+    {
+      "id": "publico",
+      "pontos": 2,
+      "evidencia": "Checklist b2b (05-publico): corpo de 16px ou mais em todo texto de leitura (portão fonte 4/4, o aviso de afiliado subiu de 14 pra 16px); 525/525 textos em 4,5:1; 66/66 alvos com 44px; até 4 ações por tela na lista; preço com algarismos tabulares; o número que decide a compra em destaque, que é como o dono compara equipamento."
+    },
+    {
+      "id": "imagem",
+      "pontos": 3,
+      "evidencia": "Cada imagem prova algo: o mapa é o índice da rota (cada carimbo leva à parada), os carimbos marcam as paradas, o carimbo 'lista conferida' diz quem conferiu e quando. Alt com significado ('Carimbo da parada 1: a carne', aria-label nos links do mapa). Prompts e pedidos de foto em prompts.md (a chapa do Fernando no serviço pro hero; uma foto por equipamento principal), com a reserva já na página. Efeito com as travas: uma vez, sem prefers-reduced-motion e sem rodar pra robô."
+    }
+  ]
+}

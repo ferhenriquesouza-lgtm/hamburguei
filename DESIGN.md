@@ -75,7 +75,11 @@ propósito); 13 e 14 só em rótulo, etiqueta e eixo do gráfico.
 - Gráfico por dia (`.grafico`): uma série, barras marinho com ponta de 4px, hoje em vermelho; número só
   em hoje e no dia maior; dica ao passar o dedo ou o mouse (`data-dica`); tabela escondida pra leitor de
   tela; no celular, rótulo só no primeiro dia, no do meio e em hoje.
-- Cidades (`.cidades`): nome e número em cima, barra marinho num trilho a 10%.
+- Cidades (`.cidades`): nome e número em cima, barra marinho num trilho a 10%. A mesma barra mostra os cliques da
+  vitrine.
+- Cliques na vitrine (`.vitrine-cliques`, 2026-12-21): embaixo da planilha, separado por um fio; título, uma linha com
+  o total dos últimos 30 dias (e quantos produtos ainda estão sem link de afiliado), a barra por produto, uma linha
+  "De onde:" e o link "Abrir a vitrine". Antes da tabela `cliques` existir, só a frase de que a vitrine não está no ar.
 - Registro (`.registro`): selo reduzido de 56 px (gerado pelo `carimbo.js` com o símbolo e o aro), nº de
   chegada, quem, cidade/telefone/data e Chamar (WhatsApp).
 - Etiqueta (`.tipo`): marinho a 8%, 13px, canto 8px.
@@ -83,8 +87,9 @@ propósito); 13 e 14 só em rótulo, etiqueta e eixo do gráfico.
 ## 5. Layout
 
 A tela de entrar é a capa sozinha, centrada (460px). Na lista, a faixa de capa ocupa o topo; embaixo, o
-corpo pautado: a partir de 900px, 8/4 (o gráfico e o livro de chegada à esquerda; as cidades e a planilha
-à direita, grudadas ao rolar). No celular, uma coluna: faixa, gráfico, lista, cidades, planilha.
+corpo pautado: a partir de 900px, 8/4 (o gráfico e o livro de chegada à esquerda; as cidades, a planilha e os
+cliques da vitrine à direita, grudados ao rolar só quando a janela tem 1100px de altura ou mais, porque a coluna
+passou de 900px). No celular, uma coluna: faixa, gráfico, lista, cidades, planilha, cliques da vitrine.
 
 ## 6. Regras daqui pra frente
 

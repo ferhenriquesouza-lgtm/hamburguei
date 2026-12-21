@@ -1,0 +1,800 @@
+{
+  "url": "http://127.0.0.1:8766/equipamentos/",
+  "publico": "b2b",
+  "aparelho": "medio",
+  "soHero": false,
+  "total": 100,
+  "notaPortoes": 70,
+  "maxPortoes": 70,
+  "portoes": [
+    {
+      "id": "cta-360",
+      "max": 8,
+      "pontos": 8,
+      "detalhe": "a.botao.principal \"Ver o que comprar\" (data-cta=principal) · topo 283px, base 335px, dobra 640px",
+      "falhas": []
+    },
+    {
+      "id": "cta-desktop",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "a.botao.principal \"Ver o que comprar\" · base 507px, dobra 900px",
+      "falhas": []
+    },
+    {
+      "id": "sem-rolagem-lateral",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "nenhuma",
+      "falhas": []
+    },
+    {
+      "id": "contraste",
+      "max": 7,
+      "pontos": 7,
+      "detalhe": "525/525 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8",
+      "falhas": []
+    },
+    {
+      "id": "alvos",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "66/66 alvos no celular com ≥ 44px",
+      "falhas": []
+    },
+    {
+      "id": "fonte",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "102/102 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px",
+      "falhas": []
+    },
+    {
+      "id": "lcp",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "LCP 1.04 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: h1#titulo",
+      "falhas": []
+    },
+    {
+      "id": "cls",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "CLS 0.000",
+      "falhas": []
+    },
+    {
+      "id": "peso",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "497 KB transferidos (orçamento 1200 KB) · JS 1 KB (orçamento 250 KB)",
+      "falhas": []
+    },
+    {
+      "id": "seo",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "✓ lang=\"pt-BR\" · ✓ title com 52 caracteres · ✓ description com 154 caracteres · ✓ 1 h1 · ✓ og:image ok, viewport ok",
+      "falhas": []
+    },
+    {
+      "id": "movimento",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "nada infinito com prefers-reduced-motion",
+      "falhas": []
+    },
+    {
+      "id": "atmosfera",
+      "max": 6,
+      "pontos": 6,
+      "detalhe": "11/11 capítulos com camada visual (gradiente, luz, textura, foto)",
+      "falhas": []
+    },
+    {
+      "id": "visual",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "1 fotos/vídeos + 8 efeitos (canvas, 3D, SVG) · tem visual na primeira tela · mínimo: 3 peças visuais, 1 na dobra",
+      "falhas": []
+    },
+    {
+      "id": "tipografia",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "h1 em \"Baloo 2\" (carregada) · 60px a 1440 (mín. 56) · letter-spacing -0.015em (≤ −0,01) · entrelinha 1.04 (≤ 1,12)",
+      "falhas": []
+    },
+    {
+      "id": "profundidade",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "30 elementos com sombra em camadas (mín. 3) · CTA com relevo",
+      "falhas": []
+    },
+    {
+      "id": "eixo",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "22/22 cards e botões centralizados (ou à direita com texto à esquerda) · 0 cards · conteúdo dos cards centralizado",
+      "falhas": []
+    },
+    {
+      "id": "enxuto",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "10/10 capítulos dentro do orçamento (hero ≤ 35, seção ≤ 110 palavras) · jargão: nenhum",
+      "falhas": []
+    }
+  ],
+  "rubrica": {
+    "itens": [
+      {
+        "id": "nivel",
+        "max": 6,
+        "pontos": 6,
+        "evidencia": "Teste do nível contra a página de lançamento do próprio site (100/100, site/chicote/chicotada/1440-dobra.png). 1) Tipografia: h1 em Baloo 2 800 carregada, 60px a 1440, -0,015em, entrelinha 1,04 (portão tipografia 3/3). 2) Peça visual do hero: o mapa de rotas numa página pautada do passaporte, girada 1,5°, com sombra de nível 3 e os seis carimbos da marca ligados pelo pontilhado, que são também os links das paradas (1440-dobra.png, 360-dobra.png). 3) Um só tratamento: toda imagem da página é carimbo da marca com a mesma tinta falhada do carimbo.js, sem foto de banco misturada. 4) Os cards mostram: cada etiqueta mostra o número que decide a compra em 40 a 52px (boca 10, 5 mm, inox 304), não um ícone (1440-inteira.png). 5) Moldura e detalhe: painéis de 28px sobre a mesa, pílula nos nomes do mapa, cordões de 2px até o varal, pauta a 4,5%, furo com reforço na etiqueta."
+      },
+      {
+        "id": "hero-frase",
+        "max": 4,
+        "pontos": 4,
+        "evidencia": "h1 'Equipa a cozinha sem comprar duas vezes.' (7 palavras, 3 linhas a 360px em 33px, 360-dobra.png). Específica: quem vende quer que você compre de novo, quem promete 'sem comprar duas vezes' é quem indica. Concreta: cozinha. Do cliente: o dinheiro dele e a dor de comprar errado. Curta e sem jargão. Os 5 testes em ficha.md."
+      },
+      {
+        "id": "roteiro",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "11 capítulos com função única (ficha.md, Roteiro): hero, a desconfiança ('E por que confiar numa lista com link?'), seis paradas que respondem cada uma a uma pergunta diferente (que moedor, que chapa, que prensa, que fritadeira, que bisnaga, que caixa), em casa (segundo público), perguntas e contracapa. CTA: cada etiqueta tem 'Ver no Mercado Livre', então há botão em toda tela da lista no celular (360-inteira.png). O total de 874 palavras passa do aviso de ~770 porque a página é um catálogo de 19 itens; cada parada ficou dentro das 110 (gera-vitrine.cjs confere antes de gravar)."
+      },
+      {
+        "id": "metafora",
+        "max": 4,
+        "pontos": 4,
+        "evidencia": "Metáfora escrita em ficha.md: a rota do hambúrguer na cozinha, seis paradas, e cada equipamento é uma etiqueta de bagagem. Card = etiqueta (cantos chanfrados, furo com reforço, cordão até o varal: .etq e .etiqueta::before); divisor = o pontilhado da rota (.parada-grade::before) que continua de uma parada pra outra; número = o número da etiqueta (.etq-numero); passo a passo = o mapa de rotas do hero; botão = o botão da marca. Composição com hierarquia (16-composicoes, linha com marcos): a etiqueta principal tem 1,5× a largura e número de 52px contra 40px; as outras penduram em cordões de 30 e 40px e giram até 7° no eixo do cordão. Nenhum passo 1-2-3 em fila de ícones."
+      },
+      {
+        "id": "composicao",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "composicao.md com eixo, colunas, pesos e porquê com número em cada capítulo: hero 6/6 com pesos título (12,1:1) > botão (52px, único vermelho da dobra) > mapa; varal em 1,5fr/1fr/1fr depois de 132 + 32px; carimbos de 30% e 25% com a conta da posição (x − 90) ÷ 600. Um peso 1 por dobra. Medidas dos tokens do site.css, que cumprem o perfil b2b de medidas/medidas.md."
+      },
+      {
+        "id": "costuras",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "Toda transição tem costura escrita em composicao.md: 1→2 sobreposição (o mapa desce 56/88px sobre o painel azul); 2→3 elemento que atravessa (o carimbo 'lista conferida' cai na primeira parada); entre as paradas, fio condutor (o pontilhado atravessa a folha única, sem vão); 8→9 pergunta-ponte e troca de página ('Faz hambúrguer em casa?', página marinho com a rota continuando); 9→10 sobreposição (a página de observações sobre a mesa); 10→11 a conversa continua (as perguntas terminam e a contracapa faz a última, 'E o hambúrguer que vale a viagem?'). Cabeçalho estático justificado; rodapé é a contracapa do passaporte, com chamada, prático e legal (1440-inteira.png)."
+      },
+      {
+        "id": "copy",
+        "max": 2,
+        "pontos": 2,
+        "evidencia": "Revisada com copy-that-sells (diagnóstico) e humanizer: sem título-slogan, sem lista de três, sem 'segura o calor' repetido, sem termo técnico. Botões dizem o que acontece ('Ver o que comprar', 'Ver no Mercado Livre', 'Entra na lista de espera'). Nenhuma prova inventada: faixas de preço e números vêm dos anúncios conferidos em 2026-12-21 (produtos.json, campo visto). Condição escrita na ficha: a frase 'Entra só o que ele colocaria na cozinha dele' só vai ao ar depois de o Fernando conferir a lista."
+      },
+      {
+        "id": "publico",
+        "max": 2,
+        "pontos": 2,
+        "evidencia": "Checklist b2b (05-publico): corpo de 16px ou mais em todo texto de leitura (portão fonte 4/4, o aviso de afiliado subiu de 14 pra 16px); 525/525 textos em 4,5:1; 66/66 alvos com 44px; até 4 ações por tela na lista; preço com algarismos tabulares; o número que decide a compra em destaque, que é como o dono compara equipamento."
+      },
+      {
+        "id": "imagem",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "Cada imagem prova algo: o mapa é o índice da rota (cada carimbo leva à parada), os carimbos marcam as paradas, o carimbo 'lista conferida' diz quem conferiu e quando. Alt com significado ('Carimbo da parada 1: a carne', aria-label nos links do mapa). Prompts e pedidos de foto em prompts.md (a chapa do Fernando no serviço pro hero; uma foto por equipamento principal), com a reserva já na página. Efeito com as travas: uma vez, sem prefers-reduced-motion e sem rodar pra robô."
+      }
+    ],
+    "total": 30
+  },
+  "avisos": [
+    "a página tem 874 palavras nos capítulos: corte até caber em ~770"
+  ],
+  "medidas": {
+    "360": {
+      "tipografia": {
+        "fonte": "Baloo 2",
+        "propria": true,
+        "px": 33,
+        "aperto": -0.015,
+        "entrelinha": 1.05
+      },
+      "atmosfera": {
+        "total": 11,
+        "ricos": 11,
+        "chapados": []
+      },
+      "midias": [
+        {
+          "tipo": "svg",
+          "el": "svg",
+          "naDobra": true
+        }
+      ],
+      "profundidade": {
+        "elementos": 30,
+        "ctaRelevo": true
+      },
+      "eixo": {
+        "total": 22,
+        "centrados": 22,
+        "fora": [],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "section.painel.hero-rota \"Equipa a cozinha sem comprar duas vezes.\"",
+          "palavras": 35,
+          "limite": 35,
+          "passou": true
+        },
+        {
+          "el": "#quem-indica",
+          "palavras": 54,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-1",
+          "palavras": 104,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-2",
+          "palavras": 109,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-3",
+          "palavras": 108,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-4",
+          "palavras": 85,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-5",
+          "palavras": 105,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-6",
+          "palavras": 76,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#em-casa",
+          "palavras": 109,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "section.painel.perguntas \"Perguntas de quem já comprou errado. Que\"",
+          "palavras": 89,
+          "limite": 110,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 70,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 360,
+      "alturaDoc": 12764,
+      "contraste": {
+        "ok": 175,
+        "total": 175,
+        "abaixoDe3": 0,
+        "falhas": [],
+        "sobreImagem": [
+          "#titulo",
+          "p.apoio \"A lista de quem tem hamburgueria, da car\"",
+          "a.botao.principal \"Ver o que comprar\"",
+          "p.micro.afiliado \"Link de afiliado: a gente ganha comissão\"",
+          "span \"E por que confiar numa lista com link?\"",
+          "span.apagada \"Porque marca nenhuma paga pra entrar nel\"",
+          "p.historia-texto.centro \"Se você comprar por um dos links, o Merc\"",
+          "p.assinatura.centro \"Fernando, dono de hamburgueria em Andrad\""
+        ]
+      },
+      "fonte": {
+        "corpoOk": 34,
+        "corpoTotal": 34,
+        "falhas": []
+      },
+      "alvos": {
+        "ok": 33,
+        "total": 33,
+        "falhas": []
+      },
+      "cta": {
+        "el": "a.botao.principal \"Ver o que comprar\"",
+        "origem": "data-cta=principal",
+        "topo": 283,
+        "base": 335,
+        "altura": 52,
+        "naDobra": true
+      },
+      "todosCta": [
+        13,
+        283,
+        2052,
+        2404,
+        2771,
+        3425,
+        3824,
+        4168,
+        4822,
+        5197,
+        5563,
+        6237,
+        6612,
+        7290,
+        7665,
+        8009,
+        8665,
+        9039,
+        9746,
+        10121,
+        10487,
+        11963
+      ],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "O que vale comprar pra fazer hambúrguer | Hamburguei",
+        "descricao": "Chapa, prensa de smash, moedor, fritadeira e bag de entrega: o que olhar antes de comprar e o anúncio no Mercado Livre, na lista de quem tem hamburgueria.",
+        "h1": [
+          "Equipa a cozinha sem comprar duas vezes."
+        ],
+        "ogImage": "https://hamburguei.com.br/img/og-equipamentos.jpg",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "https://hamburguei.com.br/equipamentos/",
+        "jsonld": 1
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 1036,
+      "lcpEl": "h1#titulo",
+      "cls": 0,
+      "cadenciaCta": {
+        "telas": 20,
+        "comCta": 16
+      },
+      "bytes": 508822,
+      "js": 1170,
+      "carga": 5077
+    },
+    "390": {
+      "tipografia": {
+        "fonte": "Baloo 2",
+        "propria": true,
+        "px": 33,
+        "aperto": -0.015,
+        "entrelinha": 1.05
+      },
+      "atmosfera": {
+        "total": 11,
+        "ricos": 11,
+        "chapados": []
+      },
+      "midias": [
+        {
+          "tipo": "svg",
+          "el": "svg",
+          "naDobra": true
+        }
+      ],
+      "profundidade": {
+        "elementos": 30,
+        "ctaRelevo": true
+      },
+      "eixo": {
+        "total": 22,
+        "centrados": 22,
+        "fora": [],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "section.painel.hero-rota \"Equipa a cozinha sem comprar duas vezes.\"",
+          "palavras": 35,
+          "limite": 35,
+          "passou": true
+        },
+        {
+          "el": "#quem-indica",
+          "palavras": 54,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-1",
+          "palavras": 104,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-2",
+          "palavras": 109,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-3",
+          "palavras": 108,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-4",
+          "palavras": 85,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-5",
+          "palavras": 105,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-6",
+          "palavras": 76,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#em-casa",
+          "palavras": 109,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "section.painel.perguntas \"Perguntas de quem já comprou errado. Que\"",
+          "palavras": 89,
+          "limite": 110,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 70,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 390,
+      "alturaDoc": 12441,
+      "contraste": {
+        "ok": 175,
+        "total": 175,
+        "abaixoDe3": 0,
+        "falhas": [],
+        "sobreImagem": [
+          "#titulo",
+          "p.apoio \"A lista de quem tem hamburgueria, da car\"",
+          "a.botao.principal \"Ver o que comprar\"",
+          "p.micro.afiliado \"Link de afiliado: a gente ganha comissão\"",
+          "span \"E por que confiar numa lista com link?\"",
+          "span.apagada \"Porque marca nenhuma paga pra entrar nel\"",
+          "p.historia-texto.centro \"Se você comprar por um dos links, o Merc\"",
+          "p.assinatura.centro \"Fernando, dono de hamburgueria em Andrad\""
+        ]
+      },
+      "fonte": {
+        "corpoOk": 34,
+        "corpoTotal": 34,
+        "falhas": []
+      },
+      "alvos": {
+        "ok": 33,
+        "total": 33,
+        "falhas": []
+      },
+      "cta": {
+        "el": "a.botao.principal \"Ver o que comprar\"",
+        "origem": "data-cta=principal",
+        "topo": 248,
+        "base": 300,
+        "altura": 52,
+        "naDobra": true
+      },
+      "todosCta": [
+        13,
+        248,
+        2027,
+        2379,
+        2724,
+        3377,
+        3776,
+        4121,
+        4774,
+        5149,
+        5516,
+        6165,
+        6540,
+        7167,
+        7542,
+        7886,
+        8541,
+        8892,
+        9574,
+        9927,
+        10247,
+        11646
+      ],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "O que vale comprar pra fazer hambúrguer | Hamburguei",
+        "descricao": "Chapa, prensa de smash, moedor, fritadeira e bag de entrega: o que olhar antes de comprar e o anúncio no Mercado Livre, na lista de quem tem hamburgueria.",
+        "h1": [
+          "Equipa a cozinha sem comprar duas vezes."
+        ],
+        "ogImage": "https://hamburguei.com.br/img/og-equipamentos.jpg",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "https://hamburguei.com.br/equipamentos/",
+        "jsonld": 1
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 96,
+      "lcpEl": "section#quem-indica.painel.capa",
+      "cls": 0,
+      "cadenciaCta": {
+        "telas": 15,
+        "comCta": 14
+      },
+      "bytes": 0,
+      "js": 0,
+      "carga": 1275
+    },
+    "1440": {
+      "tipografia": {
+        "fonte": "Baloo 2",
+        "propria": true,
+        "px": 60,
+        "aperto": -0.015,
+        "entrelinha": 1.04
+      },
+      "atmosfera": {
+        "total": 11,
+        "ricos": 11,
+        "chapados": []
+      },
+      "midias": [
+        {
+          "tipo": "svg",
+          "el": "svg",
+          "naDobra": true
+        },
+        {
+          "tipo": "foto",
+          "el": "img.selo-costura",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"boca 10 Moedor de carne elétrico Mói de ",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"5 mm Chapa a gás de 70 cm Três queimador",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"inox 304 Prensa de smash Esmaga a bola d",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"2 × 5 L Fritadeira elétrica de duas cuba",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"1 L Bisnagas de molho com bico O mesmo t",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"100 caixas Caixa kraft pra hambúrguer Ca",
+          "naDobra": false
+        },
+        {
+          "tipo": "3d",
+          "el": "ul.varal \"53 cm Chapa de ferro fundido Pega duas b",
+          "naDobra": false
+        }
+      ],
+      "profundidade": {
+        "elementos": 30,
+        "ctaRelevo": true
+      },
+      "eixo": {
+        "total": 22,
+        "centrados": 22,
+        "fora": [],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "section.painel.hero-rota \"Equipa a cozinha sem comprar duas vezes.\"",
+          "palavras": 35,
+          "limite": 35,
+          "passou": true
+        },
+        {
+          "el": "#quem-indica",
+          "palavras": 54,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-1",
+          "palavras": 104,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-2",
+          "palavras": 109,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-3",
+          "palavras": 108,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-4",
+          "palavras": 85,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-5",
+          "palavras": 105,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#parada-6",
+          "palavras": 76,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "#em-casa",
+          "palavras": 109,
+          "limite": 110,
+          "passou": true
+        },
+        {
+          "el": "section.painel.perguntas \"Perguntas de quem já comprou errado. Que\"",
+          "palavras": 89,
+          "limite": 110,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 88,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 1440,
+      "alturaDoc": 8566,
+      "contraste": {
+        "ok": 175,
+        "total": 175,
+        "abaixoDe3": 0,
+        "falhas": [],
+        "sobreImagem": [
+          "#titulo",
+          "p.apoio \"A lista de quem tem hamburgueria, da car\"",
+          "a.botao.principal \"Ver o que comprar\"",
+          "p.micro.afiliado \"Link de afiliado: a gente ganha comissão\"",
+          "span \"E por que confiar numa lista com link?\"",
+          "span.apagada \"Porque marca nenhuma paga pra entrar nel\"",
+          "p.historia-texto.centro \"Se você comprar por um dos links, o Merc\"",
+          "p.assinatura.centro \"Fernando, dono de hamburgueria em Andrad\""
+        ]
+      },
+      "fonte": {
+        "corpoOk": 34,
+        "corpoTotal": 34,
+        "falhas": []
+      },
+      "alvos": {
+        "ok": 33,
+        "total": 33,
+        "falhas": []
+      },
+      "cta": {
+        "el": "a.botao.principal \"Ver o que comprar\"",
+        "origem": "data-cta=principal",
+        "topo": 455,
+        "base": 507,
+        "altura": 52,
+        "naDobra": true
+      },
+      "todosCta": [
+        22,
+        455,
+        1992,
+        2034,
+        2049,
+        2766,
+        2809,
+        2776,
+        3549,
+        3546,
+        3537,
+        4330,
+        4279,
+        5089,
+        5083,
+        5075,
+        5847,
+        5817,
+        6616,
+        6636,
+        6627,
+        7987
+      ],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "O que vale comprar pra fazer hambúrguer | Hamburguei",
+        "descricao": "Chapa, prensa de smash, moedor, fritadeira e bag de entrega: o que olhar antes de comprar e o anúncio no Mercado Livre, na lista de quem tem hamburgueria.",
+        "h1": [
+          "Equipa a cozinha sem comprar duas vezes."
+        ],
+        "ogImage": "https://hamburguei.com.br/img/og-equipamentos.jpg",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "https://hamburguei.com.br/equipamentos/",
+        "jsonld": 1
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 104,
+      "lcpEl": "section#quem-indica.painel.capa",
+      "cls": 0.00003804976851851852,
+      "bytes": 0,
+      "js": 0,
+      "carga": 1297
+    },
+    "reduzido": {
+      "animacoesInfinitas": []
+    }
+  }
+}

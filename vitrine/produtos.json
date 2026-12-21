@@ -1,0 +1,298 @@
+{
+  "_leia": "Fonte única da vitrine (hamburguei.com.br/equipamentos/). A página sai daqui com `node gera-vitrine.cjs`, e o /ir/<slug> lê daqui pra mandar ao Mercado Livre. `afiliado` é o link que o painel de afiliados do Mercado Livre gera (Ferramentas > Gerador de link); vazio, o /ir/ manda pro `anuncio` sem comissão. `visto` é anotação interna: não aparece na página.",
+  "conferido_em": "2026-12-21",
+  "conferido_texto": "dezembro de 2026",
+  "paradas": [
+    {
+      "id": "carne",
+      "num": 1,
+      "titulo": "Começa pela carne.",
+      "linha": "Moendo e pesando na casa, você sabe quanto custa cada hambúrguer.",
+      "carimbo": { "arquivo": "parada-1", "nome": "PARADA 1", "cidade": "A CARNE", "data": "MOAGEM", "semente": 12 },
+      "rotulo": "A carne"
+    },
+    {
+      "id": "chapa",
+      "num": 2,
+      "titulo": "A chapa aguenta o sábado?",
+      "linha": "Chapa fina esfria com dez discos e a carne cozinha em vez de selar.",
+      "carimbo": { "arquivo": "parada-2", "nome": "PARADA 2", "cidade": "A CHAPA", "data": "CALOR", "semente": 14 },
+      "rotulo": "A chapa"
+    },
+    {
+      "id": "smash",
+      "num": 3,
+      "titulo": "Na mão do chapeiro.",
+      "linha": "São três peças baratas, e é nelas que o smash ganha aquela borda rendada.",
+      "carimbo": { "arquivo": "parada-3", "nome": "PARADA 3", "cidade": "O SMASH", "data": "PRENSA", "semente": 16 },
+      "rotulo": "O smash"
+    },
+    {
+      "id": "batata",
+      "num": 4,
+      "titulo": "E a batata?",
+      "linha": "Com duas cubas, a batata não divide óleo com o empanado e não pega gosto de nada.",
+      "carimbo": { "arquivo": "parada-4", "nome": "PARADA 4", "cidade": "A BATATA", "data": "FRITURA", "semente": 18 },
+      "rotulo": "A batata"
+    },
+    {
+      "id": "montagem",
+      "num": 5,
+      "titulo": "Na hora de montar.",
+      "linha": "O molho sai na medida e o lanche chega inteiro até a última mordida.",
+      "carimbo": { "arquivo": "parada-5", "nome": "PARADA 5", "cidade": "A MONTAGEM", "data": "MOLHO", "semente": 20 },
+      "rotulo": "A montagem"
+    },
+    {
+      "id": "entrega",
+      "num": 6,
+      "titulo": "Até a porta do cliente.",
+      "linha": "Pro lanche chegar do jeito que saiu da chapa, quente e com o pão inteiro.",
+      "carimbo": { "arquivo": "parada-6", "nome": "PARADA 6", "cidade": "A ENTREGA", "data": "PEDIDO", "semente": 22 },
+      "rotulo": "A entrega"
+    }
+  ],
+  "casa": {
+    "id": "em-casa",
+    "titulo": "Faz hambúrguer em casa?",
+    "linha": "A prensa, a espátula e o abafador da parada 3 servem igual. O resto cabe no fogão.",
+    "carimbo": { "arquivo": "em-casa", "nome": "EM CASA", "cidade": "NO FOGÃO", "data": "KIT", "semente": 24 }
+  },
+  "produtos": [
+    {
+      "slug": "moedor-eletrico-boca-10",
+      "parada": "carne",
+      "principal": true,
+      "nome": "Moedor de carne elétrico",
+      "numero": "boca 10",
+      "pra_que": "Mói de 100 a 180 kg por hora.",
+      "olha": "proteção NR12 e bandeja de inox.",
+      "preco": "R$ 1.500 a 2.800",
+      "anuncio": "https://www.mercadolivre.com.br/moedor-de-carne-eletrico-industrial-caf-10-sm-i-inox/p/MLB29028389",
+      "afiliado": "",
+      "visto": "CAF 10 SM-I inox, 100 kg/h, NR12, ~R$ 2.765; Bermar BM147 boca 10, 180 kg/h, NR12 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "balanca-10kg-1g",
+      "parada": "carne",
+      "nome": "Balança de 10 kg",
+      "numero": "1 g",
+      "pra_que": "Pra todo disco sair com o mesmo peso.",
+      "olha": "função tara e prato de inox.",
+      "preco": "R$ 25 a 75",
+      "anuncio": "https://www.mercadolivre.com.br/balanca-cozinha-de-preciso-digital-newfy-1g-a-10kg-para-pesar-alimentos-comida-fit-c-alta-preciso-aco-inox/p/MLB28890287",
+      "afiliado": "",
+      "visto": "Newfy 1 g a 10 kg, prato inox 304, tara; faixa de R$ 25 a 75 nos anúncios (busca de 2026-12-21)"
+    },
+    {
+      "slug": "modeladora-picelli-hp128",
+      "parada": "carne",
+      "nome": "Modeladora de hambúrguer",
+      "numero": "12,8 cm",
+      "pra_que": "Disco igual, de 120 a 250 g.",
+      "olha": "o diâmetro casa com o seu pão?",
+      "preco": "R$ 850 a 1.290",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-1098289663-modelador-hamburgueira-picelli-hp-128-1kg-papel-sjuros-_JM",
+      "afiliado": "",
+      "visto": "Picelli HP-128, disco de 12,8 cm (a HP-112 é de 11,2), 120 a 250 g, de R$ 850 a 1.290 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "chapa-gas-70x35",
+      "parada": "chapa",
+      "principal": true,
+      "nome": "Chapa a gás de 70 cm",
+      "numero": "5 mm",
+      "pra_que": "Três queimadores e chapa grossa, que não esfria na fila.",
+      "olha": "a válvula de gás quase nunca vem.",
+      "preco": "R$ 400 a 1.400",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-2049699901-chapa-de-lanche-gourmet-70x35-5mm-espessura-resistente-inox-_JM",
+      "afiliado": "",
+      "visto": "Evitra 70x35, inox 430, 5 mm, 3 queimadores, R$ 404 a 551; a de 1 m (Progás PR-1000G) de R$ 1.087 a 1.413; tem versão de 3 mm com o mesmo nome (busca de 2026-12-21)"
+    },
+    {
+      "slug": "termometro-infravermelho",
+      "parada": "chapa",
+      "nome": "Termômetro infravermelho",
+      "numero": "400 °C",
+      "pra_que": "Diz se a chapa está no ponto do smash.",
+      "olha": "em inox brilhante ele marca a menos.",
+      "preco": "R$ 50 a 150",
+      "anuncio": "https://www.mercadolivre.com.br/termometro-digital-infravermelho-mira-laser-culinario-industrial-laboratorio-cozinha-tipo-pistola-profissional-no-mede-febre-marcasmarttools/p/MLB24631922",
+      "afiliado": "",
+      "visto": "pistola de -50 a 380/400 °C, mira laser, 12:1; os de emissividade ajustável leem melhor em inox (busca de 2026-12-21)"
+    },
+    {
+      "slug": "raspador-de-chapa",
+      "parada": "chapa",
+      "nome": "Raspador de chapa",
+      "numero": "lâmina reta",
+      "pra_que": "Limpa a chapa entre um pedido e outro.",
+      "olha": "lâmina que não entorta.",
+      "preco": "R$ 20 a 35",
+      "anuncio": "https://lista.mercadolivre.com.br/raspador-de-chapa",
+      "afiliado": "",
+      "visto": "Wellmix reta raspadora inox, R$ 19 a 30, 4,7 com 34 avaliações; sem anúncio fixo achado: o link vai pra busca (busca de 2026-12-21)"
+    },
+    {
+      "slug": "prensa-smash-inox-304",
+      "parada": "smash",
+      "principal": true,
+      "nome": "Prensa de smash",
+      "numero": "inox 304",
+      "pra_que": "Esmaga a bola de uma vez, sem rasgar a carne.",
+      "olha": "disco grosso e cabo que aguenta calor.",
+      "preco": "R$ 30 a 130",
+      "anuncio": "https://www.mercadolivre.com.br/prensa-para-smash-burger-hamburguer-profissional-em-inox-304/p/MLB30999488",
+      "afiliado": "",
+      "visto": "inox 304, ~10 x 12 x 13 cm; Belini inox 430 ~R$ 30; GP Inox 14 cm R$ 57; kit com abafador ~R$ 125 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "espatula-de-chapa",
+      "parada": "smash",
+      "nome": "Espátula de chapa",
+      "numero": "borda reta",
+      "pra_que": "Solta a crosta inteira junto com a carne.",
+      "olha": "tem cabo de plástico que só aguenta 60 °C.",
+      "preco": "R$ 20 a 160",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-3361371058-espatula-inox-chapa-reta-lanche-hamburguer-chapeiro-cozinha-_JM",
+      "afiliado": "",
+      "visto": "espátula reta inox de chapeiro; kits simples R$ 20 a 50, Tramontina R$ 65 a 160; um anúncio diz cabo até 60 °C (busca de 2026-12-21)"
+    },
+    {
+      "slug": "abafador-16cm",
+      "parada": "smash",
+      "nome": "Abafador de alumínio",
+      "numero": "16 cm",
+      "pra_que": "Derrete o queijo em segundos, com o vapor.",
+      "olha": "altura que cubra o lanche montado.",
+      "preco": "R$ 10 a 50",
+      "anuncio": "https://www.mercadolivre.com.br/abafador-de-hamburguer-n16-tampa-para-chapa-lanche-cor-cinza/p/MLB29050751",
+      "afiliado": "",
+      "visto": "abafador nº 16, ~16 cm x 6 cm de altura; avulso R$ 9 a 25, kit de 3 ou 4 R$ 35 a 50 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "fritadeira-2-cubas",
+      "parada": "batata",
+      "principal": true,
+      "nome": "Fritadeira elétrica de duas cubas",
+      "numero": "2 × 5 L",
+      "pra_que": "Termostato até 200 °C e cuba de inox que sai pra lavar.",
+      "olha": "a voltagem, porque muita não é bivolt.",
+      "preco": "R$ 370 a 800",
+      "anuncio": "https://www.mercadolivre.com.br/fritadeira-eletrica-prof-inox-2-cubas-220v-5000w-inovamaq/p/MLB15044605",
+      "afiliado": "",
+      "visto": "Inovamaq FM-10L inox, 2 cubas de 5 L, 0 a 200 °C, 127 ou 220 V; outras de 10 L entre R$ 370 e 600 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "cortador-batata-palito",
+      "parada": "batata",
+      "nome": "Cortador de batata palito",
+      "numero": "10 mm",
+      "pra_que": "Palito do mesmo tamanho frita por igual.",
+      "olha": "lâmina que troca e corpo de inox.",
+      "preco": "R$ 50 a 530",
+      "anuncio": "https://www.mercadolivre.com.br/cortador-picador-industrial-de-batata-palito-legumes-inox/p/MLB27203121",
+      "afiliado": "",
+      "visto": "de mesa R$ 50 a 160 (lâminas 9 e 12 mm); de parede tipo cri-cri 8 a 10 mm, R$ 460 a 530 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "bisnagas-1-litro",
+      "parada": "montagem",
+      "principal": true,
+      "nome": "Bisnagas de molho com bico",
+      "numero": "1 L",
+      "pra_que": "O mesmo tanto de molho em todo lanche.",
+      "olha": "bico que não pinga, com tampa.",
+      "preco": "R$ 30 a 60",
+      "anuncio": "https://www.mercadolivre.com.br/bisnaga-grande-com-tampa-1-litro-molhos-hamburguer-4-pecas/p/MLB44469743",
+      "afiliado": "",
+      "visto": "kit de 4 de 1 L com tampa; kit de 3 de 1 L bico triplo ~R$ 51; Fifo invertida 710 ml R$ 220 o kit de 3 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "macarico-culinario",
+      "parada": "montagem",
+      "nome": "Maçarico culinário",
+      "numero": "1.300 °C",
+      "pra_que": "Gratina o queijo em cima do lanche montado.",
+      "olha": "se usa o cartucho de gás comum.",
+      "preco": "R$ 40 a 150",
+      "anuncio": "https://www.mercadolivre.com.br/kit-macarico-culinario-gourmet-profissional-4-refil-gas-ntk-starfer-cor-amarelo-escuro/p/MLB24795178",
+      "afiliado": "",
+      "visto": "Starfer com 4 cartuchos NTK; compatível com butano padrão; 1.250 a 1.300 °C (busca de 2026-12-21)"
+    },
+    {
+      "slug": "papel-acoplado",
+      "parada": "montagem",
+      "nome": "Papel acoplado",
+      "numero": "30 × 38 cm",
+      "pra_que": "Segura a gordura, e dá pra pôr a sua marca.",
+      "olha": "o prazo da personalização.",
+      "preco": "R$ 45 a 850",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-3200250080-papel-acoplado-termico-personalizado-500-folhas-hamburguer-_JM",
+      "afiliado": "",
+      "visto": "monolúcido 25 g/m², 30 x 38 cm, 500 folhas com arte grátis, 7 dias de produção, ~R$ 70; 5.000 personalizadas ~R$ 850 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "caixa-kraft-100",
+      "parada": "entrega",
+      "principal": true,
+      "nome": "Caixa kraft pra hambúrguer",
+      "numero": "100 caixas",
+      "pra_que": "Cabe o smash duplo sem amassar o pão.",
+      "olha": "altura de 8 cm pra cima.",
+      "preco": "R$ 75 a 180",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-1552872932-caixa-embalagem-hamburguer-kraft-maleta-grd-delivery-100-un-_JM",
+      "afiliado": "",
+      "visto": "maleta 16 x 16 x 9,5 cm, 100 un., ~R$ 180; 12 x 12 x 8 cm a partir de ~R$ 76 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "bag-termica-45l",
+      "parada": "entrega",
+      "nome": "Bag térmica de entrega",
+      "numero": "45 L",
+      "pra_que": "Leva o pedido quente até a porta.",
+      "olha": "espuma térmica e tecido impermeável.",
+      "preco": "R$ 160 a 270",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-5971321682-mochilabag-impermeavel-termica-entrega-motoboy-delivery-pre-preto-_JM",
+      "afiliado": "",
+      "visto": "45 L de R$ 160 a 270; a de R$ 77 é sem isopor e isola menos (busca de 2026-12-21)"
+    },
+    {
+      "slug": "chapa-ferro-fundido",
+      "parada": "casa",
+      "principal": true,
+      "nome": "Chapa de ferro fundido",
+      "numero": "53 cm",
+      "pra_que": "Pega duas bocas do fogão e guarda o calor pro smash.",
+      "olha": "tem que curar antes do primeiro uso.",
+      "preco": "R$ 100 a 250",
+      "anuncio": "https://produto.mercadolivre.com.br/MLB-3261947581-chapa-para-fogo-de-ferro-fundido-bifeteira-53x24-cm-oferta-_JM",
+      "afiliado": "",
+      "visto": "bifeteira 53 x 24 cm de ferro fundido (Santana); a maioria entre R$ 100 e 250 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "termometro-de-espeto",
+      "parada": "casa",
+      "nome": "Termômetro de espeto",
+      "numero": "300 °C",
+      "pra_que": "Confere o ponto por dentro do hambúrguer alto.",
+      "olha": "ponta de inox e leitura rápida.",
+      "preco": "R$ 17 a 40",
+      "anuncio": "https://www.mercadolivre.com.br/termmetro-culinario-digital-espeto-cozinha-alimentos/p/MLB27721759",
+      "afiliado": "",
+      "visto": "-50 a 300 °C, sonda inox de ~14,5 cm, hold; R$ 17 a 40, notas de 4,5 a 4,8 (busca de 2026-12-21)"
+    },
+    {
+      "slug": "moedor-manual-10",
+      "parada": "casa",
+      "nome": "Moedor de carne manual",
+      "numero": "nº 10",
+      "pra_que": "Mói o blend na hora, na manivela.",
+      "olha": "ferro estanhado e disco extra.",
+      "preco": "R$ 120 a 400",
+      "anuncio": "https://www.mercadolivre.com.br/moedor-de-carne-manual-mimoso-n10g-ferro-fundido-producao-52-kgh/p/MLB27508042",
+      "afiliado": "",
+      "visto": "Mimoso nº 10 ferro fundido, ~52 kg/h; outras marcas: Dasshaus, Picelli, Guzzo (busca de 2026-12-21)"
+    }
+  ]
+}

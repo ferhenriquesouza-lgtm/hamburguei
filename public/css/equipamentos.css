@@ -1,0 +1,235 @@
+/* Hamburguei · vitrine de equipamentos (/equipamentos/), 2026-12-21: a rota do hambúrguer na cozinha, com seis
+   paradas, e cada equipamento é uma etiqueta de bagagem pendurada na parada dele. Base, cores, fontes e botões
+   vêm do site.css (a marca); medidas e porquês em chicote/equipamentos/ (ficha, medidas, composição). */
+
+/* ---------------- 1 · o mapa da rota (hero) ---------------- */
+.painel.hero-rota {
+  z-index: 4;
+  overflow: visible;
+  padding: var(--e3) 0 0;
+  border-radius: 0;
+  border-top: 1px solid var(--borda);
+  background-color: var(--papel);
+  background-image: radial-gradient(closest-side at 50% 30%, rgb(217 164 65 / .14), transparent);
+}
+.rota-grade { display: grid; max-width: 620px; }
+.rota-texto { text-align: center; min-width: 0; }
+.rota-texto h1 { text-wrap: balance; }
+.rota-texto .apoio { color: var(--texto-suave); margin: 12px auto 0; max-width: 34ch; line-height: 1.4; text-wrap: pretty; }
+.rota-texto .botao { margin-top: var(--e3); width: min(100%, 360px); }
+.micro.afiliado { margin: 12px auto 0; max-width: 34ch; font-size: 16px; line-height: 1.4; } /* identificação de afiliado: texto de leitura, não rodapé */
+
+/* o mapa: uma página do passaporte com as seis paradas ligadas pelo pontilhado (o mapa de rotas da revista de bordo) */
+.mapa {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: min(100%, 440px);
+  aspect-ratio: 600 / 760;               /* no celular, a rota desce em três fileiras; na tela larga, duas (600 × 540) */
+  margin: var(--e5) auto -56px;          /* sobe 56px por cima do painel azul de baixo (costura 1 → 2) */
+  border-radius: var(--canto-pagina);
+  background-color: var(--folha);
+  background-image: radial-gradient(70% 60% at 80% 0%, rgb(217 164 65 / .16), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px);
+  box-shadow: var(--sombra-3);
+  transform: rotate(-1.5deg);
+}
+.mapa-rota { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rota-tela { display: none; }
+.mapa-rota path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rota-sombra { stroke: var(--marinho); stroke-opacity: .06; stroke-width: 22; }           /* a estrada */
+.rota-linha { stroke: var(--marinho); stroke-opacity: .55; stroke-width: 5; stroke-dasharray: .1 13; } /* o pontilhado */
+.mapa .num-pag { right: 14px; bottom: 10px; }
+
+/* cada parada é um carimbo (link pra parada) com o nome escrito no papel embaixo; o centro do carimbo cai no ponto
+   da rota. Celular (600 × 760, carimbo de 180 = 30%): esquerda = (x − 90) ÷ 600, topo = (y − 90) ÷ 760.
+   Tela larga (600 × 540, carimbo de 150 = 25%): esquerda = (x − 75) ÷ 600, topo = (y − 75) ÷ 540. */
+.mapa-parada { position: absolute; left: var(--x); top: var(--y); width: var(--tam, 30%); aspect-ratio: 1; border-radius: 50%; text-decoration: none; color: var(--marinho); }
+.mapa-parada img { width: 100%; height: 100%; mix-blend-mode: multiply; transform: rotate(var(--giro, -8deg)); transition: transform var(--dur-curta) var(--curva); }
+.mapa-parada::after {
+  content: attr(data-rotulo);
+  position: absolute; left: 50%; top: 88%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--folha);
+  box-shadow: 0 0 0 1px var(--borda);
+  font: 700 var(--tm1)/1.35 var(--fonte-texto);
+  white-space: nowrap;
+}
+.mapa-parada:hover img { transform: rotate(var(--giro, -8deg)) scale(1.05); }
+.mapa-parada:focus-visible { outline-offset: 6px; border-radius: 50%; }
+.p1 { --x: 6.67%;  --y: 1.97%;  --giro: -9deg; }   /* (130, 105) */
+.p2 { --x: 58.33%; --y: 5.92%;  --giro: 6deg; }    /* (440, 135) */
+.p3 { --x: 60.83%; --y: 33.55%; --giro: -5deg; }   /* (455, 345) */
+.p4 { --x: 10%;    --y: 37.5%;  --giro: 8deg; }    /* (150, 375) */
+.p5 { --x: 8.33%;  --y: 65.79%; --giro: -7deg; }   /* (140, 590) */
+.p6 { --x: 60%;    --y: 69.74%; --giro: 5deg; }    /* (450, 620) */
+
+@media (min-width: 900px) {
+  .painel.hero-rota { padding: var(--e8) 0 0; background-position: 25vw 0; background-repeat: no-repeat; }
+  .rota-grade { max-width: var(--conteudo); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+  .rota-texto { text-align: left; padding-bottom: var(--e12); }
+  .rota-texto h1 { font-size: clamp(44px, 4.3vw, 60px); line-height: 1.04; }
+  .rota-texto .apoio { margin: var(--e3) 0 0; font-size: var(--t1); max-width: 30ch; }
+  .rota-texto .botao { width: auto; margin-top: var(--e4); }
+  .micro.afiliado { text-align: left; margin: var(--e2) 0 0; }
+  .mapa { width: 100%; max-width: 580px; aspect-ratio: 600 / 540; margin: 0 0 -88px auto; transform: rotate(1.5deg); }
+  .rota-celular { display: none; }
+  .rota-tela { display: block; }
+  .mapa-parada { --tam: 25%; }
+  .mapa-parada::after { font-size: 15px; }
+  .p1 { --x: 4.17%;  --y: 4.63%; }    /* (100, 100) */
+  .p2 { --x: 37.5%;  --y: 9.26%; }    /* (300, 125) */
+  .p3 { --x: 70%;    --y: 3.7%; }     /* (495, 95) */
+  .p4 { --x: 67.5%;  --y: 50%; }      /* (480, 345) */
+  .p5 { --x: 35.83%; --y: 45.37%; }   /* (290, 320) */
+  .p6 { --x: 5%;     --y: 50.93%; }   /* (105, 350) */
+}
+
+/* o pontilhado anda da parada 1 até a 6 e os carimbos batem um por um, uma vez, ao abrir (equipamentos.js põe a classe) */
+@keyframes rota-anda { from { stroke-dashoffset: 260; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rota-anima .rota-linha { animation: rota-anda 1.6s var(--curva) .1s both; }
+  .rota-anima .mapa-parada img { animation: carimbar var(--dur-carimbo) cubic-bezier(.2, .7, .2, 1) both; }
+  .rota-anima .p1 img { animation-delay: .35s; }
+  .rota-anima .p2 img { animation-delay: .55s; }
+  .rota-anima .p3 img { animation-delay: .75s; }
+  .rota-anima .p4 img { animation-delay: .95s; }
+  .rota-anima .p5 img { animation-delay: 1.15s; }
+  .rota-anima .p6 img { animation-delay: 1.35s; }
+}
+
+/* ---------------- 2 · quem indica é quem usa ---------------- */
+.painel.quem-indica { padding-top: calc(var(--e12) + 56px); }
+@media (min-width: 900px) { .painel.quem-indica { padding-top: calc(var(--e12) + 88px); } }
+
+/* ---------------- 3 a 9 · as paradas e as etiquetas ---------------- */
+.parada {
+  position: relative;
+  padding: var(--e8) 0;
+  background-color: var(--papel);
+  background-image: radial-gradient(55% 40% at 6% 0%, rgb(217 164 65 / .13), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px);
+}
+.parada:nth-of-type(even) { background-image: radial-gradient(55% 40% at 94% 0%, rgb(217 164 65 / .12), transparent 70%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px); }
+/* as seis paradas são uma folha só: cantos só em cima da primeira e embaixo da última */
+.painel + .parada { margin-top: 12px; border-radius: var(--canto-painel) var(--canto-painel) 0 0; padding-top: var(--e12); }
+.parada + .painel { margin-top: 12px; }
+#parada-6 { border-radius: 0 0 var(--canto-painel) var(--canto-painel); padding-bottom: var(--e10); }
+.parada-grade { position: relative; --carimbo: 80px; --rota-x: calc(var(--margem) + var(--carimbo) / 2); }
+/* a rota: o mesmo pontilhado do mapa, descendo de uma parada pra outra (fio condutor) e passando por trás das etiquetas */
+.parada-grade::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * var(--e8));
+  bottom: calc(-1 * var(--e8));
+  left: calc(var(--rota-x) - 3px);
+  width: 6px;
+  background-image: radial-gradient(circle, rgb(28 43 74 / .5) 2.2px, transparent 2.7px);
+  background-size: 6px 13px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+#parada-1 .parada-grade::before { top: calc(-1 * var(--e12)); }
+#parada-6 .parada-grade::before { bottom: 0; }
+
+.parada-cab { position: relative; z-index: 1; display: grid; grid-template-columns: var(--carimbo) minmax(0, 1fr); gap: var(--e2); align-items: center; }
+.parada-carimbo {
+  width: var(--carimbo); height: var(--carimbo);
+  padding: 6px;
+  border-radius: 50%;
+  background-color: var(--folha);
+  box-shadow: var(--sombra-1);
+  transform: rotate(var(--giro, -7deg));
+}
+.parada:nth-of-type(odd) .parada-carimbo { --giro: 7deg; }
+.parada-texto h2 { font-size: clamp(var(--t2), 1.4vw + 16px, var(--t4)); line-height: 1.06; text-wrap: balance; }
+.parada-texto p { margin-top: 6px; color: var(--texto-suave); line-height: 1.45; text-wrap: pretty; }
+.parada-texto a { color: var(--vermelho); font-weight: 700; }
+
+.varal { position: relative; z-index: 1; list-style: none; margin: var(--e5) 0 0; padding: 0; display: grid; gap: var(--e3); }
+.etiqueta {
+  position: relative;
+  --fio: 0px;
+  /* sombra de papel em três camadas, seguindo o recorte da etiqueta (por isso filtro, e não box-shadow) */
+  filter: drop-shadow(0 1px 1px rgb(60 45 20 / .2)) drop-shadow(0 10px 12px rgb(60 45 20 / .14)) drop-shadow(0 24px 28px rgb(60 45 20 / .12));
+  scroll-margin-top: var(--e3);
+}
+.etq {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 50px var(--e3) var(--e3);
+  text-align: center;
+  border-radius: 0 0 var(--canto-pagina) var(--canto-pagina);
+  background-color: var(--folha);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .6), transparent 45%), repeating-linear-gradient(0deg, var(--pauta) 0 1px, transparent 1px 9px);
+  /* a etiqueta de bagagem: os dois cantos de cima chanfrados e o furo do cordão */
+  -webkit-mask: radial-gradient(circle 8px at 50% 26px, #0000 7.4px, #000 8.4px), linear-gradient(135deg, #0000 21px, #000 21.6px), linear-gradient(-135deg, #0000 21px, #000 21.6px);
+  -webkit-mask-composite: source-in, source-in;
+  mask: radial-gradient(circle 8px at 50% 26px, #0000 7.4px, #000 8.4px), linear-gradient(135deg, #0000 21px, #000 21.6px), linear-gradient(-135deg, #0000 21px, #000 21.6px);
+  mask-composite: intersect;
+}
+.etq::before { /* o reforço de papel em volta do furo */
+  content: "";
+  position: absolute;
+  top: 14px; left: calc(50% - 12px);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 3px solid rgb(28 43 74 / .16);
+}
+.etq-numero { font: 800 clamp(30px, 2vw + 22px, 40px)/1 var(--fonte-titulo); letter-spacing: -0.02em; }
+.etq-nome { font-size: var(--t1); line-height: 1.15; margin-top: 2px; max-width: 18ch; }
+.etq-pra { max-width: 30ch; line-height: 1.4; }
+.etq-olha { max-width: 30ch; font-size: 16px; line-height: 1.4; color: var(--texto-suave); }
+.etq-olha b { color: var(--marinho); }
+.etq-preco { margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--borda); width: 100%; max-width: 260px; font: 800 var(--t1)/1.2 var(--fonte-texto); font-variant-numeric: tabular-nums; }
+.etq .botao { width: 100%; max-width: 300px; margin-top: 8px; padding-inline: 12px; font-size: 16px; white-space: nowrap; }
+.etiqueta.principal .etq { padding-bottom: var(--e4); }
+.etiqueta.principal .etq-numero { font-size: clamp(36px, 2.4vw + 26px, 52px); }
+
+@media (min-width: 900px) {
+  .parada { padding: var(--e10) 0; }
+  .parada-grade { --carimbo: 132px; }
+  .parada-grade::before { top: calc(-1 * var(--e10)); bottom: calc(-1 * var(--e10)); }
+  #parada-1 .parada-grade::before { top: calc(-1 * var(--e12)); }
+  .parada-cab { gap: var(--e4); }
+  .parada-texto p { font-size: var(--t1); max-width: 50ch; }
+  /* o varal: a corda sai da rota e as etiquetas penduram nela, cada uma com o seu cordão */
+  .varal { margin: var(--e6) 0 0 calc(var(--carimbo) + var(--e4)); grid-template-columns: 1.5fr 1fr 1fr; align-items: start; gap: var(--e4); padding-top: 4px; perspective: 1100px; }
+  .varal[data-itens="2"] { grid-template-columns: 1.4fr 1fr; }
+  .varal::before { content: ""; position: absolute; top: 0; left: calc(-1 * (var(--carimbo) / 2 + var(--e4))); right: -8px; height: 3px; border-radius: 3px; background: rgb(28 43 74 / .34); }
+  /* cada etiqueta pendura do furo e vira um pouco no ar (giro no plano e no eixo do cordão), como etiqueta de verdade */
+  .etiqueta { margin-top: var(--fio); transform: rotate(var(--giro, 0deg)) rotateY(var(--vira, 0deg)); transform-origin: 50% 0; }
+  .etiqueta::before { /* o cordão, do varal até o furo */
+    content: ""; position: absolute; z-index: 2; left: calc(50% - 1px); top: calc(-1 * var(--fio) - 4px);
+    width: 2px; height: calc(var(--fio) + 30px); border-radius: 2px; background: rgb(28 43 74 / .55);
+  }
+  .etiqueta:nth-child(1) { --fio: 22px; --giro: -1deg; --vira: 4deg; }
+  .etiqueta:nth-child(2) { --fio: 40px; --giro: 1.2deg; --vira: -7deg; }
+  .etiqueta:nth-child(3) { --fio: 30px; --giro: -.6deg; --vira: 6deg; }
+  .etiqueta.principal .etq { padding: 60px var(--e5) var(--e5); }
+}
+
+/* em casa: a página azul do passaporte, porque é outra pessoa que lê (quem faz em casa) */
+.parada.casa {
+  margin-top: 12px;
+  border-radius: var(--canto-painel);
+  color: var(--papel);
+  background-color: var(--marinho);
+  background-image: radial-gradient(60% 50% at 92% 0%, rgb(217 164 65 / .18), transparent 70%), var(--fio-ondas), linear-gradient(180deg, #1f2f52, var(--marinho) 60%);
+  background-size: auto, cover, auto;
+}
+.parada.casa .parada-grade::before { top: var(--e2); bottom: calc(-1 * var(--e4)); background-image: radial-gradient(circle, rgb(242 238 229 / .5) 2.2px, transparent 2.7px); }
+.parada.casa .parada-texto p { color: var(--texto-claro); }
+.parada.casa .parada-texto a { color: var(--dourado); }
+.parada.casa .etq { color: var(--marinho); }
+@media (min-width: 900px) { .parada.casa .varal::before { background: rgb(242 238 229 / .4); } .parada.casa .etiqueta::before { background: rgb(242 238 229 / .7); } }
+
+/* ---------------- 10 e 11 · perguntas e contracapa ---------------- */
+.perguntas .observacoes a { color: var(--vermelho); font-weight: 700; }
+.rodape .chamada-apoio { margin: var(--e2) auto 0; max-width: 44ch; color: var(--texto-claro); }
+.rodape .botao.principal { margin-top: var(--e4); }
+
+@media (prefers-reduced-motion: reduce) { .rota-anima .rota-linha, .rota-anima .mapa-parada img { animation: none; } }
