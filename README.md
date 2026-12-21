@@ -14,6 +14,8 @@ CNAME, `@` e `www` → `hamburguei.pages.dev`. Esta pasta é um repositório git
 ## O que tem aqui
 - A pasta `public/` contém a página, o admin, as fontes locais e os arquivos vetoriais da marca em `img/`.
   O gerador em `public/js/carimbo.js` inclui o desenho completo e a redução usada nos selos do admin.
+  A capa usa `img/capa.svg` a partir de 1080 px e `img/capa-pequena.svg` nas telas menores.
+  Nas duas versões, o texto já está convertido em curvas.
 - `functions/api/lista.js`: a lista de espera, função do Cloudflare Pages que grava no D1.
 - `migrations/0001_lista.sql`: a tabela `lista`. `wrangler.toml`: a configuração do Pages e do D1.
 - Rode `node gera-imagens.cjs` para atualizar os PNG e WebP dos carimbos e a imagem de compartilhamento

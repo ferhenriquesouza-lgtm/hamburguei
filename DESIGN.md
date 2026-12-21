@@ -76,7 +76,7 @@ propósito); 13 e 14 só em rótulo, etiqueta e eixo do gráfico.
   em hoje e no dia maior; dica ao passar o dedo ou o mouse (`data-dica`); tabela escondida pra leitor de
   tela; no celular, rótulo só no primeiro dia, no do meio e em hoje.
 - Cidades (`.cidades`): nome e número em cima, barra marinho num trilho a 10%.
-- Registro (`.registro`): carimbinho da cidade (gerado pelo `carimbo.js`, "FUNDADOR" ou "PARCEIRA"), nº de
+- Registro (`.registro`): selo reduzido de 56 px (gerado pelo `carimbo.js` com o símbolo e o aro), nº de
   chegada, quem, cidade/telefone/data e Chamar (WhatsApp).
 - Etiqueta (`.tipo`): marinho a 8%, 13px, canto 8px.
 

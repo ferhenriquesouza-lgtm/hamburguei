@@ -13,15 +13,15 @@
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.carimboHamburguei = fabrica();
 })(typeof self !== 'undefined' ? self : this, function () {
-  // O tamanho de impressão da tinta pede vãos maiores no ícone de 56 px do admin.
+  // A marca completa e a redução sem gergelim para carimbos de até 100 px.
   const SIMBOLO = `
-    <path fill-rule="evenodd" d="M16 55C13 55 12 53 13 49C17 29 34 15 56 14C76 13 92 21 100 36Q102 40 98 41C73 49 42 54 16 55ZM32 39C29 36 39 27 42 31C45 34 35 43 32 39ZM55 19Q56 17 57 19Q59 25 64 26Q66 27 64 28Q59 29 57 35Q56 37 55 35Q53 29 48 28Q46 27 48 26Q53 25 55 19ZM67 37C64 34 73 25 77 29C80 32 71 41 67 37Z"/>
-    <path d="M12 62C46 61 86 54 111 41C118 37 122 46 115 53C93 72 42 78 12 78C2 78 1 63 12 62Z"/>
-    <path d="M21 84Q16 84 19 89C25 98 37 104 56 104C84 104 102 91 107 66Q108 62 104 64C84 75 50 83 21 84Z"/>`;
+    <path fill-rule="evenodd" d="M15 48Q10 48 11 43C15 23 35 10 60 10C78 10 94 16 104 30Q106 33 102 35Q78 44 53 63Q50 65 47 63L32 50Q30 48 26 48ZM32 36C28 32 38 24 41 27C45 31 35 40 32 36ZM56 20Q58 16 60 20Q62 26 67 27Q71 29 67 31Q62 32 60 38Q58 42 56 38Q54 32 49 31Q45 29 49 27Q54 26 56 20ZM74 27C77 24 87 32 83 36C80 39 70 31 74 27Z"/>
+    <path d="M15 58H23Q26 58 29 61L45 75Q50 79 55 75Q82 54 103 45C118 38 124 59 109 65L76 80Q71 82 65 82H15C0 82 0 58 15 58Z"/>
+    <path d="M15 91H68Q74 91 80 88L104 77Q109 75 108 80C105 100 92 110 68 110H43C26 110 15 104 12 96Q11 91 15 91Z"/>`;
   const COMPACTO = `
-    <path fill-rule="evenodd" d="M16 55C13 55 12 53 13 49C17 29 34 15 56 14C76 13 92 21 100 36Q102 40 98 41C73 49 42 54 16 55ZM56 21Q58 21 60 27Q62 30 68 31Q72 33 68 35Q62 36 60 40Q57 47 54 41Q52 37 45 36Q40 34 45 31Q52 29 54 23Z"/>
-    <path d="M12 62C46 61 86 54 111 41C118 37 122 46 115 53C93 72 42 78 12 78C2 78 1 63 12 62Z"/>
-    <path d="M21 84Q16 84 19 89C25 98 37 104 56 104C84 104 102 91 107 66Q108 62 104 64C84 75 50 83 21 84Z"/>`;
+    <path fill-rule="evenodd" d="M15 48Q10 48 11 43C15 23 35 10 60 10C78 10 94 16 104 30Q106 33 102 35Q78 44 53 63Q50 65 47 63L32 50Q30 48 26 48ZM53 21Q55 17 57 21Q59 28 66 30Q70 32 66 34Q59 36 57 43Q55 47 53 43Q51 36 44 34Q40 32 44 30Q51 28 53 21Z"/>
+    <path d="M15 58H23Q26 58 29 61L45 75Q50 79 55 75Q82 54 103 45C118 38 124 59 109 65L76 80Q71 82 65 82H15C0 82 0 58 15 58Z"/>
+    <path d="M15 91H68Q74 91 80 88L104 77Q109 75 108 80C105 100 92 110 68 110H43C26 110 15 104 12 96Q11 91 15 91Z"/>`;
   const ESTRELA = '<path d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>';
   const FONTE = '"Barlow Condensed", "Arial Narrow", sans-serif';
   let seq = 0;
@@ -34,9 +34,17 @@
     const cor = o.cor || '#C62F2B';
     seq += 1;
     const id = 'carimbo' + seq + '-' + Math.random().toString(36).slice(2, 7);
-    const simbolo = tam <= 64 ? COMPACTO : SIMBOLO;
-    const centro = o.semSimbolo ? '' : `<g transform="translate(108 78) scale(.7)" stroke="none">${simbolo}</g>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="${tam}" height="${tam}" role="img" aria-label="Carimbo: ${escapar(nome)}, ${escapar(cidade)}, ${escapar(data)}" style="transform:rotate(${rot}deg);overflow:visible;display:block">
+    const simbolo = tam <= 100 ? COMPACTO : SIMBOLO;
+    const centro = o.semSimbolo ? '' : `<g transform="translate(108 70) scale(.7)" stroke="none">${simbolo}</g>`;
+    const inicio = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="${tam}" height="${tam}" role="img" aria-label="Carimbo: ${escapar(nome)}, ${escapar(cidade)}, ${escapar(data)}" style="transform:rotate(${rot}deg);overflow:visible;display:block">`;
+    // Na lista de espera, o nome e a data já aparecem ao lado do selo.
+    if (tam <= 64 && !o.semSimbolo) {
+      return `${inicio}
+        <circle cx="150" cy="150" r="137" fill="none" stroke="${cor}" stroke-width="10"/>
+        <g fill="${cor}" transform="translate(52 52) scale(1.63)">${COMPACTO}</g>
+      </svg>`;
+    }
+    return `${inicio}
   <defs>
     <path id="${id}-cima" d="M 46,150 A 104,104 0 0,1 254,150"/>
     <path id="${id}-baixo" d="M 46,150 A 104,104 0 0,0 254,150"/>
@@ -52,12 +60,13 @@
     <circle cx="150" cy="150" r="141" fill="none" stroke-width="7"/>
     <circle cx="150" cy="150" r="129" fill="none" stroke-width="2.5"/>
     <text font-family='${FONTE}' font-weight="700" font-size="21" letter-spacing="2.2" stroke="none"><textPath href="#${id}-cima" startOffset="50%" text-anchor="middle">${escapar(nome)}</textPath></text>
-    <text font-family='${FONTE}' font-weight="700" font-size="19" letter-spacing="2.2" stroke="none"><textPath href="#${id}-baixo" startOffset="50%" text-anchor="middle">${escapar(cidade)}</textPath></text>
+    <text font-family='${FONTE}' font-weight="700" font-size="20" letter-spacing="2.2" stroke="none"><textPath href="#${id}-baixo" startOffset="50%" text-anchor="middle">${escapar(cidade)}</textPath></text>
     <g transform="translate(52 150)" stroke="none">${ESTRELA}</g>
     <g transform="translate(248 150)" stroke="none">${ESTRELA}</g>
     ${centro}
-    <text x="150" y="184" text-anchor="middle" font-family='${FONTE}' font-weight="700" font-size="28" stroke="none">${escapar(data)}</text>
-    ${o.semNumero ? '' : `<text x="150" y="206" text-anchor="middle" font-family='${FONTE}' font-weight="700" font-size="14" letter-spacing="1" stroke="none">Nº ${escapar(num)}</text>`}
+    ${o.semNumero ? '' : '<path fill="none" stroke-width="2" d="M92 200H118 M182 200H208"/>'}
+    <text x="150" y="181" text-anchor="middle" font-family='${FONTE}' font-weight="700" font-size="28" stroke="none">${escapar(data)}</text>
+    ${o.semNumero ? '' : `<text x="150" y="206" text-anchor="middle" font-family='${FONTE}' font-weight="700" font-size="17" letter-spacing="1.3" stroke="none">Nº ${escapar(num)}</text>`}
   </g>
 </svg>`;
   };
