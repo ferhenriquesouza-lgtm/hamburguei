@@ -1,0 +1,43 @@
+.adesao {padding:24px 0 88px}
+.adesao .bilhete {width:min(100% - 24px,1100px);position:relative;background:var(--folha);color:var(--azul);transform:rotate(-1deg)}
+.adesao .centro {gap:12px;padding:24px 16px}
+.adesao .centro p {max-width:30ch}
+.adesao .canhoto {display:grid;grid-template-columns:2fr 1fr;grid-row:1;height:clamp(136px,22vh,208px);border-top:0;border-bottom:2px dashed var(--papel)}
+.adesao .canhoto::before,.adesao .canhoto::after {top:auto;bottom:-15px;background:var(--azul);z-index:1}
+.adesao .foto {height:100%;width:100%;min-height:0;object-position:center 60%}
+.faixa-clube {position:relative;display:grid;justify-items:center;align-content:center;gap:16px}
+.faixa-clube .codigo {width:72%;height:28px}
+.parceiras {margin-top:-32px;border-radius:26px;padding:40px 0 48px}
+.demais {padding:16px 0 104px}
+.beneficios {display:grid;gap:24px;max-width:1060px;width:100%;margin-top:16px}
+.beneficios article {overflow:hidden;display:grid}
+.beneficios img {width:100%;height:160px}
+.beneficios .centro {padding:24px 16px;gap:12px}
+.beneficios p {font-size:17px}
+.beneficios .lugar {font-size:14px}
+.uso {margin:-40px var(--borda-janela) 64px;padding:56px 0}
+.prazo {padding:32px 16px}
+@media(min-width:760px) {
+  .adesao {padding:72px 0 136px}
+  .adesao .bilhete {grid-template-columns:7fr 5fr}
+  .adesao .canhoto {grid-column:2;height:auto;grid-template-columns:1fr;border-bottom:0;grid-template-rows:1fr 88px}
+  .adesao .canhoto::before {top:-14px;bottom:auto}
+  .adesao .centro {padding:64px 24px;gap:24px}
+  .adesao .foto {position:absolute;inset:0;height:calc(100% - 88px)}
+  .faixa-clube {grid-row:2;display:flex;align-items:center;justify-content:center}
+  .faixa-clube .codigo {width:55%}
+  .parceiras {padding:80px 0 56px}
+  .beneficios {grid-template-columns:1fr 1fr}
+  .destaque article {grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .beneficios img {height:232px}
+  .beneficios .centro {padding:32px;align-content:center}
+  .destaque article img {height:100%}
+  .destaque article h3 {font-size:33px}
+  .uso {padding:88px 0;margin-bottom:96px}
+}
+
+.adesao .bilhete {transform:none;border-radius:12px}
+.adesao .centro,.beneficios .centro {text-align:center;justify-items:center}
+.adesao h1 {color:var(--tinta)}
+.beneficios .placa {border:0;box-shadow:none;border-radius:0;border-bottom:2px dashed var(--cor-borda)}
+@media(max-width:759px){.adesao .canhoto{grid-template-columns:3fr 1fr;height:clamp(160px,25vh,230px)}.adesao .bilhete{width:100%;border-radius:0}.adesao{padding-top:0}}

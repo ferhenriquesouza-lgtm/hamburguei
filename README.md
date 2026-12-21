@@ -107,3 +107,6 @@ uma comissão pro Hamburguei. O plano inteiro (regras, números, o que o Fernand
 Pelo admin, ou por comando:
 `npx wrangler d1 execute hamburguei --remote --command "SELECT tipo, whatsapp, cidade, casa, criado_em FROM lista ORDER BY id DESC"`.
 Pedido pra sair da lista: apagar a linha pelo WhatsApp (`DELETE FROM lista WHERE whatsapp = '...'`).
+
+## Portal na página principal (2026-12-21)
+O portal visual fica em `public/portal/` e a página inicial em `public/index.html` usa os recursos dessa pasta. As páginas do guia usam conteúdo ilustrativo de `public/portal/dados/exemplo.js`. O aviso visível deixa isso claro; cadastro, carimbo e assinatura avisam que ainda não estão abertos. A vitrine de equipamentos segue em `/equipamentos/` e o admin da lista em `/admin/`. A página inicial foi medida com 100/100 em `chicote/portal/chicotada/`.

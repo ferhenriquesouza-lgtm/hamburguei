@@ -1,0 +1,127 @@
+main {display:grid;grid-template-columns:minmax(0,1fr)}
+main>* {min-width:0}
+.frase {padding:var(--e2) var(--margem-tela);background:var(--folha) var(--pauta)}
+.viagem {padding-top:var(--e1);max-width:calc(100% - 40px)}
+.viagem::before {content:"";position:absolute;inset:0 calc(50% - 50vw) var(--e4);background:var(--folha) var(--pauta)}
+.frase {display:grid;justify-items:center;text-align:center;gap:var(--e2)}
+.frase h1 {font-size:clamp(33px,10vw,42px)}
+.frase p {max-width:42ch;text-wrap:balance}
+.viagem {position:relative;margin:0 auto -24px;width:min(100%,520px)}
+.postal {background:var(--folha);padding:var(--e1);transform:rotate(-2deg);box-shadow:var(--sombra-2)}
+.postal img {width:100%;aspect-ratio:1.65}
+.viagem .disco {position:absolute;right:-2%;bottom:-6%;width:34%;background-image:var(--pauta);box-shadow:var(--sombra-2)}
+.semana {margin-top:var(--e10)}
+.semana h2,#pessoal>h2 {max-width:24ch}
+.peca {position:relative;width:min(67vw,256px);padding:var(--e2);background:var(--folha);border-radius:var(--canto-cartao);box-shadow:var(--sombra-1);overflow:hidden;display:flex;flex-direction:column;align-items:start;font-size:var(--t0)}
+.peca .assunto {position:static;margin-bottom:var(--e1)}
+.peca h3 {font-size:var(--t-nome)}
+.peca h3 a {font-weight:800;justify-content:start;text-align:left}
+.peca>a,.alta strong {margin-top:auto}
+.peca p+p {margin-top:var(--e1)}
+.disputa {width:min(76vw,350px);background-image:var(--pauta)}
+.costura {margin:-16px -16px 8px;align-self:stretch}
+.nova .foto {width:calc(100% + 32px);max-width:none;margin:-16px -16px 0;height:104px}
+.nova .assunto {position:absolute;top:var(--e1);left:var(--e1)}
+.alta {width:min(62vw,248px);background-image:var(--luz)}
+.alta h3 {margin:var(--e1) 0}
+.lider {width:min(60vw,232px);background-image:var(--pauta)}
+.lider p {margin-top:var(--e1)}
+.rede {margin-top:var(--e4)}
+.rede>* {min-width:0}
+#perto,#clube {margin-block:var(--e6)}
+#perto h2 {margin-bottom:var(--e2)}
+.procura .linha {box-shadow:none;border:var(--borda)}
+.acoes {display:flex;gap:var(--e2);align-items:center;flex-wrap:wrap}
+.acoes .botao {min-width:0;width:auto;min-height:var(--alvo)}
+.acoes .texto-link {font-size:var(--t-texto)}
+.arredores {padding-bottom:var(--e1)}
+.vizinha {width:min(64vw,245px);display:grid;align-content:start;font-size:var(--t-texto);text-decoration:none}
+.vizinha h3 {font-size:var(--t-nome);margin-top:var(--e1);text-decoration:underline}
+.vizinha .foto {height:136px;width:100%;border-radius:var(--canto-botao)}
+.vizinha:first-child img {object-position:25% center}
+.donos {margin-top:var(--e8);margin-bottom:var(--e8);display:grid;gap:var(--e6)}
+.donos p {margin:var(--e1) 0}
+#quem {display:grid;grid-template-columns:1fr 3fr;align-items:center;gap:var(--e2)}
+.vaga {display:grid;place-items:center;aspect-ratio:3/4;border:1px dashed var(--cor-desligado);border-radius:var(--canto-etiqueta)}
+@media(min-width:760px){
+  .donos {grid-template-columns:7fr 5fr;gap:var(--e3)}
+  main {grid-template-columns:1fr minmax(0,min(58.333% - 56px,700px)) minmax(0,min(41.667% - 40px,500px)) 1fr}
+  main>.miolo {grid-column:1/-1}
+  .frase {grid-column:2;align-content:center;padding:var(--e5) var(--e3) var(--e5) 0;position:relative;background:none}
+  .viagem {grid-column:3;max-width:100%;padding-top:var(--e5)}
+  .frase {text-align:left;justify-items:start;padding-bottom:var(--e5);gap:var(--e3)}
+  .frase h1 {font-size:clamp(42px,4.55vw,65px)}
+  .viagem {margin-bottom:-32px;align-self:end}
+  .postal img {aspect-ratio:1.25;object-position:33%}
+  .semana {margin-top:var(--e12)}
+  .rede {max-width:680px}
+  .donos {align-items:center;margin-block:var(--e12)}
+  .dono {max-width:48ch}
+}
+@media(min-width:1000px){
+  .rede {display:grid;grid-template-columns:7fr 5fr;gap:var(--e6);max-width:var(--conteudo);margin-top:var(--e8)}
+  .rede aside {position:sticky;top:min(16px,100vh - 896px);align-self:start;padding-inline:var(--e2)}
+  #perto,#clube {margin:0}
+  .placar-lateral {margin-block:var(--e3)}
+  .placar-lateral p,.rede .vale p {font-size:var(--t0)}
+  .rede .vale {padding-block:var(--e2)}
+  .arredores .foto {height:112px}
+  .rede aside .procura {grid-template-columns:1fr 1fr}
+  .rede aside .acoes {grid-column:1/-1}
+  .rede aside .linha {padding-left:var(--e1);gap:var(--e-meio)}
+  @media(max-width:1179px) {.rede aside .procura {grid-template-columns:1fr}}
+
+  .rede aside h2 {font-size:var(--t3)}
+  .placar-lateral p {margin-top:var(--e1)}
+  .relato .foto {aspect-ratio:4/5}
+  .mosaico {gap:var(--e3)}
+}
+
+/* Chamada de papel na borda. A foto e a etiqueta identificam a próxima parada. */
+.peca .texto-link {align-self:center}
+.peca h3 {width:100%}
+.peca h3 a {width:100%;justify-content:start}
+.acoes {justify-content:space-between;gap:var(--e1)}
+.acoes .botao {flex:auto}
+#perto>.texto-link,.vale .texto-link {display:flex;width:fit-content;margin-inline:auto}
+@media(max-width:759px){
+  .fileira {align-items:stretch}
+  .peca {width:66vw;min-height:272px}
+  .disputa {width:70vw}
+  .alta {width:63vw}
+  .lider {width:61vw}
+  .mosaico::after,.arredores::after {content:'';flex:0 0 30vw}
+  .peca.previa>*:not(.assunto,.foto),.vizinha.previa>*:not(.foto) {visibility:hidden}
+  .peca.previa {background:var(--folha) var(--pauta);cursor:pointer}
+  .peca.previa .assunto {position:absolute;top:var(--e2);left:var(--e2)}
+  .peca.previa .foto,.vizinha.previa .foto {position:absolute;inset:0;width:100%;height:100%;margin:0}
+  .peca.previa.alta {background:var(--folha) url('../img/fotos/ensaio-ipe-800.jpg') center/cover}
+  .peca.previa.lider,.peca.previa.disputa {background:var(--folha) url('../img/simbolo.svg') center/40% no-repeat}
+  .vizinha {position:relative;min-height:240px}
+  .semana {margin-top:var(--e8)}
+  .rede {margin-top:var(--e2)}
+  .relato {margin-block:var(--e2)}
+  .relato header {display:block;margin-bottom:var(--e1)}
+  #clube,#perto {margin-block:var(--e4)}
+  .vale {padding:var(--e2) var(--e5) var(--e2) var(--e2)}
+  .donos {margin-block:var(--e6);gap:var(--e4)}
+  #quem h2 {font-size:var(--t2)}
+  .frase {gap:var(--e1)}
+  .frase p {margin-bottom:var(--e1)}
+  .viagem {margin-bottom:0}
+}
+@media(min-width:760px) {
+  .frase::before {content:'';position:absolute;z-index:-1;inset:0 -100vw;background:var(--folha) var(--pauta)}
+  .viagem::before {display:none}
+  .viagem .disco {width:min(31%,150px)}
+  .mosaico {align-items:center}
+  .peca {min-height:256px}
+  .peca.disputa {min-height:288px}
+  .peca.lider {min-height:224px}
+  .peca.alta {min-height:240px}
+}
+
+@media(max-width:399px) {
+  .frase h1 {font-size:var(--t3)}
+  .viagem .disco {bottom:0}
+}

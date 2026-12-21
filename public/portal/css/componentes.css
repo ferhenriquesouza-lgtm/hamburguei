@@ -1,0 +1,297 @@
+/* Abas e contracapa */
+.faixa {height:24px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--lombada) var(--ondas) center/cover;color:var(--papel);font-size:var(--tm2);font-weight:700;white-space:nowrap}
+.faixa::before,.faixa::after {content:"";width:32px;height:1px;background:var(--ouro)}
+.topo,.atalhos,.abas,.topo a,.topo button,.abas>* {display:flex;align-items:center;gap:8px}
+.topo {height:64px;justify-content:space-between}
+.logo {width:clamp(150px,44vw,224px);flex:none}
+.topo a,.topo button,.abas>* {min-height:44px;min-width:44px;justify-content:center;text-decoration:none;font-size:var(--tm1);font-weight:700}
+.atalhos {gap:12px}
+.abas {position:fixed;z-index:10;bottom:0;left:0;right:0;justify-content:center;background:var(--folha) var(--luz);box-shadow:0 -8px 24px rgb(15 24 48 / .1),0 -1px var(--cor-borda);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.abas>* {flex:1 1 0;max-width:112px;height:52px;flex-direction:column;gap:3px;font-size:13px}
+.abas>:last-child {flex-grow:1.22;min-width:74px}
+.abas .chapa {height:60px;flex-grow:1.35}
+.abas [aria-current],.topo [aria-current] {color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+.abas [aria-current] {text-underline-offset:2px}
+@media(max-width:349px) {
+  .topo {width:calc(100% - 16px)}
+  .abas {padding-inline:1px}
+  .abas>:nth-child(2),.abas>:nth-child(4) {min-width:54px}
+  .abas>* {height:48px}
+  .abas .chapa {min-width:60px}
+  .abas>:first-child {flex-grow:.82}
+  .abas>:last-child {flex-grow:1.28}
+}
+@media(max-width:319px) {
+  .abas>:nth-child(n) {min-width:44px}
+  .abas>* span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .topo {flex-wrap:wrap;height:auto;justify-content:center}
+}
+@media(min-width:1000px) {
+  .topo {height:88px;gap:24px}
+  .topo .abas {position:static;background:none;box-shadow:none;padding:0;gap:clamp(12px,1.65vw,24px);margin-left:auto}
+  .topo .abas>*,.topo .atalhos>* {font-size:17px;width:auto;flex:none;flex-direction:row;max-width:none;height:44px}
+  .topo .abas .chapa {padding:0 16px}
+  .abas :not(.chapa) .icon {display:none}
+  .topo .atalhos {gap:24px}
+  .topo a:hover,.topo button:hover {text-decoration:underline}
+}
+.rodape {margin:0 var(--borda-janela) calc(var(--barra) + var(--borda-janela));padding:64px 20px 32px;border-radius:26px;text-align:center}
+.rodape::before {content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:44px;height:32px;background:var(--azul) url('../img/simbolo-ouro.svg') center/26px no-repeat;border-radius:12px}
+.rodape p {margin-inline:auto}
+.rodape .botao {margin-top:24px}
+.rodape nav {display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin:16px auto 8px;color:var(--ouro);font-size:17px}
+.rodape .marca {margin:40px auto 0;border-top:1px dashed rgb(242 238 229 / .45);padding-top:32px;width:min(100%,680px)}
+.rodape img {margin:auto}
+.rodape small {font-size:14px}
+.tarja {display:block;overflow:hidden;white-space:nowrap;font:700 17px/1.3 var(--fonte-carimbo);letter-spacing:.12em;opacity:.78}
+.tarja::before,.tarja::after {display:block;content:attr(data-linha)}
+.tarja::after {content:attr(data-codigo)}
+.rodape .tarja {margin:24px auto 0;width:min(100%,460px)}
+dialog {width:min(440px,calc(100% - 32px));padding:0;color:var(--azul);border:0;border-radius:20px;box-shadow:var(--sombra-3);max-height:88dvh}
+dialog::backdrop {background:rgb(15 24 48 / .68)}
+dialog .centro {padding:32px 24px 16px}
+dialog .botao {width:100%}
+dialog h2 {font-size:33px}
+dialog img {border-radius:12px;max-height:55vh;object-fit:contain}
+dialog:has(img) {width:min(860px,calc(100% - 32px))}
+dialog .painel-voos {padding:16px}
+dialog .centro {gap:12px;padding-top:24px}
+dialog h2:focus {outline:none}
+dialog .selo {width:min(100%,248px)}
+html:has(dialog[open]) {overflow:hidden}
+/* Elementos de viagem */
+.livreto {display:block;position:relative;isolation:isolate;border-radius:2% 6% 6% 2%;background:var(--azul) linear-gradient(95deg,var(--lombada),transparent 11%);box-shadow:inset 4px 0 var(--lombada),0 2px var(--lombada),0 5px var(--papel),0 7px var(--azul),var(--sombra-3)}
+.livreto img {width:100%}
+.selo {display:block;aspect-ratio:1;mix-blend-mode:multiply}
+.selo svg {width:100%;height:auto}
+.disco {display:block;border-radius:50%;background-color:var(--folha);padding:4px;box-shadow:var(--sombra-1)}
+.lugar {display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700}
+.lugar .icon {width:20px;height:20px}
+.painel-voos {border-radius:20px;padding:24px 16px;background:var(--lombada) var(--luz);color:var(--papel);box-shadow:inset 0 1px rgb(242 238 229 / .2),var(--sombra-3);text-align:center;width:min(100%,580px);margin:auto}
+.painel-voos table {width:100%;border-spacing:0 8px}
+.painel-voos caption {font:800 var(--t2)/1.08 var(--fonte-titulo);margin-bottom:8px}
+.painel-voos small,.painel-voos th {font-size:14px}
+.painel-voos td {padding:0 2px}
+.painel-voos td span {display:block;background-color:var(--plaqueta);background-image:linear-gradient(transparent 49%,rgb(242 238 229 / .16) 50%,transparent 53%);padding:5px 4px;border-radius:6px;font:700 var(--t1)/1.2 var(--fonte-carimbo);box-shadow:0 2px var(--plaqueta),inset 0 1px rgb(242 238 229 / .15)}
+.painel-voos:not([data-quadro="posicoes"]) tr:first-child td:first-child span {background-color:var(--ouro);color:var(--azul)}
+.bilhete {display:grid;width:min(calc(100% - 40px),1032px);margin:auto;box-shadow:var(--sombra-2);border-radius:20px;overflow:hidden}
+.bilhete .centro {padding:32px 16px;align-content:center}
+.canhoto {border-top:2px dashed var(--papel);position:relative}
+.canhoto::before,.canhoto::after {content:'';position:absolute;width:28px;height:28px;border-radius:50%;background:var(--papel);top:-15px;left:-14px}
+.canhoto::after {left:auto;right:-14px}
+.codigo {width:148px;height:36px;background:repeating-linear-gradient(90deg,var(--papel) 0 2px,transparent 2px 4px,var(--papel) 4px 5px,transparent 5px 7px,var(--papel) 7px 11px,transparent 11px 15px,var(--papel) 15px 16px,transparent 16px 18px)}
+@media(min-width:760px) {
+  .bilhete {grid-template-columns:7fr 5fr}
+  .bilhete .centro {padding:48px 32px}
+  .canhoto {border-top:0;border-left:2px dashed var(--papel)}
+  .canhoto::after {top:auto;right:auto;left:-14px;bottom:-14px}
+  .painel-voos {padding:32px}
+  .painel-voos td span {font-size:27px}
+}
+
+/* Roteiro da contracapa e campos comuns */
+[hidden] {display:none!important}
+.topo .chapa[aria-current] {color:var(--papel);text-decoration:underline;text-underline-offset:3px}
+.rodape nav {display:grid;gap:16px;max-width:840px;margin:32px auto 24px}
+.trajeto {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px}
+.trajeto b {display:block;width:100%;color:var(--papel);font:800 22px/1.1 var(--fonte-titulo)}
+.trajeto a {min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.trajeto a:is(:hover,[aria-current]) {text-decoration:underline}
+.rodape .voltar {display:flex;width:fit-content;margin:8px auto;font-size:14px}
+@media(min-width:920px) {.rodape nav {grid-template-columns:1fr 1fr;gap:24px}.trajeto {align-content:start}}
+.campo {display:grid;gap:6px;width:100%;min-width:0;text-align:left;font-weight:700;font-size:14px}
+input,select {display:block;width:100%;min-width:0;min-height:48px;padding:10px 12px;color:var(--azul);background-color:var(--folha);font:400 17px/1.3 var(--fonte-texto);border:1px solid var(--cor-texto-suave);border-radius:10px}
+input::placeholder {color:var(--cor-texto-suave)}
+.noite :is(input,select):focus-visible {outline-color:var(--papel)}
+.folha :is(input,select,.chapa):focus-visible {outline-color:var(--azul)}
+.opcoes {display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.opcoes :is(button,a) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 12px;border:1px solid;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
+.opcoes [aria-pressed=true] {background:var(--azul);color:var(--papel);border-color:var(--azul);box-shadow:var(--sombra-1);outline-color:var(--azul)}
+.noite .opcoes [aria-pressed=true] {background:var(--ouro);color:var(--azul);border-color:var(--ouro);outline-color:var(--papel)}
+.placa {background:var(--folha) var(--pauta);color:var(--azul);border-radius:20px;box-shadow:var(--sombra-2)}
+.matriz {position:relative;display:grid;place-items:center;aspect-ratio:1;isolation:isolate;width:min(100%,320px);margin:auto}
+.matriz::before,.matriz::after {content:"";position:absolute;inset:5%;border-radius:50%;background:var(--lombada) var(--ondas) center/cover;box-shadow:0 5px var(--lombada),0 8px var(--papel),0 10px var(--azul),var(--sombra-3);z-index:-1}
+.matriz::after {inset:9%;background:var(--folha) var(--pauta);box-shadow:0 0 0 2px var(--ouro),inset 0 2px 4px var(--cor-borda)}
+.matriz .selo {width:80%;--giro:0deg}
+.trajeto:last-child {grid-column:1/-1;align-items:center}
+.trajeto:last-child b {width:auto}
+.trajeto a {min-width:44px;justify-content:center}
+@media(max-width:999px) {.topo .abas a {font-size:13px;gap:3px}}
+/* A coluna estreita da lista acompanha o lanche à esquerda da bandeja. */
+.resultado .foto[src*="ensaio-mesa-"] {object-position:28% center}
+:is(.resultado,.vizinha) .foto[src*="ensaio-patio-"] {object-position:27% center}
+
+/* O que a comunidade deixa: mosaico de fotos, avaliações com a prova do carimbo e posts.
+   A página da casa, o passaporte, o Início e o Conteúdo usam as mesmas peças. */
+.galeria {display:grid;grid-template-columns:1.4fr 1fr;gap:12px;width:min(100%,960px);aspect-ratio:1.5;margin-top:16px}
+.galeria button {min-height:0;position:relative;box-shadow:var(--sombra-2);border:5px solid var(--folha);cursor:zoom-in}
+.galeria button:first-child {grid-row:span 2}
+.galeria img {position:absolute;inset:0;width:100%;height:100%}
+.depoimentos {display:grid;gap:32px;margin:16px 0}
+.depoimentos figure {align-content:start}
+.depoimentos figure:only-child {grid-column:1/-1}
+.depoimentos blockquote {max-width:33ch}
+.comprovante {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;font-size:14px;font-weight:700;margin-top:8px}
+.comprovante .selo {flex:none;width:44px}
+.postagem {display:grid;align-content:start;padding:12px 12px 20px;text-align:center}
+.retrato-post {position:relative;aspect-ratio:2;border-radius:12px;overflow:hidden}
+.retrato-post img {position:absolute;inset:0;width:100%;height:100%}
+.postagem.grande .retrato-post {aspect-ratio:4/3}
+.postagem .centro {gap:8px;padding:16px 4px 0}
+.autor {display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px}
+.inicial {display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background-color:var(--azul);color:var(--papel);font:800 19px/1 var(--fonte-titulo);box-shadow:var(--sombra-1)}
+.inicial::before {content:attr(data-inicial)}
+.postagem .texto-link {font-size:14px;margin-top:-8px}
+.postagem .comprovante {margin-top:0}
+.postagem blockquote {max-width:34ch}
+.postagem.grande blockquote {font-size:var(--t1);line-height:1.35;max-width:28ch}
+.reacoes {gap:12px;margin-top:4px}
+.reacoes button {display:inline-flex;align-items:center;gap:8px;padding:6px 14px}
+/* Os posts chegam pelo script: a altura fica reservada pra página não pular enquanto eles são montados. */
+.mural .destaque {min-height:600px}
+.mural .posts {min-height:1000px}
+/* A marca do título: etiqueta dourada com o carimbo pequeno num disco de papel. Sem troféu nem medalha. */
+.etiqueta.titulo {gap:8px;padding:4px 12px 4px 4px;text-align:left}
+.etiqueta.titulo .selo {flex:none;width:32px;padding:2px;border-radius:50%;background-color:var(--folha);mix-blend-mode:normal}
+.disco.ouro {box-shadow:0 0 0 3px var(--ouro),var(--sombra-2)}
+@media(min-width:760px) {
+  .galeria {gap:24px;aspect-ratio:2.1}
+  .galeria button {border-width:8px}
+  .depoimentos {grid-template-columns:1fr 1fr;gap:48px}
+  .mural .destaque {min-height:408px}
+  .mural .posts {min-height:536px}
+  .postagem {padding:16px 16px 24px}
+  .postagem.grande {grid-template-columns:55fr 45fr;align-items:center;gap:24px;padding:16px}
+  .postagem.grande .retrato-post {aspect-ratio:auto;height:100%;min-height:380px}
+  .postagem.grande .centro {padding:16px 8px 16px 0}
+  .autor {font-size:var(--t2)}
+}
+
+/* Comunidades, fãs, amigos e recados. As mesmas peças do passaporte: folha furada, discos de inicial e falas. */
+.botao[aria-pressed=true]:not(.chapa) {background-color:var(--azul);color:var(--papel);border-color:var(--azul)}
+.noite .botao[aria-pressed=true]:not(.chapa) {background-color:var(--ouro);color:var(--azul);border-color:var(--ouro)}
+.discos {display:inline-flex;align-items:center}
+.discos .inicial {border:2px solid var(--folha)}
+.discos .inicial+.inicial {margin-left:-8px}
+.capa-turma {padding:16px 12px 32px}
+.caderneta {position:relative;display:grid;max-width:1100px;margin:auto;color:var(--azul);border-radius:5px 24px 24px 5px;box-shadow:0 3px var(--cor-borda),0 6px var(--folha),var(--sombra-3);overflow:hidden}
+.caderneta::before {content:"";position:absolute;inset:0 auto 0 0;width:12px;background:radial-gradient(circle,var(--lombada) 3px,transparent 4px) center/12px 24px;z-index:1}
+.caderneta>.foto {width:100%;height:clamp(112px,19vh,240px)}
+.caderneta .centro {gap:8px;padding:16px 16px 20px 24px;align-content:center}
+.caderneta :is(h1,h2) {font-size:var(--t2)}
+.caderneta .botao {margin-top:4px}
+.membros {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:36px;font-size:var(--tm1);font-weight:700}
+.falas {display:grid;gap:24px;width:100%;margin:8px 0 0;padding:0;list-style:none}
+.falas li {display:grid;justify-items:center;gap:6px}
+.falas .autor {font:800 var(--t1)/1.1 var(--fonte-titulo)}
+.falas blockquote {max-width:33ch}
+.deixar {width:min(100%,460px);margin-top:8px}
+@media(min-width:760px) {
+  .capa-turma {padding:56px 40px 80px}
+  .caderneta {grid-template-columns:1fr 1fr}
+  .caderneta>.foto {height:100%;min-height:380px}
+  .caderneta .centro {gap:16px;padding:48px 24px;box-shadow:inset 20px 0 24px -20px var(--cor-borda)}
+  .caderneta::before {left:calc(50% - 6px)}
+  .caderneta h2 {font-size:clamp(33px,3.4vw,48px)}
+  .caderneta h1 {font-size:clamp(33px,4vw,58px)}
+}
+
+/* Rodada das referências. Etiqueta de assunto em cima de cada chamada, costura de padrão, busca dupla,
+   fila de cidades e marca de vídeo. As peças são as do passaporte: etiqueta dourada, cartão de papel e fichas. */
+.assunto {position:absolute;z-index:1;top:10px;left:10px;box-shadow:var(--sombra-1)}
+/* A costura é uma fileira do padrão da marca. Só aparece na disputa do título (mosaico do Início e painel do Ranking). */
+.costura {display:block;height:24px;background:var(--tinta) url('../img/padrao.svg') 0 -12px/96px 96px}
+.busca-dupla {display:grid;gap:8px;width:100%;max-width:440px}
+.busca-dupla .linha {display:flex;align-items:center;gap:8px;min-width:0;padding:0 4px 0 12px;border-radius:12px;background-color:var(--folha);color:var(--azul);box-shadow:var(--sombra-2)}
+.busca-dupla input {border:none;min-height:48px;padding:4px;background:none}
+/* O foco contorna a linha inteira da busca, não só o campo. */
+.busca-dupla input:focus-visible {outline:none}
+.busca-dupla .linha:has(input:focus-visible) {outline:3px solid currentColor;outline-offset:3px}
+.noite .busca-dupla .linha:has(input:focus-visible) {outline-color:var(--papel)}
+/* Navegador sem :has(): o foco volta pro próprio campo, por dentro da linha. */
+@supports not selector(:has(*)) {.busca-dupla input:focus-visible {outline:3px solid var(--azul);outline-offset:-3px;border-radius:8px}}
+.busca-dupla .linha button {display:grid;place-items:center;flex:none;min-width:44px;height:44px}
+.cidades {display:grid;justify-items:center;gap:8px;width:100%}
+.cidades b {font:800 22px/1.1 var(--fonte-titulo)}
+.video {position:absolute;z-index:1;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:22px;background-color:var(--folha);color:var(--azul);font-size:var(--tm1);font-weight:700;box-shadow:var(--sombra-2);outline-color:var(--azul)}
+.video .icon {width:32px;height:32px;padding:7px;border-radius:50%;background-color:var(--azul);color:var(--folha);fill:currentColor}
+
+/* A contracapa fecha a viagem. Os três caminhos ficam à vista também no celular. */
+.rodape {padding:var(--e4) var(--e2) var(--e3)}
+.rodape .marca {margin-top:var(--e4);padding-top:var(--e3)}
+.rodape .marca:first-child {margin-top:0;padding-top:0;border:0}
+.marca p {margin-top:var(--e1);font-weight:700}
+.rodape nav {grid-template-columns:1fr 1fr;margin:var(--e3) auto var(--e1);gap:var(--e2) var(--e1)}
+.trajeto {flex-direction:column;justify-content:flex-start;gap:var(--e1)}
+.trajeto:last-child {flex-direction:row;justify-content:center;gap:var(--e2);flex-wrap:wrap}
+.trajeto a {font-size:var(--t-texto)}
+.rodape .tarja {margin-top:var(--e2)}
+.rodape .botao:not(.chapa):hover {color:var(--azul);background:var(--papel)}
+@media(min-width:760px) {
+  .rodape {padding-block:var(--e6) var(--e4)}
+  .rodape nav {grid-template-columns:repeat(3,1fr);gap:var(--e3)}
+  .trajeto,.trajeto:last-child {grid-column:auto;flex-direction:column;justify-content:start;gap:var(--e1);align-content:center}
+  .trajeto a {font-size:var(--t0)}
+}
+.codigo-clube {background-color:var(--azul);width:90%;height:var(--e10)}
+
+/* Fileiras de papel. O recuo no início preserva o foco do primeiro item. */
+.fileira {display:flex;overflow-x:auto;gap:var(--e2);margin-inline:calc(-1 * var(--margem-tela));padding:var(--e2) var(--margem-tela);scroll-snap-type:x mandatory;scroll-padding-inline:var(--margem-tela);scrollbar-width:thin;scrollbar-color:var(--cor-desligado) transparent}
+.fileira>* {flex:none;scroll-snap-align:start}
+.fileira:focus-visible {outline-offset:-3px}
+.vale {position:relative;background:var(--folha) var(--pauta);border-radius:var(--canto-cartao);box-shadow:var(--sombra-2);padding:var(--e3);padding-right:var(--e6)}
+.vale::after {content:'';position:absolute;inset:0 0 0 auto;width:var(--e4);border-left:2px dashed var(--cor-borda);background:var(--ondas) center/cover;pointer-events:none}
+.vale p {margin-block:var(--e1)}
+.vale h2 {font-size:var(--t2)}
+.vale .etiqueta {margin-bottom:var(--e2)}
+/* Foto da visita e conversa. */
+.relato {margin-block:var(--e3)}
+.relato header {display:grid;grid-template-columns:auto 1fr;gap:var(--e1);align-items:center;margin-bottom:var(--e2)}
+.relato h3 {display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--e1);font:400 var(--t0)/1.25 var(--fonte-texto)}
+.relato .autor {font-size:inherit;gap:var(--e1);font-weight:700}
+.relato .inicial {width:var(--e4);height:var(--e4);font:700 var(--t0)/1 var(--fonte-texto)}
+.relato .comprovante {margin:0;grid-column:1/-1;justify-content:space-between}
+.relato .foto {width:calc(100% + 2 * var(--margem-tela));max-width:none;margin-inline:calc(-1 * var(--margem-tela));aspect-ratio:4/5;height:auto}
+.relato blockquote {margin:var(--e2) 0 var(--e1);max-width:55ch}
+.relato .reacoes {display:flex;gap:var(--e3)}
+.relato .reacoes button {padding-inline:0;min-height:var(--alvo);font-weight:700}
+.relato [aria-pressed=true] {color:var(--cor-acao-apertado);text-decoration:underline}
+.relato [aria-pressed=true] .icon {stroke-width:2.5}
+@media(min-width:760px){
+  .relato .foto {width:100%;margin:auto;border-radius:var(--canto-cartao)}
+  .relato h3 {font-size:var(--t-site-texto)}
+  .relato .comprovante {grid-column:2}
+  .relato header {display:block}
+  .relato .comprovante {margin-left:var(--e5)}
+  .relato {margin-block:var(--e5)}
+}
+
+@media(max-width:759px){
+  .rodape nav {margin-block:var(--e2) 0}
+  .rodape {padding-block:var(--e3) var(--e2)}
+  .rodape .marca {padding-top:var(--e2);margin-top:var(--e3)}
+  .rodape .botao {margin-top:var(--e2)}
+  .rodape .tarja {margin-top:var(--e1)}
+  .rodape .voltar {margin-block:var(--e1)}
+  .rodape .trajeto:last-child {flex-direction:column;gap:var(--e1)}
+}
+
+@media(max-width:759px) {
+  .rodape nav {display:flex;flex-direction:column;gap:var(--e2)}
+  .rodape .trajeto {flex-direction:row;justify-content:center;align-items:center;gap:var(--e1) var(--e2)}
+  .rodape .trajeto:last-child b {width:100%}
+  .trajeto a {font-size:var(--tm1)}
+}
+.postagem .nome-post {font:inherit;margin:0}
+.postagem .autor+.texto-link {margin-top:0}
+.relato h3 {row-gap:var(--e1)}
+
+.rota-mapa {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:48px;color:var(--tinta);font-weight:700;padding:8px 0}
+.rota-mapa small {color:var(--azul);font-weight:400}
+:is([data-tela=conteudo],[data-tela=comunidade],[data-tela=comunidades]) .caderneta {transform:none;box-shadow:none;border:0;border-radius:0}
+.capa-turma .caderneta::before {display:none}
+.capa-turma .caderneta .centro {justify-items:center;text-align:center;box-shadow:none}
+@media(max-width:759px){.capa-turma .caderneta>.foto{height:clamp(154px,24vh,250px)}.capa-turma .caderneta{width:100%}}
+:is(.manual,.regra,.basico,.plano,.preparo,.adesao,.beneficios,.capa-turma) .botao {justify-self:center}
+/* Aviso público legível sobre os dados ilustrativos. */
+.faixa { min-height: 30px; height: auto; padding: 4px 12px; font-size: 16px; white-space: normal; text-align: center; }

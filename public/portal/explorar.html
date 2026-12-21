@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Explorar hamburguerias por cidade | Hamburguei</title>
+  <meta name="description" content="Escolhe a cidade e vê as hamburguerias no mapa. Filtra pelas abertas agora, pelas parceiras do clube ou pelas mais votadas.">
+  <meta property="og:title" content="Explorar hamburguerias por cidade | Hamburguei">
+  <meta property="og:description" content="Escolhe a cidade e vê as hamburguerias no mapa. Filtra pelas abertas agora, pelas parceiras do clube ou pelas mais votadas.">
+  <meta property="og:image" content="img/Compartilhamento.jpg">
+  <link rel="icon" href="img/simbolo.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const nome of ['baloo-2-latin-800-normal','nunito-latin-700-normal']) {
+        const link = Object.assign(document.createElement('link'), {
+          rel:'preload', as:'font', type:'font/woff2', href:'fontes/'+nome+'.woff2', crossOrigin:'anonymous'
+        });
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/escala.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/explorar.css">
+  <script src="dados/exemplo.js" defer></script>
+  <script src="js/carimbo.js" defer></script>
+  <script src="js/portal.js" defer></script>
+  <script src="js/explorar.js" defer></script>
+</head>
+<body data-tela="explorar" id="topo">
+<div class="faixa">Guia em preparação · conteúdo ilustrativo</div>
+<header class="topo miolo"></header>
+<main>
+  <section class="painel noite busca">
+    <div class="miolo">
+      <div class="controle centro">
+        <h1>Hamburguerias por perto</h1>
+        <form class="busca-dupla" role="search">
+          <div class="linha"><span data-icon="lupa" aria-hidden="true"></span><input id="nome" aria-label="Nome da hamburgueria" type="search" autocomplete="off" placeholder="Nome da hamburgueria"></div>
+          <div class="linha">
+            <span data-icon="pin" aria-hidden="true"></span>
+            <input id="cidade" aria-label="Buscar por cidade" type="search" list="cidades" autocomplete="off" placeholder="Cidade ou estado">
+            <datalist id="cidades"></datalist>
+            <button aria-label="Buscar cidade" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+          </div>
+        </form>
+        <div class="opcoes" role="group" aria-label="Filtros e ordem da lista">
+          <button aria-pressed="false" data-filtro="aberta">Aberta agora</button>
+          <button aria-pressed="false" data-filtro="parceira">Parceira do clube</button>
+          <button aria-pressed="false" data-filtro="votos">Mais votadas</button>
+          <button aria-pressed="false" data-filtro="metros">Mais perto</button>
+        </div>
+        <a class="botao chapa" href="hamburgueria.html" data-cta="principal"></a>
+      </div>
+      <figure class="mapa" id="mapa" aria-label="Mapa ilustrativo das casas por aqui">
+        <svg viewBox="0 0 580 350" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="ruas" width="98" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+              <rect width="98" height="68" fill="var(--folha)"/>
+              <path fill="var(--azul)" opacity=".09" d="M4 4h90v27H4zM4 36h45v28H4zM54 36h40v28H54z"/>
+            </pattern>
+          </defs>
+          <rect width="580" height="350" fill="url(#ruas)"/>
+          <g fill="none">
+            <path d="M-40 94Q121 201 200 144T440 89T640 9M-20 304L614 99M215-70L410 420" stroke="var(--ouro)" stroke-width="12" opacity=".4"/>
+            <path d="M-40 94Q121 201 200 144T440 89T640 9M-20 304L614 99M215-70L410 420" stroke="var(--folha)" stroke-width="6"/>
+            <path d="M-10 6C100 100 36 280 185 339S530 183 612 308" stroke="var(--azul)" stroke-width="32" opacity=".18"/>
+            <path d="M-10 6C100 100 36 280 185 339S530 183 612 308" stroke="var(--folha)" stroke-width="2" stroke-dasharray="4 7"/>
+          </g>
+        </svg>
+        <div class="pinos"></div>
+        <button class="onde" type="button" data-cta="onde" hidden>Onde eu tô?</button>
+      </figure>
+    </div>
+  </section>
+  <section class="resultados papel" data-espera>
+    <div class="miolo centro">
+      <h2 aria-live="polite"></h2>
+      <p>Mapa ilustrativo</p>
+      <ol></ol>
+    </div>
+  </section>
+  <section class="resultados resto" aria-label="Outras casas da busca">
+    <div class="miolo centro">
+      <ol start="2"></ol>
+      <div class="cidades">
+        <b id="rotulo-cidades">Outras cidades</b>
+        <div class="opcoes" role="group" aria-labelledby="rotulo-cidades"></div>
+      </div>
+      <button class="botao" data-cta="limpar">Tirar filtros</button>
+    </div>
+  </section>
+</main>
+<footer class="rodape noite"></footer>
+</body>
+</html>

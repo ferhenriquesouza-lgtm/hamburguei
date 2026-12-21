@@ -1,0 +1,49 @@
+{
+  "itens": [
+    {
+      "id": "nivel",
+      "pontos": 6,
+      "evidencia": "Foto principal, carimbo e tipografia da marca visíveis em public/index.html e prototipo/chicote/chicotada/index/360-dobra.png."
+    },
+    {
+      "id": "hero-frase",
+      "pontos": 4,
+      "evidencia": "H1 “O verdadeiro guia do hambúrguer perfeito.” e apoio que explica voto e carimbo, em public/index.html."
+    },
+    {
+      "id": "roteiro",
+      "pontos": 3,
+      "evidencia": "Capa, destaques, posts, busca de casas, clube e disputa em sequência, com ações em public/index.html."
+    },
+    {
+      "id": "metafora",
+      "pontos": 4,
+      "evidencia": "Passaporte e carimbo aplicados à navegação e aos destaques, conforme prototipo/DESIGN.md."
+    },
+    {
+      "id": "composicao",
+      "pontos": 3,
+      "evidencia": "Dobra com texto e foto, seguida por fileiras de conteúdo. Prints em prototipo/chicote/chicotada/index/360-inteira.png e 1440-inteira.png."
+    },
+    {
+      "id": "costuras",
+      "pontos": 3,
+      "evidencia": "Papel, cores e carimbos se repetem nas transições, em public/portal/css/base.css e componentes.css."
+    },
+    {
+      "id": "copy",
+      "pontos": 2,
+      "evidencia": "Título aprovado em ideia.md. O cadastro indisponível é comunicado em public/portal/js/portal.js."
+    },
+    {
+      "id": "publico",
+      "pontos": 2,
+      "evidencia": "Relatório mediu 258/258 textos com contraste, 88/88 alvos e 25/25 blocos legíveis em prototipo/chicote/chicotada/index/relatorio.md."
+    },
+    {
+      "id": "imagem",
+      "pontos": 3,
+      "evidencia": "Foto local em duas resoluções, dimensões e alt descritivo em public/index.html."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+.capa-turma {padding-bottom:56px}
+.caderno::before {content:"";position:absolute;inset:0 auto 0 0;width:12px;background:radial-gradient(circle,var(--lombada) 3px,transparent 4px) center/12px 24px;z-index:1}
+.manchete {position:relative;padding:0}
+.manchete figure {margin-top:-24px;border:6px solid var(--folha);border-radius:16px;box-shadow:var(--sombra-2);transform:rotate(-2deg);overflow:hidden}
+.manchete img {width:100%;aspect-ratio:1.6}
+.preparo {padding:40px 0 64px}
+.anotacoes {display:grid;gap:24px;max-width:860px;text-align:left;margin-top:16px}
+.anotacoes p {margin-top:8px}
+.caderno {padding:48px 0 96px;box-shadow:var(--sombra-1)}
+.recortes,.novidades {display:grid;gap:40px;margin-top:24px;max-width:960px}
+.recortes article,.novidades article {display:grid;gap:16px;align-items:center}
+.recortes figure,.novidades figure {position:relative;height:180px;border-radius:16px;box-shadow:var(--sombra-2);overflow:hidden}
+.recortes img,.novidades img {width:100%;height:100%}
+.recortes figure {transform:rotate(-2deg);border:6px solid var(--folha)}
+.recortes article+article figure {transform:rotate(2deg)}
+.manchete figure {position:relative}
+.recortes h3 {margin-bottom:8px}
+.noticias {padding:48px 0;margin:-48px var(--borda-janela) 64px}
+.novidades .centro {gap:8px}
+.novidades time {color:var(--ouro);font-size:14px;font-weight:700}
+@media(min-width:760px) {
+  .capa-turma {padding-bottom:104px}
+  .manchete figure {margin-top:-48px}
+  .manchete {padding-top:0}
+  .anotacoes {grid-template-columns:2fr 3fr;gap:56px}
+  .preparo {padding:56px 0 96px}
+  .recortes article,.novidades article {grid-template-columns:1fr 1.5fr;gap:48px;text-align:left}
+  .recortes article+article {grid-template-columns:1.5fr 1fr}
+  .recortes article+article figure {grid-column:2;grid-row:1}
+  .recortes figure,.novidades figure {height:224px}
+  .caderno {padding:80px 0 128px}
+  .noticias {padding:80px 0;margin-bottom:96px}
+}
+
+.manchete figure {transform:none;border:0;box-shadow:none;border-radius:0}
+.preparo {text-align:left;justify-items:start;max-width:860px;margin:auto;padding-block:32px}
+.anotacoes {border-top:2px dashed var(--cor-borda);padding-top:20px}
+.anotacoes h3 {color:var(--tinta)}
+.recortes figure {border-radius:4px}
+.preparo {justify-items:center;text-align:center}

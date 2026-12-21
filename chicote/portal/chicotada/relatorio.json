@@ -1,0 +1,703 @@
+{
+  "url": "http://127.0.0.1:8769/",
+  "publico": "geral",
+  "aparelho": "medio",
+  "soHero": false,
+  "total": 100,
+  "notaPortoes": 70,
+  "maxPortoes": 70,
+  "portoes": [
+    {
+      "id": "cta-360",
+      "max": 8,
+      "pontos": 8,
+      "detalhe": "button.botao.chapa \"Quero o meu passaporte\" (data-cta=principal) · topo 302px, base 352px, dobra 640px",
+      "falhas": []
+    },
+    {
+      "id": "cta-desktop",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "button.botao.chapa \"Quero o meu passaporte\" · base 470px, dobra 900px",
+      "falhas": []
+    },
+    {
+      "id": "sem-rolagem-lateral",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "nenhuma",
+      "falhas": []
+    },
+    {
+      "id": "contraste",
+      "max": 7,
+      "pontos": 7,
+      "detalhe": "258/258 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8",
+      "falhas": []
+    },
+    {
+      "id": "alvos",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "88/88 alvos no celular com ≥ 44px",
+      "falhas": []
+    },
+    {
+      "id": "fonte",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "28/28 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px",
+      "falhas": []
+    },
+    {
+      "id": "lcp",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "LCP 2.21 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: img.foto",
+      "falhas": []
+    },
+    {
+      "id": "cls",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "CLS 0.031",
+      "falhas": []
+    },
+    {
+      "id": "peso",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "891 KB transferidos (orçamento 1200 KB) · JS 42 KB (orçamento 250 KB)",
+      "falhas": []
+    },
+    {
+      "id": "seo",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "✓ lang=\"pt-BR\" · ✓ title com 54 caracteres · ✓ description com 138 caracteres · ✓ 1 h1 · ✓ og:image ok, viewport ok",
+      "falhas": []
+    },
+    {
+      "id": "movimento",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "nada infinito com prefers-reduced-motion",
+      "falhas": []
+    },
+    {
+      "id": "atmosfera",
+      "max": 6,
+      "pontos": 6,
+      "detalhe": "4/4 capítulos com camada visual (gradiente, luz, textura, foto)",
+      "falhas": []
+    },
+    {
+      "id": "visual",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "8 fotos/vídeos + 0 efeitos (canvas, 3D, SVG) · tem visual na primeira tela · mínimo: 3 peças visuais, 1 na dobra",
+      "falhas": []
+    },
+    {
+      "id": "tipografia",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "h1 em \"Baloo 2\" (carregada) · 65px a 1440 (mín. 56) · letter-spacing -0.015em (≤ −0,01) · entrelinha 1.05 (≤ 1,12)",
+      "falhas": []
+    },
+    {
+      "id": "profundidade",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "16 elementos com sombra em camadas (mín. 3) · CTA com relevo",
+      "falhas": []
+    },
+    {
+      "id": "eixo",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "15/15 cards e botões centralizados (ou à direita com texto à esquerda) · 0 cards · conteúdo dos cards centralizado",
+      "falhas": []
+    },
+    {
+      "id": "enxuto",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "3/3 capítulos dentro do orçamento (hero ≤ 35, seção ≤ 90 palavras) · jargão: nenhum",
+      "falhas": []
+    }
+  ],
+  "rubrica": {
+    "itens": [
+      {
+        "id": "nivel",
+        "max": 6,
+        "pontos": 6,
+        "evidencia": "Foto principal, carimbo e tipografia da marca visíveis em public/index.html e prototipo/chicote/chicotada/index/360-dobra.png."
+      },
+      {
+        "id": "hero-frase",
+        "max": 4,
+        "pontos": 4,
+        "evidencia": "H1 “O verdadeiro guia do hambúrguer perfeito.” e apoio que explica voto e carimbo, em public/index.html."
+      },
+      {
+        "id": "roteiro",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "Capa, destaques, posts, busca de casas, clube e disputa em sequência, com ações em public/index.html."
+      },
+      {
+        "id": "metafora",
+        "max": 4,
+        "pontos": 4,
+        "evidencia": "Passaporte e carimbo aplicados à navegação e aos destaques, conforme prototipo/DESIGN.md."
+      },
+      {
+        "id": "composicao",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "Dobra com texto e foto, seguida por fileiras de conteúdo. Prints em prototipo/chicote/chicotada/index/360-inteira.png e 1440-inteira.png."
+      },
+      {
+        "id": "costuras",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "Papel, cores e carimbos se repetem nas transições, em public/portal/css/base.css e componentes.css."
+      },
+      {
+        "id": "copy",
+        "max": 2,
+        "pontos": 2,
+        "evidencia": "Título aprovado em ideia.md. O cadastro indisponível é comunicado em public/portal/js/portal.js."
+      },
+      {
+        "id": "publico",
+        "max": 2,
+        "pontos": 2,
+        "evidencia": "Relatório mediu 258/258 textos com contraste, 88/88 alvos e 25/25 blocos legíveis em prototipo/chicote/chicotada/index/relatorio.md."
+      },
+      {
+        "id": "imagem",
+        "max": 3,
+        "pontos": 3,
+        "evidencia": "Foto local em duas resoluções, dimensões e alt descritivo em public/index.html."
+      }
+    ],
+    "total": 30
+  },
+  "avisos": [
+    "sem dados estruturados JSON-LD (LocalBusiness, Product, FAQPage)"
+  ],
+  "medidas": {
+    "360": {
+      "tipografia": {
+        "fonte": "Baloo 2",
+        "propria": true,
+        "px": 33,
+        "aperto": -0.015,
+        "entrelinha": 1.05
+      },
+      "atmosfera": {
+        "total": 4,
+        "ricos": 4,
+        "chapados": []
+      },
+      "midias": [
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": true
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        }
+      ],
+      "profundidade": {
+        "elementos": 17,
+        "ctaRelevo": true
+      },
+      "eixo": {
+        "total": 12,
+        "centrados": 8,
+        "fora": [
+          "a.texto-link \"Pátio do Gergelim\"",
+          "a.texto-link \"Chapa da Porteira\"",
+          "a.texto-link \"Ver mais posts de Andradina\"",
+          "a.texto-link \"Assumir a página da minha casa\""
+        ],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "section.frase \"O verdadeiro guia do hambúrguer perfeito\"",
+          "palavras": 29,
+          "limite": 35,
+          "passou": true
+        },
+        {
+          "el": "#semana",
+          "palavras": 46,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "section.donos.miolo \"Tem uma hamburgueria? A sua casa já está\"",
+          "palavras": 71,
+          "limite": 90,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 64,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 360,
+      "alturaDoc": 5620,
+      "contraste": {
+        "ok": 80,
+        "total": 80,
+        "abaixoDe3": 0,
+        "falhas": [],
+        "sobreImagem": [
+          "div.faixa \"Guia em preparação · conteúdo ilustrativ\"",
+          "span \"Início\"",
+          "span \"Explorar\"",
+          "span \"Carimbar\"",
+          "span \"Ranking\"",
+          "span \"Passaporte\"",
+          "span \"Clube\"",
+          "span \"Comunidades\""
+        ]
+      },
+      "fonte": {
+        "corpoOk": 8,
+        "corpoTotal": 8,
+        "falhas": []
+      },
+      "alvos": {
+        "ok": 44,
+        "total": 44,
+        "falhas": []
+      },
+      "cta": {
+        "el": "button.botao.chapa \"Quero o meu passaporte\"",
+        "origem": "data-cta=principal",
+        "topo": 302,
+        "base": 352,
+        "altura": 50,
+        "naDobra": true
+      },
+      "todosCta": [
+        572,
+        302,
+        955,
+        1133,
+        2020,
+        2020,
+        2328,
+        2456,
+        3344,
+        3488,
+        4168,
+        4468,
+        4932
+      ],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "Hamburguei | O verdadeiro guia do hambúrguer perfeito.",
+        "descricao": "Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.",
+        "h1": [
+          "O verdadeiro guia do hambúrguer perfeito."
+        ],
+        "ogImage": "img/Compartilhamento.jpg",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "https://hamburguei.com.br/",
+        "jsonld": 0
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 2208,
+      "lcpEl": "img.foto",
+      "cls": 0,
+      "cadenciaCta": {
+        "telas": 9,
+        "comCta": 9
+      },
+      "bytes": 912005,
+      "js": 42875,
+      "carga": 5603
+    },
+    "390": {
+      "tipografia": {
+        "fonte": "Baloo 2",
+        "propria": true,
+        "px": 33,
+        "aperto": -0.015,
+        "entrelinha": 1.05
+      },
+      "atmosfera": {
+        "total": 4,
+        "ricos": 4,
+        "chapados": []
+      },
+      "midias": [
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": true
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": true
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        }
+      ],
+      "profundidade": {
+        "elementos": 17,
+        "ctaRelevo": true
+      },
+      "eixo": {
+        "total": 12,
+        "centrados": 10,
+        "fora": [
+          "a.texto-link \"Ver mais posts de Andradina\"",
+          "a.texto-link \"Assumir a página da minha casa\""
+        ],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "section.frase \"O verdadeiro guia do hambúrguer perfeito\"",
+          "palavras": 29,
+          "limite": 35,
+          "passou": true
+        },
+        {
+          "el": "#semana",
+          "palavras": 46,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "section.donos.miolo \"Tem uma hamburgueria? A sua casa já está\"",
+          "palavras": 71,
+          "limite": 90,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 64,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 390,
+      "alturaDoc": 5433,
+      "contraste": {
+        "ok": 80,
+        "total": 80,
+        "abaixoDe3": 0,
+        "falhas": [],
+        "sobreImagem": [
+          "div.faixa \"Guia em preparação · conteúdo ilustrativ\"",
+          "span \"Início\"",
+          "span \"Explorar\"",
+          "span \"Carimbar\"",
+          "span \"Ranking\"",
+          "span \"Passaporte\"",
+          "span \"Clube\"",
+          "span \"Comunidades\""
+        ]
+      },
+      "fonte": {
+        "corpoOk": 8,
+        "corpoTotal": 8,
+        "falhas": []
+      },
+      "alvos": {
+        "ok": 44,
+        "total": 44,
+        "falhas": []
+      },
+      "cta": {
+        "el": "button.botao.chapa \"Quero o meu passaporte\"",
+        "origem": "data-cta=principal",
+        "topo": 277,
+        "base": 327,
+        "altura": 50,
+        "naDobra": true
+      },
+      "todosCta": [
+        776,
+        277,
+        949,
+        1126,
+        2026,
+        2027,
+        2335,
+        2411,
+        3283,
+        3375,
+        4092,
+        4368,
+        4744
+      ],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "Hamburguei | O verdadeiro guia do hambúrguer perfeito.",
+        "descricao": "Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.",
+        "h1": [
+          "O verdadeiro guia do hambúrguer perfeito."
+        ],
+        "ogImage": "img/Compartilhamento.jpg",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "https://hamburguei.com.br/",
+        "jsonld": 0
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 44,
+      "lcpEl": "img.foto",
+      "cls": 0,
+      "cadenciaCta": {
+        "telas": 7,
+        "comCta": 7
+      },
+      "bytes": 0,
+      "js": 0,
+      "carga": 1272
+    },
+    "1440": {
+      "tipografia": {
+        "fonte": "Baloo 2",
+        "propria": true,
+        "px": 65,
+        "aperto": -0.015,
+        "entrelinha": 1.05
+      },
+      "atmosfera": {
+        "total": 4,
+        "ricos": 4,
+        "chapados": []
+      },
+      "midias": [
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": true
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": true
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        },
+        {
+          "tipo": "foto",
+          "el": "img.foto",
+          "naDobra": false
+        }
+      ],
+      "profundidade": {
+        "elementos": 16,
+        "ctaRelevo": true
+      },
+      "eixo": {
+        "total": 15,
+        "centrados": 15,
+        "fora": [],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "section.frase \"O verdadeiro guia do hambúrguer perfeito\"",
+          "palavras": 29,
+          "limite": 35,
+          "passou": true
+        },
+        {
+          "el": "#semana",
+          "palavras": 91,
+          "limite": 90,
+          "passou": false
+        },
+        {
+          "el": "section.donos.miolo \"Tem uma hamburgueria? A sua casa já está\"",
+          "palavras": 71,
+          "limite": 90,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 88,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 1440,
+      "alturaDoc": 5579,
+      "contraste": {
+        "ok": 98,
+        "total": 98,
+        "abaixoDe3": 0,
+        "falhas": [],
+        "sobreImagem": [
+          "div.faixa \"Guia em preparação · conteúdo ilustrativ\"",
+          "span \"Início\"",
+          "span \"Explorar\"",
+          "span \"Carimbar\"",
+          "span \"Ranking\"",
+          "span \"Passaporte\"",
+          "span \"Clube\"",
+          "span \"Comunidades\""
+        ]
+      },
+      "fonte": {
+        "corpoOk": 12,
+        "corpoTotal": 12,
+        "falhas": []
+      },
+      "alvos": {
+        "ok": 48,
+        "total": 48,
+        "falhas": []
+      },
+      "cta": {
+        "el": "button.botao.chapa \"Quero o meu passaporte\"",
+        "origem": "data-cta=principal",
+        "topo": 420,
+        "base": 470,
+        "altura": 50,
+        "naDobra": true
+      },
+      "todosCta": [
+        53,
+        420,
+        917,
+        809,
+        779,
+        885,
+        1143,
+        2226,
+        3310,
+        4393,
+        1165,
+        1167,
+        1446,
+        1850,
+        4679,
+        4938
+      ],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "Hamburguei | O verdadeiro guia do hambúrguer perfeito.",
+        "descricao": "Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.",
+        "h1": [
+          "O verdadeiro guia do hambúrguer perfeito."
+        ],
+        "ogImage": "img/Compartilhamento.jpg",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "https://hamburguei.com.br/",
+        "jsonld": 0
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 100,
+      "lcpEl": "img.foto",
+      "cls": 0.0309783950617284,
+      "bytes": 0,
+      "js": 0,
+      "carga": 1276
+    },
+    "reduzido": {
+      "animacoesInfinitas": []
+    }
+  }
+}

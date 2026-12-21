@@ -1,0 +1,100 @@
+.embarque {padding:24px 0 96px}
+.minha-posicao {display:flex;align-items:center;gap:16px;max-width:420px;text-align:left}
+.minha-posicao strong {font:800 var(--t5)/1 var(--fonte-titulo);color:var(--ouro)}
+.minha-posicao p {font-weight:700}
+.placar {display:flow-root;padding:0 0 16px}
+.placar .painel-voos {gap:8px;width:min(calc(100% - 40px),930px);max-width:none;margin-top:-64px;position:relative;padding:20px 8px;grid-template-columns:minmax(0,1fr);background-image:radial-gradient(ellipse at top,rgb(217 164 65 / .12),transparent 65%)}
+.placar .opcoes {width:100%}
+.placar .opcoes button {padding:8px;flex:1;max-width:200px}
+.quadro {width:100%;margin-top:12px}
+.quadro table {table-layout:fixed;border-spacing:0 8px}
+.quadro th:first-child {width:22%}
+.quadro th:last-child {width:23%}
+.quadro td {padding:0 4px;vertical-align:middle}
+.quadro td span {min-height:48px;display:grid;align-content:center;font-size:20px;overflow-wrap:anywhere;animation:virar .34s var(--mov-curva)}
+.quadro td a {display:grid;align-items:center;min-height:44px}
+.quadro td small {display:block;font:700 13px/1.35 var(--fonte-texto)}
+.quadro tr.lia td span {color:var(--ouro);box-shadow:inset 0 0 0 1px var(--ouro)}
+.quadro td:nth-child(2):not(:has(a)) span {text-transform:uppercase;letter-spacing:.06em}
+.quadro td:has(a) span {text-transform:none;letter-spacing:0;padding-block:2px}
+.quadro tr.salto td,.quadro tr.dona+tr td {padding-top:16px;background:radial-gradient(circle,var(--papel) 1px,transparent 2px) top center/10px 10px repeat-x}
+.quadro tr.dona td {padding-bottom:8px}
+.quadro tr.dona td span {box-shadow:inset 0 0 0 1px var(--ouro),0 2px var(--plaqueta)}
+.quadro tr.dona a {grid-template-columns:auto auto;justify-content:center;column-gap:8px}
+.quadro .selo {grid-row:span 2;align-self:center;width:32px;padding:2px;border-radius:50%;background-color:var(--folha);mix-blend-mode:normal}
+.quadro p {margin:12px auto 0;max-width:34ch;font-size:16px;font-weight:700}
+.regra>.centro {gap:var(--e2)}
+.regra {width:min(100% - 40px,720px);margin:48px auto 80px}
+@keyframes virar {from{transform:perspective(380px) rotateX(-65deg);opacity:.6}to{transform:perspective(380px) rotateX(0);opacity:1}}
+@media(min-width:760px) {
+  .embarque {padding:48px 0 144px}
+  .embarque .miolo {grid-template-columns:1fr 1fr;max-width:960px;gap:16px 32px}
+  .embarque h1 {grid-column:1/-1}
+  .minha-posicao strong {font-size:81px}
+  .placar .painel-voos {padding:32px 40px;grid-template-columns:1fr 1fr;gap:16px 32px;margin-top:-104px}
+  .quadro {grid-column:1/-1}
+  .quadro td span {font-size:33px;min-height:56px}
+  .quadro td:nth-child(2):not(:has(a)) span {letter-spacing:.12em}
+  .quadro td:has(a) span {font-size:27px;letter-spacing:0}
+  .placar .opcoes button {font-size:17px}
+  .quadro caption {font-size:33px}
+  .regra {margin-top:96px}
+}
+/* Reserva a posição e a tabela enquanto os dados são montados. */
+.minha-posicao {min-height:74px}
+.quadro {min-height:354px}
+@media(min-width:760px) {.minha-posicao {min-height:84px}.quadro {min-height:390px}}
+/* Rodada das referências: a costura e a torcida na aba do título, os Viajantes de dezembro,
+   as outras cidades logo abaixo do painel e as listas numeradas, com o numeral na letra do painel. */
+.placar .painel-voos {padding-top:36px;overflow:hidden}
+.placar .costura {position:absolute;inset:0 0 auto}
+.torcida,.gente {display:grid;justify-items:center;gap:8px;width:100%;margin-top:8px}
+.torcida strong {max-width:20ch;color:var(--ouro);font:800 var(--t1)/1.15 var(--fonte-titulo);text-wrap:balance}
+.torcida p {max-width:36ch;margin:0;font-size:16px;font-weight:400}
+.gente b {font:800 22px/1.1 var(--fonte-titulo)}
+/* As fotos chegam pelo script: a altura da fila fica reservada. */
+.gente ul {display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:12px 24px;min-height:188px;margin:0;padding:0;list-style:none}
+.gente li {display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;row-gap:4px;font-size:var(--tm1);font-weight:700}
+.gente .inicial {position:relative;z-index:1;width:52px;height:52px;border:3px solid var(--folha);font-size:24px}
+.gente a {display:block;margin-left:-10px;border-radius:12px;overflow:hidden;box-shadow:var(--sombra-1)}
+.gente img {width:64px;height:64px}
+.gente li>span:last-child {grid-column:1/-1}
+/* Chegando pela aba do título, o lugar da costura e da torcida aparece antes de o script montar o painel. */
+[data-aba=titulo] .gente {display:none}
+[data-aba=titulo] .torcida[hidden] {display:grid!important;min-height:149px}
+[data-aba=titulo] .placar .costura[hidden] {display:block!important}
+.outras {width:min(calc(100% - 40px),930px);margin:8px auto 0}
+.outras .opcoes {min-height:148px;align-content:start}
+.listas {padding-bottom:88px}
+.listas .par {width:100%;max-width:930px;gap:16px;align-items:stretch;margin-top:8px}
+.lista {width:100%;max-width:none;margin:0;padding:24px 12px}
+.lista h3 {margin-bottom:16px;font-size:22px}
+.numerada {display:grid;gap:8px;min-height:208px;margin:0;padding:0;list-style:none;text-align:left}
+.numerada a {display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;min-height:64px;padding:6px 12px;border-radius:10px;background-color:var(--plaqueta);background-image:linear-gradient(transparent 49%,rgb(242 238 229 / .1) 50%,transparent 53%);text-decoration:none;box-shadow:0 2px var(--plaqueta),inset 0 1px rgb(242 238 229 / .15)}
+.numerada .numero {grid-row:span 2;color:var(--ouro);font:700 var(--t4)/1 var(--fonte-carimbo)}
+.numerada b {align-self:end;font-size:var(--t1);line-height:1.15;text-decoration:underline}
+.numerada small {align-self:start;font-size:var(--tm1);font-weight:700}
+@media(min-width:760px) {
+  .placar .painel-voos {padding-top:48px}
+  .torcida,.gente {grid-column:1/-1}
+  [data-aba=titulo] .torcida[hidden] {min-height:113px}
+  .torcida strong {max-width:none;font-size:var(--t2)}
+  .torcida p {font-size:17px}
+  .gente ul {grid-template-columns:repeat(4,auto);gap:24px 40px;min-height:88px}
+  .outras {margin-top:16px}
+  .outras .opcoes {min-height:44px}
+  .outras .opcoes button {font-size:17px}
+  .listas {padding-bottom:128px}
+  .listas .par {gap:24px;margin-top:16px}
+  .lista {padding:32px 24px}
+  .lista h3 {font-size:var(--t2)}
+  .numerada .numero {font-size:var(--t5)}
+}
+
+.embarque {padding-block:24px 80px}
+.embarque h1 {font-size:clamp(32px,4vw,56px)}
+.minha-posicao strong {font-size:clamp(58px,8vw,92px)}
+.placar .painel-voos {border:0;box-shadow:none;border-radius:0;background-image:none}
+.quadro table {border-spacing:0 3px}
+.quadro tr:first-child td {border-bottom:3px solid var(--ouro)}
+.regra {text-align:left;justify-items:start;max-width:760px;margin:auto;padding:32px 20px}

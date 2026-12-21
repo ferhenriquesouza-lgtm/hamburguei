@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Hamburguei | O verdadeiro guia do hambúrguer perfeito.</title>
+  <meta name="description" content="Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.">
+  <meta property="og:title" content="Hamburguei | O verdadeiro guia do hambúrguer perfeito.">
+  <meta property="og:description" content="Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.">
+  <meta property="og:image" content="img/Compartilhamento.jpg">
+  <link rel="icon" href="img/simbolo.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const nome of ['baloo-2-latin-800-normal','nunito-latin-700-normal']) {
+        const link = Object.assign(document.createElement('link'), {
+          rel:'preload', as:'font', type:'font/woff2', href:'fontes/'+nome+'.woff2', crossOrigin:'anonymous'
+        });
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/escala.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <script src="dados/exemplo.js" defer></script>
+  <script src="js/carimbo.js" defer></script>
+  <script src="js/portal.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+</head>
+<body data-tela="inicio" id="topo">
+<div class="faixa">Guia em preparação · conteúdo ilustrativo</div>
+<header class="topo miolo"></header>
+<main>
+  <section class="frase">
+        <h1>O verdadeiro guia do hambúrguer perfeito.</h1>
+        <p>Quem dá a nota é quem foi lá e comeu, e cada casa vira um carimbo no seu passaporte.</p>
+        <button class="botao chapa" data-cta="principal" data-abrir="criar"><span data-icon="passaporte"></span>Quero o meu passaporte</button>
+  </section>
+  <figure class="viagem">
+        <div class="postal">
+          <img class="foto" src="img/fotos/ensaio-capa-800.jpg" srcset="img/fotos/ensaio-capa-800.jpg 800w, img/fotos/ensaio-capa-1600.jpg 1600w" sizes="(min-width: 760px) min(42vw, 510px), 100vw" width="800" height="533" alt="Duplo do Trilho com duas carnes na chapa, cheddar derretido e cebola dourada no pão com gergelim" fetchpriority="high">
+        </div>
+        <figcaption class="disco"><span class="selo carimba" style="--giro:0deg" data-selo></span></figcaption>
+  </figure>
+  <section class="miolo semana" id="semana">
+    <h2>Essa semana no Hamburguei</h2>
+    <div class="fileira mosaico" tabindex="0" role="group" aria-label="Destaques da semana"></div>
+  </section>
+  <div class="miolo rede">
+    <section id="pessoal">
+      <h2>O que o pessoal anda comendo</h2>
+      <section id="perto">
+        <h2>Perto de você</h2>
+        <form class="busca-dupla procura" action="explorar.html" method="get" role="search">
+          <div class="linha"><span data-icon="lupa"></span><input name="nome" type="search" aria-label="Qual casa você procura?" placeholder="Nome da casa" autocomplete="off"></div>
+          <div class="linha"><span data-icon="pin"></span><input name="cidade" type="search" list="cidades" aria-label="Buscar por cidade" placeholder="Cidade ou estado" value="Andradina, SP" autocomplete="off"></div>
+          <datalist id="cidades"></datalist>
+          <div class="acoes">
+            <button class="botao" type="submit" data-cta="procurar">Procurar</button>
+            <button class="texto-link" type="button" data-cta="onde">Usar minha localização</button>
+          </div>
+        </form>
+        <div class="fileira arredores" tabindex="0" role="group" aria-label="Casas de Andradina"></div>
+        <a class="texto-link" data-cta="explorar" href="explorar.html">Ver todas de Andradina</a>
+      </section>
+      <section id="clube" class="vale">
+        <h2>Fritas por conta da casa na Chapa do Trilho</h2>
+        <p>É o agrado de dezembro pra quem é do clube, e cada parceira tem o seu.</p>
+        <a class="texto-link" data-cta="clube" href="clube.html">Conhecer o clube</a>
+      </section>
+      <a class="texto-link" data-cta="posts" href="comunidade.html#fotos">Ver mais posts de Andradina</a>
+    </section>
+    <aside hidden><div class="placar-lateral">
+      <h2>Título de dezembro</h2>
+      <p></p>
+      <a class="texto-link" href="ranking.html?tipo=casas">Ver a disputa</a>
+    </div></aside>
+  </div>
+  <section class="donos miolo">
+    <div class="dono">
+      <h2>Tem uma hamburgueria?</h2>
+      <p>A sua casa já está no guia. Assumir a página é de graça e vem com a placa do QR Code pro balcão. Pagar só faz a casa aparecer mais, porque a nota quem dá é o pessoal.</p>
+      <a class="texto-link" data-cta="assumir" href="para-hamburguerias.html">Assumir a página da minha casa</a>
+    </div>
+    <div id="quem">
+      <figure class="vaga folha"><img src="img/simbolo.svg" width="56" height="56" alt="" loading="lazy"></figure>
+      <div><h2>Quem começou isso</h2>
+        <p>Foi o Fernando, dono de hamburgueria em Andradina, SP. Ele aprendeu no balcão que quem dá a nota é o cliente.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="rodape noite"></footer>
+</body>
+</html>

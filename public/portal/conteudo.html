@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Faço em casa | Receitas da comunidade do Hamburguei</title>
+  <meta name="description" content="Na comunidade Faço em casa: aprende a dourar a cebola do Duplo do Trilho, pega os truques do caderno e confere as novidades das casas.">
+  <meta property="og:title" content="Faço em casa | Receitas da comunidade do Hamburguei">
+  <meta property="og:description" content="Na comunidade Faço em casa: aprende a dourar a cebola do Duplo do Trilho, pega os truques do caderno e confere as novidades das casas.">
+  <meta property="og:image" content="img/Compartilhamento.jpg">
+  <link rel="icon" href="img/simbolo.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const nome of ['baloo-2-latin-800-normal','nunito-latin-700-normal']) {
+        const link = Object.assign(document.createElement('link'), {
+          rel:'preload', as:'font', type:'font/woff2', href:'fontes/'+nome+'.woff2', crossOrigin:'anonymous'
+        });
+        document.head.append(link);
+      }
+      // O fio de ondas do painel é a maior peça da primeira tela: pedir cedo adianta a primeira pintura completa.
+      document.head.append(Object.assign(document.createElement('link'), {rel:'preload', as:'image', href:'img/fio-ondas.svg', fetchPriority:'high'}));
+    }
+  </script>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/escala.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/conteudo.css">
+  <script src="dados/exemplo.js" defer></script>
+  <script src="js/carimbo.js" defer></script>
+  <script src="js/portal.js" defer></script>
+  <script src="js/conteudo.js" defer></script>
+</head>
+<body data-tela="conteudo" id="topo">
+<div class="faixa">Guia em preparação · conteúdo ilustrativo</div>
+<header class="topo miolo"></header>
+<main>
+  <section class="painel noite capa-turma">
+    <div class="folha caderneta">
+      <img class="foto" width="800" height="533" src="img/fotos/ensaio-queijo-800.jpg" srcset="img/fotos/ensaio-queijo-800.jpg 800w, img/fotos/ensaio-queijo-1600.jpg 1600w" sizes="(min-width:760px) 550px, 96vw" alt="Mão colocando uma fatia de cheddar sobre a carne na chapa de aço" fetchpriority="high">
+      <div class="centro">
+        <h1 data-valor="caseira.nome">Faço em casa</h1>
+        <p data-valor="caseira.frase">Hoje na chapa, cebola dourada sem açúcar.</p>
+        <p class="membros"><span><span data-valor="caseira.membrosTexto">1.530</span> membros</span></p>
+        <a href="#receita" class="botao chapa" data-cta="principal">Ver receita</a>
+        <a class="texto-link" data-cta="comunidades" href="comunidades.html">Ver todas as comunidades</a>
+      </div>
+    </div>
+  </section>
+  <section class="miolo par manchete" id="receita">
+    <figure><img class="foto" width="800" height="533" src="img/fotos/ensaio-duplo-800.jpg" srcset="img/fotos/ensaio-duplo-800.jpg 800w, img/fotos/ensaio-duplo-1600.jpg 1600w" sizes="(min-width:760px) 550px, 92vw" alt="Espátula com duas carnes, cheddar e cebola dourada sobre a base do pão na chapa" loading="lazy" decoding="async"><span class="etiqueta assunto">Receita</span><button class="video" type="button" data-abrir="video" data-destino="#preparo"><span data-icon="video"></span>vídeo · 1 min</button></figure>
+    <div class="centro">
+      <h2 data-valor="receita.nome"></h2>
+      <p>Cebola dourada na chapa</p>
+    </div>
+  </section>
+  <section class="miolo preparo centro" id="preparo">
+    <h2>Modo de preparo</h2>
+    <span class="etiqueta"><span data-icon="relogio"></span><span data-valor="receita.tempo"></span> · <span data-valor="receita.rendimento"></span></span>
+    <div class="anotacoes">
+      <div><h3>Ingredientes</h3><p data-valor="receita.ingredientes"></p></div>
+      <div><h3>Na chapa</h3><p data-valor="receita.preparo"></p></div>
+    </div>
+    <a class="texto-link" href="hamburgueria.html#pedidos" data-cta="duplo">Ver o hambúrguer que leva essa cebola</a>
+  </section>
+  <section class="painel folha caderno">
+    <div class="miolo centro">
+      <h2>Mais do caderno</h2>
+      <div class="recortes"></div>
+    </div>
+  </section>
+  <section class="noite painel noticias">
+    <div class="miolo centro">
+      <h2>2 novidades de dezembro</h2>
+      <div class="novidades"></div>
+    </div>
+  </section>
+</main>
+<footer class="rodape noite"></footer>
+</body>
+</html>
