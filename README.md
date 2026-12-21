@@ -12,12 +12,13 @@ CNAME, `@` e `www` → `hamburguei.pages.dev`. Esta pasta é um repositório git
 `GITHUB_PAT_HAMBURGUEI` do chaves.env do Fernando (`GIT_ASKPASS`, nunca na URL do remote).
 
 ## O que tem aqui
-- `public/`: a página (`index.html`, `css/site.css`, `js/site.js`, `js/carimbo.js` que é cópia do
-  gerador da marca, `img/` com os carimbos em PNG/WebP e o `og.jpg`).
+- A pasta `public/` contém a página, o admin, as fontes locais e os arquivos vetoriais da marca em `img/`.
+  O gerador em `public/js/carimbo.js` inclui o desenho completo e a redução usada nos selos do admin.
 - `functions/api/lista.js`: a lista de espera, função do Cloudflare Pages que grava no D1.
 - `migrations/0001_lista.sql`: a tabela `lista`. `wrangler.toml`: a configuração do Pages e do D1.
-- `gera-imagens.cjs` e `og.html`: geram os carimbos e a imagem do link a partir da marca
-  (`node gera-imagens.cjs`; precisa do Playwright da Ratoeira e do ffmpeg).
+- Rode `node gera-imagens.cjs` para atualizar os PNG e WebP dos carimbos e a imagem de compartilhamento
+  de `og.html`. O gerador usa Playwright com Chromium e ffmpeg. A variável `CHROMIUM_PATH` permite
+  indicar um Chromium já instalado. A geração usa os arquivos do próprio site.
 - `chicote/`: a ficha, as medidas, a composição, os prompts de imagem e a chicotada (medição).
 
 ## Ver localmente

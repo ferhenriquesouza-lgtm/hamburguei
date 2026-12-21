@@ -10,6 +10,7 @@
 <meta property="og:title" content="Hamburguei: o passaporte do hambúrguer">
 <meta property="og:description" content="Cada hamburgueria visitada vira um carimbo. Entra na lista de espera e ganha o carimbo nº 1, o de fundador.">
 <meta property="og:image" content="https://hamburguei.com.br/img/og.jpg">
+<meta property="og:image:alt" content="Hamburguei. Cada hamburgueria visitada vira um carimbo. Selo de fundador nº 1.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://hamburguei.com.br/">
@@ -27,7 +28,7 @@
 <body>
 
 <header class="topo">
-  <a class="marca" href="#inicio" aria-label="Hamburguei, início"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg><span>Hamburguei</span></a>
+  <a class="marca" href="#inicio" aria-label="Hamburguei, início"><img src="img/logo-principal.svg" width="234" height="36" alt="Hamburguei"></a>
   <a class="botao secundario pequeno" href="#lista" data-cta="topo">Entra na lista</a>
 </header>
 
@@ -38,9 +39,8 @@
     <div class="miolo hero-grade">
       <div class="hero-texto">
         <div class="hero-capa">
-          <svg class="hero-brasao" viewBox="0 0 24 24" aria-hidden="true" width="150" height="150"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
           <h1 id="titulo">Cada hamburgueria visitada vira um carimbo.</h1>
-          <p class="apoio">O guia está chegando. Entra na lista e ganha o carimbo nº&nbsp;1, de fundador.</p>
+          <p class="apoio">O passaporte do hambúrguer está chegando. Entra na lista e ganha o carimbo nº&nbsp;1, de fundador.</p>
         </div>
         <form id="lista" class="lista dados" data-tipo="visitante" action="/api/lista" method="post" novalidate>
           <div class="campos">
@@ -62,8 +62,8 @@
           <span class="num-pag" data-t="14"></span>
         </div>
         <div class="passaporte-capa">
-          <svg class="simbolo-ouro" viewBox="0 0 24 24" width="140" height="140"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
-          <span class="capa-nome" data-t="Hamburguei"></span>
+          <img class="simbolo-ouro" src="img/simbolo-ouro.svg" alt="">
+          <img class="capa-nome" src="img/nome-ouro.svg" alt="">
           <span class="capa-titulo" data-t="passaporte do hambúrguer"></span>
           <span class="chip"></span>
         </div>
@@ -76,7 +76,7 @@
     <div class="miolo estreito centro">
       <h2 id="t-historia" class="declaracao centro"><span>Quem acha é quem come.</span> <span class="apagada">Quem diz qual hambúrguer vale a viagem é quem foi lá.</span></h2>
       <p class="historia-texto centro">Cada visita vira um carimbo, e só dá nota quem tem o carimbo da casa. A hamburgueria pode pagar pra aparecer mais, mas a nota ela só ganha de quem esteve lá.</p>
-      <p class="assinatura centro"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>Fernando, dono de hamburgueria em Andradina, SP</p>
+      <p class="assinatura centro"><img src="img/simbolo-ouro.svg" alt="">Fernando, dono de hamburgueria em Andradina, SP</p>
     </div>
     <picture class="selo-costura"><source srcset="img/carimbos/fundador.webp" type="image/webp"><img src="img/carimbos/fundador.png" width="480" height="480" alt="Carimbo de fundador do Hamburguei, nº 1" loading="lazy" decoding="async"></picture>
   </section>
@@ -195,7 +195,7 @@
           <div class="par"><dt>Quando lança?</dt><dd>Primeiro em cidades com parceiras. Quem está na lista fica sabendo antes de todo mundo.</dd></div>
           <div class="par"><dt>Quem faz isso?</dt><dd>
             <div class="ficha">
-              <div class="ficha-foto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg></div>
+              <div class="ficha-foto" aria-hidden="true"><img width="62" src="img/simbolo-principal.svg" alt=""></div>
               <p>Fernando, dono de hamburgueria em Andradina, SP. Montou o Hamburguei porque queria um guia que fosse um jogo.</p>
             </div>
           </dd></div>
@@ -219,6 +219,7 @@
       <p class="aviso" role="status" aria-live="polite"></p>
     </form>
     <div class="canhoto">
+      <img class="marca-rodape" src="img/logo-capa.svg" width="230" height="36" alt="Hamburguei">
       <p class="pratico"><a href="https://www.instagram.com/guiahamburguei" rel="noopener">Instagram @guiahamburguei</a> <span>Andradina, SP</span> <a href="#hamburgueria">Tem uma hamburgueria? Cadastra aqui</a></p>
       <p class="legal">Seus dados só servem pra avisar do lançamento. Nada de spam. <a href="#privacidade">Privacidade</a></p>
       <p class="legal menor" id="privacidade">Privacidade: guardamos o WhatsApp e a cidade que você digitou, só pra avisar do lançamento do Hamburguei. Pediu pra sair, apagamos. Hamburguei, 2026.</p>

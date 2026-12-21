@@ -3,27 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>og · Hamburguei</title>
+<link rel="stylesheet" href="public/css/fontes.css">
 <style>
-  @font-face { font-family: "Baloo 2"; src: url("../marca/fontes/Baloo2.ttf"); font-weight: 400 800; }
-  @font-face { font-family: "Nunito"; src: url("../marca/fontes/Nunito.ttf"); font-weight: 200 1000; }
-  @font-face { font-family: "Barlow Condensed"; src: url("../marca/fontes/BarlowCondensed-Bold.ttf"); font-weight: 700; }
   html, body { margin: 0; }
   body { width: 1200px; height: 630px; overflow: hidden; background-color: #F2EEE5; background-image: radial-gradient(70% 60% at 10% 0%, rgb(217 164 65 / .18), transparent 70%), repeating-linear-gradient(0deg, rgb(28 43 74 / .045) 0 1px, transparent 1px 9px); color: #1C2B4A; font-family: "Nunito", sans-serif; position: relative; }
-  .marca { position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 14px; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 44px; }
-  .marca svg { width: 46px; height: 46px; }
-  h1 { position: absolute; left: 72px; top: 160px; width: 640px; margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.02; letter-spacing: -0.015em; }
-  p { position: absolute; left: 72px; top: 452px; width: 560px; margin: 0; font-size: 26px; line-height: 1.35; }
+  .marca { position: absolute; left: 72px; top: 68px; width: 300px; }
+  h1 { position: absolute; left: 72px; top: 180px; width: 640px; margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.02; letter-spacing: -0.015em; }
+  p { position: absolute; left: 72px; top: 405px; width: 560px; margin: 0; font-size: 26px; line-height: 1.35; }
   .selo { position: absolute; right: 84px; top: 125px; width: 380px; height: 380px; }
   .site { position: absolute; left: 72px; bottom: 44px; font-weight: 700; font-size: 24px; }
 </style>
 </head>
 <body>
-  <div class="marca"><svg viewBox="0 0 24 24" fill="#C62F2B"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>Hamburguei</div>
+  <img class="marca" src="public/img/logo-principal.svg" alt="Hamburguei">
   <h1>Cada hamburgueria visitada vira um carimbo.</h1>
   <p>O passaporte do hambúrguer está chegando. Entra na lista e ganha o carimbo nº 1.</p>
   <div class="selo" id="selo"></div>
   <div class="site">hamburguei.com.br</div>
-  <script src="../marca/carimbo/carimbo.js"></script>
+  <script src="public/js/carimbo.js"></script>
   <script>document.getElementById('selo').innerHTML = carimboHamburguei({ nome: 'HAMBURGUEI', cidade: 'SUA CIDADE', data: 'FUNDADOR', num: 1, tam: 380, rot: -8, semente: 7 });</script>
 </body>
 </html>

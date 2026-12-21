@@ -65,7 +65,7 @@ propósito); 13 e 14 só em rótulo, etiqueta e eixo do gráfico.
 - Faixa de capa (`.faixa.capa`): marca dourada e Sair (`.botao.secundario.claro.pequeno`) em cima; título,
   hora e Atualizar à esquerda; o placar à direita (número dourado, "cadastros", a quebra pessoas e
   hamburguerias).
-- Entrar (`.entrar.capa`): a capa com o símbolo dourado e, dentro, a página de dados (`.entrar-pagina`)
+- Entrar (`.entrar.capa`): a capa com a marca em dourado e papel (`logo-capa.svg`) e a página de dados (`.entrar-pagina`)
   com o campo, "Mostrar a senha", o botão e a faixa de leitura no pé.
 - Botão principal (`.botao.principal`): vermelho, letra papel, 52px, verbo ("Entrar", "Baixar planilha").
 - Botão secundário (`.botao.secundario.pequeno`): contorno de 2px, 44px ("Sair", "Chamar").

@@ -7,9 +7,7 @@
 <title>Admin do Hamburguei</title>
 <meta name="theme-color" content="#1C2B4A">
 <link rel="icon" href="/img/simbolo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="/css/fontes.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/admin/admin.css">
 <script src="/js/carimbo.js" defer></script>
@@ -23,7 +21,7 @@
 
   <!-- entrar: a capa do passaporte com a página de dados -->
   <section class="entrar capa" id="entrar" hidden aria-labelledby="t-entrar">
-    <svg class="entrar-simbolo" viewBox="0 0 24 24" aria-hidden="true" width="72" height="72"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg>
+    <img class="entrar-simbolo" src="/img/logo-capa.svg" alt="Hamburguei">
     <h1 id="t-entrar">Entrar no admin.</h1>
     <p class="sub">A lista de espera do Hamburguei só abre com a senha.</p>
     <form id="form-entrar" class="entrar-pagina" novalidate>
@@ -42,7 +40,7 @@
   <section class="lista-espera" id="painel" hidden aria-labelledby="t-lista">
     <header class="faixa capa">
       <div class="faixa-topo">
-        <a class="marca-capa" href="/" aria-label="Hamburguei, ir pro site"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M3.51 9A9 9 0 0 1 20.49 9z"/><path d="M3.13 10.5A9 9 0 0 0 3.03 12.75H20.97A9 9 0 0 0 20.87 10.5z"/><path d="M3.29 14.25A9 9 0 0 0 20.71 14.25z"/></svg><span>Hamburguei</span></a>
+        <a class="marca-capa" href="/" aria-label="Hamburguei, ir pro site"><img src="/img/logo-capa.svg" width="220" height="34" alt="Hamburguei"></a>
         <button class="botao secundario claro pequeno" type="button" id="sair">Sair</button>
       </div>
       <div class="faixa-miolo">
