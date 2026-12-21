@@ -104,3 +104,12 @@ principal (88px de altura com a área segura).
   infinito, e tudo some com `prefers-reduced-motion`.
 - Sem foto de comida: a marca proíbe foto de banco e comida feita por IA; as fotos reais estão pedidas ao
   Fernando (`prompts.md`) e entram na página de dentro do passaporte quando chegarem.
+
+## Versão 2.1: identidade 02 (2026-12-21)
+A identidade 02 ("Check-in", `../../marca/identidade-02/`) troca o símbolo (o hambúrguer com o sinal de
+check-in, também no H do nome), desenha a capa em SVG (`img/capa.svg` no desktop, `img/capa-pequena.svg`
+na tela pequena), redesenha os carimbos e passa as fontes pra dentro do site (`css/fontes.css`, licença
+OFL em `fontes/`). Capítulos, costuras e porquês continuam os de cima.
+- **Celular (ajuste de 2026-12-21):** o formulário vem antes do passaporte (`.passaporte { order: 2 }`
+  abaixo de 900px). Com o passaporte antes, o botão principal caía em 734 a 786px, fora da dobra de
+  640px; agora fica em 506 a 558px (portão `cta-360`).

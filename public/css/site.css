@@ -135,6 +135,8 @@ body:has(> .topo) { background: var(--papel); padding-top: 0; }
   .hero-capa { text-align: center; }
   .hero-capa .apoio { margin-inline: auto; line-height: 1.35; text-wrap: pretty; }
   .dados { order: 1; }
+  /* o passaporte vem depois do formulário: o botão principal precisa caber na primeira tela de 360×640 */
+  .passaporte { order: 2; margin-top: var(--e5); }
 }
 .dados {
   --pad: clamp(16px, 4.5vw, 24px);
