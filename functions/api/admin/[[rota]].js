@@ -3,6 +3,8 @@
 // com uma chave que nasce da senha e do SAL: trocar a senha derruba todas as sessões abertas.
 // Sem ADMIN_SENHA, o admin fica desligado (503).
 
+import plataforma from '../../../admin-privado/plataforma.txt';
+
 const COOKIE = 'hb_admin';
 const SESSAO_DIAS = 30;
 const ERRADAS_POR_ENDERECO = 5; // em 15 minutos
@@ -135,6 +137,14 @@ export async function onRequest({ request, env, params }) {
     if (rota === 'entrar' && metodo === 'POST') return await entrar(request, env);
     if (rota === 'sair' && metodo === 'POST') return sair(request);
     if (!(await sessaoValida(env, request))) return json({ ok: false, erro: 'entrar' }, 401);
+    if (rota === 'plataforma.js' && metodo === 'GET') {
+      return new Response(plataforma, { headers: { ...BASE, 'Content-Type': 'text/javascript; charset=utf-8',
+        'Cross-Origin-Resource-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff' } });
+    }
+    if (rota === 'resumo' && metodo === 'GET') {
+      const total = await env.DB.prepare('SELECT COUNT(*) AS total FROM lista').first('total');
+      return json({ ok: true, total });
+    }
     if (rota === 'lista' && metodo === 'GET') return await lista(env);
     if (rota === 'planilha' && metodo === 'GET') return await planilha(env);
     return json({ ok: false, erro: 'rota' }, 404);

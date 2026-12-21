@@ -1,0 +1,8 @@
+/* Tokens da marca Hamburguei. Fonte de verdade: design-guide.md (2026-12-19). Não escreva cor nem fonte fora daqui. */
+:root {
+  /* cores · paleta Passaporte */
+  --papel-do-passaporte: #F2EEE5;
+  --marinho-da-capa: #1C2B4A;
+  --vermelho-carimbo: #C62F2B;
+  --dourado-da-capa: #D9A441;
+}

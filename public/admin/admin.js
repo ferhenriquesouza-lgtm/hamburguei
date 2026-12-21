@@ -176,6 +176,10 @@
     });
     desenharDias();
     desenharLista();
+    if (new URLSearchParams(location.search).get('destino') === 'plataforma') {
+      location.replace('/admin/plataforma/');
+      return;
+    }
     mostrar('painel');
   }
 

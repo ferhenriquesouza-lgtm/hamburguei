@@ -1,0 +1,159 @@
+const $=s=>document.querySelector(s), main=$('main'), panel=$('dialog');
+const titles=['Visão geral','Hamburguerias','Usuários','Carimbos','Ranking','Comunidades','Clube','Financeiro','Publicidade','Vitrine','Conteúdo','Configurações'];
+const ids='inicio hamburguerias usuarios carimbos ranking comunidades clube financeiro publicidade vitrine conteudo configuracoes'.split(' ');
+const paths=[
+'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'M4 11v10h16V11M2 9l3-6h14l3 6q-2 5-5 1-3 4-5 0-3 4-5 0-3 4-5-1M9 21v-6h6v6',
+'M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 15q4 1 3 6',
+'M4 17v-3q0-2 3-2h2V9a4 4 0 1 1 6 0v3h2q3 0 3 2v3zM5 21h14',
+'M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 6M18 5h4q0 7-5 6M12 14v6M8 21h8',
+'M4 4h16v13H9l-5 4zM8 9h8M8 13h4',
+'M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6M15 6v2m0 3v2m0 3v2',
+'M20 8V4H5a2 2 0 0 0 0 4h16v12H3V6M21 12h-6v4h6',
+'M3 9h6l11-5v16L9 15H3zM8 15l2 6H6l-2-6M9 9v6',
+'M4 7h16l1 14H3zM9 10V6a3 3 0 0 1 6 0v4',
+'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',
+'M3 6h4m4 0h10M3 17h10m4 0h4M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+'M4 6h16M4 12h16M4 18h16','M9 5l7 7-7 7','M5 5l14 14M19 5L5 19','M4 5h16v16H4zM8 3v4m8-4v4M4 10h16'];
+function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'}
+const names=['Chapa do Trilho','Pátio do Gergelim','Chapa da Porteira','Curva do Ipê','Janela do Cerrado','Viaduto da Chapa'];
+const images=['duplo','patio','porteira','ipe','janela','viaduto'];
+const cities=['Andradina, SP','Andradina, SP','Andradina, SP','Araçatuba, SP','Campo Grande, MS','São Paulo, SP'];
+const places=names.map((n,i)=>[n,cities[i],[284,215,168,342,391,533][i]+' carimbos','Ativa']);
+const people=['Lia M.','Dani P.','Iara S.','Caio R.','Bia A.'];
+const base=[[],
+[...places,['Brasa da Vila','Araçatuba, SP','Cadastro novo','Pendente','Pedido de inclusão com cardápio e foto da fachada. Responsável de exemplo, Paula S.'],['Balcão 15','Bauru, SP','Cadastro novo','Pendente','Cadastro sem horário de funcionamento.']],
+people.map((n,i)=>[n,cities[i],[6,8,7,5,7][i]+' casas','Ativo','Passaporte HG-00'+(i+1)+' · dezembro de 2026']),
+people.map((n,i)=>[n,names[i],i?'QR do balcão':'Nota fiscal',i?'Validado':'Pendente',i?'Leitura única às 19h0'+i:'A mesma nota apareceu duas vezes em 4 minutos. Confira antes de validar.']),
+places.map((r,i)=>[r[0],r[1],[96,78,61,142,158,193][i]+' votos','Na disputa','Votação de dezembro · '+r[2]+'. Apenas visitantes com carimbo participam.']),
+[['Andradina come hambúrguer','Comentário denunciado','312 membros','Pendente','“Clique no meu perfil pra ganhar um lanche.” Motivo da denúncia — possível spam.'],['Faço em casa','Receita da semana','1.530 membros','Visível','Cebola dourada na chapa, sem açúcar.'],['Devotos da cebola dourada','Foto do mês','688 membros','Visível','Foto de um duplo com cebola.']],
+[['Fritas por conta da casa',names[0],'86 resgates','Ativo','Na compra de um hambúrguer no salão. Válido até 31/12.'],['Segundo lanche pela metade',names[3],'39 resgates','Ativo','Desconto no lanche de menor valor.'],['Plano mensal','Assinaturas','342 assinantes','Ativo','Renovação mensal simulada.']],
+[['Clube mensal','21 dez · 98 cobranças','R$ 1.950,20','Recebido'],['Destaques','20 dez · 3 campanhas','R$ 897,00','Recebido'],['Clube mensal','19 dez · 2 cobranças','R$ 39,80','Em atraso'],['Parceiras','17 dez · 1 cobrança','R$ 299,00','A receber']],
+[['Combo do Trilho','Busca · patrocinado','1.420 impressões','Ativa','84 cliques · 14 a 27 de dezembro.'],['Festival de fritas','Mapa · patrocinado','920 impressões','Pausada','52 cliques · 15 a 31 de dezembro.']],
+[['Espátula de inox','Mercado Livre','345 cliques','Ativo'],['Prensa para smash','Mercado Livre','217 cliques','Ativo'],['Chapa de ferro','Mercado Livre','124 cliques','Pausado']],
+[['Cebola dourada sem açúcar','Receita · Faço em casa','1 min','Publicado','Doure a cebola em fogo baixo. Quando começar a grudar, solte o fundo da chapa com um pouco de água.'],['Duplo do Trilho','Matéria · Andradina','4 min','Rascunho','Duas carnes, cheddar e cebola. A gente acompanhou o preparo na Chapa do Trilho.']],
+[['Aprovar novas casas','Equipe de cadastro','Permissão','Ativada','Permite que a equipe revise novos cadastros.'],['Ver pagamentos','Equipe financeira','Permissão','Ativada'],['Um carimbo por casa ao dia','Passaporte','Regra','Ativada'],['Revisão de denúncias','Moderação','Regra','Ativada']]];
+const actions=[{}, {Pendente:['Ativa','Recusada'],Ativa:['Suspensa'],Suspensa:['Ativa'],Recusada:['Pendente']},{Ativo:['Bloqueado'],Bloqueado:['Ativo']},{Pendente:['Validado','Recusado'],Validado:['Recusado'],Recusado:['Pendente']},{'Na disputa':['Em revisão'],'Em revisão':['Na disputa']},{Pendente:['Oculto','Visível'],Visível:['Oculto'],Oculto:['Visível']},{Ativo:['Pausado'],Pausado:['Ativo']},{'Em atraso':['Recebido'],'A receber':['Recebido'],Recebido:['Em análise'],'Em análise':['Recebido']},{Ativa:['Pausada'],Pausada:['Ativa']},{Ativo:['Pausado'],Pausado:['Ativo']},{Publicado:['Rascunho'],Rascunho:['Publicado']},{Ativada:['Desativada'],Desativada:['Ativada']}];
+const verbs={Ativa:'Ativar',Recusada:'Recusar',Suspensa:'Suspender',Pendente:'Reabrir',Bloqueado:'Bloquear',Ativo:'Ativar',Validado:'Validar',Recusado:'Recusar','Em revisão':'Revisar votos','Na disputa':'Voltar à disputa',Oculto:'Ocultar',Visível:'Manter visível',Pausado:'Pausar',Recebido:'Marcar como recebido','Em análise':'Revisar',Pausada:'Pausar',Rascunho:'Retirar do ar',Publicado:'Publicar na demo',Ativada:'Ativar',Desativada:'Desativar'};
+const key='hamburguei-admin-demo-v1';
+let data=structuredClone(base),page=0,range=7,metric=0,query='',statusFilter='',city='Andradina, SP',timer;
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+function notify(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3000)}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));notify('Demonstração atualizada neste navegador.')}catch{notify('Alteração válida só até recarregar.')}}
+const count=n=>n.toLocaleString('pt-BR'), money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function pending(){return [1,3,5].flatMap(k=>data[k].map((r,i)=>[k,i,r]).filter(a=>a[2][3]==='Pendente'))}
+function nav(){
+$('#side').innerHTML='<a class="brand" href="#inicio"><img src="/admin/plataforma/logo-principal.svg" alt="Hamburguei"></a><nav>'+titles.map((t,i)=>((({1:'Plataforma',6:'Negócio',10:'Gestão'})[i])?'<small>'+({1:'Plataforma',6:'Negócio',10:'Gestão'})[i]+'</small>':'')+'<a href="#'+ids[i]+'" '+(i===page?'aria-current="page"':'')+'>'+icon(i)+t+'</a>').join('')+'</nav><div class="who"><b>F</b><div>Fernando<br><span>Super Admin</span></div></div>';
+$('#menu').innerHTML=icon(12);
+}
+const series=[
+[86,113,94,147,138,178,215],[114,125,120,173,158,206,228],[6,8,5,12,10,13,18],[695,822,724,1030,912,1320,1576]];
+const labels=['Carimbos','Novos usuários','Novas casas','Receita'];
+function values(k,prev=false){
+if(range===7&&!prev)return series[k];
+return Array.from({length:range},(_,i)=>Math.round(series[k][i%7]*(prev ? .75 : .96)*(1+Math.sin(i*2+k)*.14)))}
+const total=a=>a.reduce((s,x)=>s+x,0);
+const fmt=(n,k)=>k===3?money(n):count(n);
+const stamp=i=>new Date(Date.UTC(2026,11,22-range+i)).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'}).replace(' de ',' ').replace('.','');
+function dashboard(){
+let queue=pending();
+main.innerHTML='<div class="heading"><h1>Visão geral</h1><label class="period">'+icon(15)+'<select id="period" aria-label="Período">'+[7,14,30].map(d=>'<option '+(range===d?'selected':'')+' value="'+d+'">Últimos '+d+' dias</option>').join('')+'</select></label></div>'+
+'<div class="stats">'+labels.map((l,k)=>{
+let n=total(values(k)),delta=Math.round((n/total(values(k,true))-1)*100);
+return '<button data-metric="'+k+'" aria-pressed="'+(metric===k)+'">'+icon([3,2,1,7][k])+l+'<strong>'+fmt(n,k)+'</strong><span>↗ '+delta+'%</span> <small>vs. anterior</small></button>'}).join('')+'</div>'+
+'<div class="grid"><section class="chart"><h2>'+labels[metric]+' por dia</h2><div class="legend"><span>'+stamp(0)+' a '+stamp(range-1)+'</span><span>Período anterior</span></div><div id="plot"></div><details><summary>Conferir valores por dia</summary><table><thead><tr><th>Dia</th><th>Atual</th><th>Anterior</th></tr></thead><tbody>'+values(metric).map((v,i)=>'<tr><td>'+stamp(i)+'</td><td>'+fmt(v,metric)+'</td><td>'+fmt(values(metric,true)[i],metric)+'</td></tr>').join('')+'</tbody></table></details></section>'+
+'<section class="queue"><h2>Para revisar <em>'+queue.length+'</em></h2>'+queue.map(([k,i,r])=>'<button data-row="'+k+','+i+'">'+icon(k)+'<div><b>'+r[0]+'</b><small>'+({1:'Nova hamburgueria',3:'Possível duplicidade',5:'Denúncia de spam'})[k]+'</small></div>'+icon(13)+'</button>').join('')+(queue.length?'':'<p>Tudo revisado por hoje.</p>')+'</section></div>'+
+'<section class="top"><div class="heading"><h2>Mais votadas em Andradina</h2><a href="#ranking">Ver ranking →</a></div>'+rankingRows(true)+'</section>';
+$('#period').onchange=e=>{range=+e.target.value;dashboard()};
+plot();
+}
+function plot(){
+const root=$('#plot'),w=root.clientWidth,h=194,offset=metric===3?68:32;
+const a=values(metric),b=values(metric,true),unit=metric===3?100:metric===2?1:10,max=Math.ceil(Math.max(...a,...b)/(4*unit))*4*unit;
+const x=i=>offset+(w-offset-20)*i/(range-1),y=v=>h-8-(h-20)*v/max;
+const line=arr=>arr.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+let svg='<svg width="100%" height="226" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#C62F2B" stop-opacity=".16"/><stop offset="1" stop-color="#C62F2B" stop-opacity="0"/></linearGradient></defs>';
+for(let i=0;i<=4;i++){let v=max*i/4;svg+='<path d="M'+offset+' '+y(v)+'H'+w+'" stroke="currentColor" opacity=".12"/><text x="0" y="'+(y(v)+4)+'">'+fmt(v,metric)+'</text>'}
+svg+='<path fill="url(#fade)" d="'+line(a)+'V'+y(0)+'H'+offset+'Z"/><path d="'+line(b)+'" stroke="#D9A441" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/><path d="'+line(a)+'" stroke="#C62F2B" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+a.forEach((v,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(range===7?4:2)+'" fill="#C62F2B"/>';if(i===range-1||i%(Math.ceil(range/(w<460?4:7)))===0&&i<range-1-(range>7?2:0))svg+='<text text-anchor="middle" x="'+x(i)+'" y="214">'+stamp(i)+'</text>'});
+root.innerHTML=svg+'</svg>'+a.map((v,i)=>'<span aria-hidden="true" class="point" style="left:'+x(i)+'px;top:'+y(v)+'px" aria-label="'+stamp(i)+' · '+fmt(v,metric)+'"><span>'+stamp(i)+' · '+fmt(v,metric)+'</span></span>').join('');
+}
+function photo(name,k){
+let i=names.indexOf(name);
+return i>=0?'<img class="thumb" src="/admin/plataforma/'+images[i]+'.jpg" alt="">':'<span class="symbol">'+icon(k)+'</span>';
+}
+function rankingRows(home){
+const group=data[4].map((r,i)=>[r,i]).filter(([r])=>r[1]===(home?cities[0]:city)&&(!home||r[3]==='Na disputa')).sort((a,b)=>parseInt(b[0][2])-parseInt(a[0][2]));
+return group.map(([r,i],n)=>'<button class="rank" data-row="4,'+i+'"><strong>'+String(n+1).padStart(2,'0')+'</strong>'+photo(r[0],4)+'<b>'+r[0]+'</b><div class="bar"><i style="width:'+100*parseInt(r[2])/parseInt(group[0][0][2])+'%"></i></div><span>'+(r[3]==='Na disputa'?r[2]:r[3])+'</span>'+icon(13)+'</button>').join('')||'<p>Nenhuma casa na disputa.</p>';
+}
+const hints=['','Confira os pedidos de cadastro e o funcionamento de cada página.','Abra um passaporte para consultar ou bloquear o acesso.','Confira o comprovante antes de validar uma visita.','Votos de dezembro de 2026 por cidade.','Revise comentários e fotos denunciadas pela comunidade.','Acompanhe assinaturas e agrados usados nas parceiras.','Lançamentos de dezembro de 2026.','Destaques patrocinados na busca e no mapa.','Cliques nos produtos da vitrine de equipamentos.','Receitas e matérias do guia.','Simule as permissões da equipe e as regras do passaporte.'];
+const cols=['','Casa|Cidade|Atividade','Pessoa|Cidade|Passaporte','Pessoa|Casa|Comprovante','','Comunidade|Publicação|Público','Oferta|Origem|Uso','Lançamento|Detalhes|Valor','Campanha|Posição|Alcance','Produto|Loja|Interesse','Título|Seção|Leitura','Controle|Área|Tipo'];
+const option=v=>'<option>'+v+'</option>';
+function listing(){
+main.innerHTML='<div class="heading"><h1>'+titles[page]+'</h1>'+(page===4?'<select aria-label="Cidade" id="city">'+[...new Set(cities)].map(option).join('')+'</select>':'<button id="csv">Exportar CSV ↓</button>')+'</div><p>'+hints[page]+'</p>';
+if(page===10){
+main.insertAdjacentHTML('beforeend','<button id="draft">+ Nova matéria</button>');
+$('#draft').onclick=()=>editArticle();
+}
+if(page===4){
+main.insertAdjacentHTML('beforeend','<section class="top"><h2>Hambúrguer perfeito</h2>'+rankingRows(false)+'</section><section class="top"><h2>Viajantes de dezembro</h2>'+data[2].map((r,i)=>[r,i]).filter(([r])=>r[1]===city).sort((a,b)=>parseInt(b[0][2])-parseInt(a[0][2])).map(([r,i],n)=>'<button class="rank" data-row="2,'+i+'"><strong>0'+(n+1)+'</strong>'+photo(r[0],2)+'<b>'+r[0]+'</b><div></div><span>'+r[2]+'</span>'+icon(13)+'</button>').join('')+'</section>');
+$('#city').value=city;$('#city').onchange=e=>{city=e.target.value;listing()};return}
+const statuses=[...new Set(data[page].map(r=>r[3]))];
+if(!statuses.includes(statusFilter))statusFilter='';
+main.insertAdjacentHTML('beforeend','<section class="list"><div class="tools"><input id="search" type="search" aria-label="Buscar" placeholder="Buscar em '+titles[page].toLowerCase()+'"><select aria-label="Situação" id="statusFilter"><option value="">Todas as situações</option>'+statuses.map(option).join('')+'</select></div><div id="rows"></div></section>');
+$('#search').value=query;$('#statusFilter').value=statusFilter;
+$('#search').oninput=e=>{query=e.target.value;rows()};
+$('#statusFilter').onchange=e=>{statusFilter=e.target.value;rows()};
+$('#csv').onclick=csv;rows();
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function matches(){return data[page].map((r,i)=>[r,i]).filter(([r])=>(!statusFilter||r[3]===statusFilter)&&norm(r.slice(0,4).join(' ')).includes(norm(query.trim())))}
+function rows(){
+const found=matches();
+$('#rows').innerHTML='<div class="row labels">'+[...cols[page].split('|'),'Situação'].map(s=>'<b>'+s+'</b>').join('')+'</div>'+found.map(([r,i])=>'<button class="row" data-row="'+page+','+i+'"><b>'+photo(r[0],page)+r[0]+'</b><span>'+r[1]+'</span><span>'+r[2]+'</span><mark class="'+(/Pendente|revisão|atraso|análise/.test(r[3])?'warn':'')+'">'+r[3]+'</mark>'+icon(13)+'</button>').join('')+'<p>'+(found.length?found.length+' de '+data[page].length+' registros de exemplo':'Nenhum resultado. Tente outro nome ou filtro.')+'</p>';
+}
+function csv(){
+const lines=[[...cols[page].split('|'),'Situação'],...matches().map(([r])=>r.slice(0,4))];
+const a=document.createElement('a');a.download=ids[page]+'-demo.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(l=>l.map(v=>'"'+(/^[=+@-]/.test(v)?"'"+v:v).replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function editArticle(i){
+const existing=data[10][i];
+modal('<h2>Matéria do guia</h2><form><label>Título<input required maxlength="72" name="titleText"></label><label>Texto<textarea name="bodyText" required maxlength="2600" rows="7"></textarea></label><div class="actions"><button>Salvar rascunho</button></div></form>');
+const form=panel.querySelector('form');
+function escapeText(t){const e=document.createElement('div');e.textContent=t;return e.innerHTML}
+function decodeText(t){const e=document.createElement('textarea');e.innerHTML=t;return e.value}
+if(existing){form.titleText.value=decodeText(existing[0]);form.bodyText.value=decodeText(existing[4])}
+form.onsubmit=e=>{
+ e.preventDefault();
+ const text=form.bodyText.value.trim(),title=form.titleText.value.trim();
+ if(!text||!title)return;
+ const entry=[escapeText(title),existing?.[1]||'Matéria · Guia',Math.ceil(text.split(/\s+/).length/200)+' min','Rascunho',escapeText(text)];
+ if(existing)data[10][i]=entry;else data[10].push(entry);
+ panel.close();save();query=statusFilter='';render()
+}
+}
+function modal(html){
+panel.innerHTML='<button class="close" aria-label="Fechar">'+icon(14)+'</button>'+html;
+panel.querySelector('.close').onclick=()=>panel.close();panel.showModal()
+}
+function detail(k,i){
+let r=data[k][i],opts=actions[k][r[3]];
+modal('<small>'+titles[k]+'</small><h2>'+r[0]+'</h2><p>'+r[1]+' · '+r[2]+'</p><mark>'+r[3]+'</mark>'+(names.includes(r[0])?'<img class="cover" src="/admin/plataforma/'+images[i]+'.jpg" alt="">':'')+'<p>'+(r[4]||hints[k])+'</p>'+(k===1&&i<6?'<a target="_blank" rel="noopener" href="https://apps.originalandradina.com.br/hamburguei-prototipo/hamburgueria.html?casa='+['trilho','patio','porteira','ipe','feira','viaduto'][i]+'">Ver ficha no guia ↗</a>':'')+'<hr><p>Esta ação vale só na demonstração deste navegador.</p><div class="actions">'+opts.map(s=>'<button data-next="'+s+'">'+(s==='Ativa'&&r[3]==='Pendente'?'Aprovar cadastro':verbs[s])+'</button>').join('')+'</div>');
+if(k===10){
+const edit=document.createElement('button');
+edit.textContent='Editar matéria';
+edit.onclick=()=>{panel.close();editArticle(i)};
+panel.querySelector('.actions').append(edit)
+}
+panel.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{r[3]=b.dataset.next;panel.close();save();render()});
+}
+function render(){nav();page?listing():dashboard();document.title=titles[page]+' · Hamburguei Admin'}
+function route(){document.body.classList.remove('open');page=Math.max(0,ids.indexOf(location.hash.slice(1)));query=statusFilter='';render();scrollTo(0,0)}
+$('#menu').onclick=()=>document.body.classList.toggle('open');
+$('#shade').onclick=()=>document.body.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+$('#side').onclick=()=>document.body.classList.remove('open');
+$('#reset').onclick=()=>{modal('<h2>Reiniciar a demo?</h2><p>As alterações simuladas neste navegador serão desfeitas.</p><div class="actions"><button id="confirm">Reiniciar demo</button></div>');$('#confirm').onclick=()=>{data=structuredClone(base);range=7;metric=0;city=cities[0];panel.close();save();route()}};
+main.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.row)detail(...b.dataset.row.split(',').map(Number));if(b.dataset.metric!=null){metric=+b.dataset.metric;dashboard()}};
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(!page)plot()});route();
