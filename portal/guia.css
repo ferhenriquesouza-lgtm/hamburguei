@@ -1,0 +1,104 @@
+body {
+  min-height: 100vh;
+}
+header,
+main {
+  width: min(94%, 980px);
+  margin: auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+header a,
+footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: bold;
+}
+section {
+  background: #192947 url(../img/fio-ondas.svg) bottom center/100% 18px no-repeat;
+  color: #fff8e9;
+  border-radius: 24px;
+  padding: clamp(22px, 5vw, 54px);
+  box-shadow: 0 15px 32px #15243b22;
+  display: grid;
+  gap: 18px;
+}
+small {
+  color: #efc575;
+  letter-spacing: 0.1em;
+  font: bold 16px Nunito;
+}
+input {
+  border: 1px solid #bfb8a9;
+  padding: 14px;
+  border-radius: 12px;
+  font: inherit;
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+#lista {
+  min-height: 56vh;
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+#lista a,
+form {
+  border-radius: 15px;
+  padding: 22px;
+  background: linear-gradient(120deg, #fffefa, #fff9ea);
+  box-shadow:
+    0 5px 16px #18253c12,
+    inset 0 0 0 1px #ddcfb7;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#lista b {
+  font: 800 23px/1.1 'Baloo 2';
+  display: block;
+  margin-top: 10px;
+}
+#lista a:hover {
+  outline: 2px solid #bd3628;
+}
+footer,
+#status,
+form {
+  margin: 22px 0;
+}
+form button {
+  margin-top: 18px;
+}
+[hidden] {
+  display: none !important;
+}
+#acao {
+  justify-self: start;
+}
+footer {
+  padding-bottom: 40px;
+}
+#lista:empty {
+  min-height: 65vh;
+}
+#buscar,
+#acao {
+  justify-self: center;
+}
+section {
+  text-align: center;
+}
+#nota {
+  margin: auto;
+}
+section {
+  background-color: #192947;
+}

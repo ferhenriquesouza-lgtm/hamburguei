@@ -1,0 +1,89 @@
+<!doctype html><html lang="pt-BR"><head><base href="/portal/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:image" content="https://hamburguei.com.br/portal/img/Compartilhamento.jpg"><title>Guia de hamburguerias de SP | Hamburguei</title>
+<meta name="description" content="Procure uma hamburgueria pelo nome ou cidade no estado de São Paulo e solicite a página da sua casa.">
+<link rel="preload" href="fontes/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/portal.css?v={{css}}">
+<script>
+  const tela = new URLSearchParams(location.search).get('casa') ? 'detalhe' : 'inicio';
+  const modulo = document.createElement('link');
+  modulo.rel = 'modulepreload';
+  modulo.href = tela === 'detalhe' ? 'js/detalhe.js?v={{detalhe}}' : 'js/inicio.js?v={{inicio}}';
+  document.head.append(modulo);
+</script>
+</head>
+<body>
+<div class="faixa">Quem acha é quem come.</div>
+<header><a href="/"><img src="img/logo-principal.svg" width="222" alt="Hamburguei"></a>
+<nav><a href="/">Início</a><a href="guia#busca">Explorar</a><a href="/#passaporte">Passaporte</a><a href="/#ranking">Ranking</a><a href="/#clube">Clube</a><a href="/#comunidades">Comunidades</a></nav>
+<a class="conta" href="conta">Minha conta</a></header>
+<template id="capa"><div id="abertura"><div class="miolo">
+<div><h1>Apresentamos: O Guia do Hambúrguer Perfeito.</h1>
+<p>Encontre hamburguerias em São Paulo e monte sua rota com as casas que você quer conhecer.</p>
+<a class="botao chapa" data-cta="principal" href="guia#busca"><img width="21" src="img/simbolo-ouro.svg" alt=""> Explorar hamburguerias</a></div>
+<figure><img fetchpriority="high" src="img/fotos/ensaio-capa-800.jpg" alt="Hambúrguer duplo com queijo derretido na chapa">
+<div class="selo" aria-hidden="true">GUIA<img src="img/simbolo.svg" alt="">BRASIL</div></figure>
+</div></div></template>
+<main><section><small id="local">GUIA • SÃO PAULO</small><h2 id="titulo">Onde você quer comer?</h2>
+<script>
+if(location.search){
+ const titulo=document.createElement('h1');
+ titulo.textContent=document.querySelector('#titulo').textContent;
+ document.querySelector('#titulo').replaceWith(titulo);
+
+}else{
+ const capa=document.querySelector('#capa');
+ capa.replaceWith(capa.content);
+ document.body.classList.add('inicio');
+}
+</script>
+<label id="busca">Nome da casa ou cidade<input type="search" maxlength="200" placeholder="Ex. Andradina"></label><button id="buscar" class="botao chapa" data-cta="principal">Ver resultados</button>
+<p id="nota"><a href="guia?pedir=1">Com pedido online</a>　<a href="guia?rota=1">Minha rota</a></p>
+<a hidden class="botao chapa" id="acao">Sou proprietário desta hamburgueria</a></section>
+<p role="status" id="status">Buscando hamburguerias…</p>
+<template id="campos-casa"><form hidden><label>WhatsApp comercial com DDD<input type="tel" required maxlength="20" autocomplete="tel"></label>
+<p>Usaremos o número para conferir seu vínculo com a casa. Ele fica restrito à equipe.</p>
+<button class="botao chapa">Enviar para revisão</button></form>
+<div id="perfil" hidden>
+<div id="fotos"></div>
+<div id="pedir"></div>
+<div class="painelCasa"><h2>Antes de ir</h2><p id="descricao"></p><p id="end"></p><p id="hora"></p><p id="canal"></p><div id="links"></div></div>
+</div><article class="painelCasa rota" hidden><b id="progresso"></b><p>Escolha três casas pra conhecer. Sua rota fica neste navegador.</p><button class="botao chapa" id="salvar">Quero conhecer</button> <a href="guia?rota=1">Ver minha rota</a></article>
+<details hidden class="painelCasa"><summary>Enviar foto ou atualizar dados</summary>
+<a id="loginFicha" hidden>Entrar para contribuir</a>
+<form id="editar"><p>Preencha só o que você conhece. A equipe confere cada sugestão.</p>
+<label>Foto da casa ou do pedido<input type="file" accept="image/jpeg,image/webp,image/png"></label>
+<label><input type="checkbox" name="direitos"> Tenho autorização para publicar a foto.</label>
+<label>O que tem na casa<input name="descricao" maxlength="500"></label>
+<label>Endereço comercial<input name="endereco"></label>
+<label>Horário de atendimento<input name="horario"></label>
+<label>WhatsApp comercial com DDD<input name="telefone" inputmode="numeric" pattern="[0-9]{10,11}"></label>
+<label>Link do cardápio para pedidos<input name="menu" type="url"></label>
+<label>Link da loja no iFood<input name="ifood" type="url"></label>
+<label>Site ou rede oficial<input name="site" type="url"></label>
+<button class="botao chapa">Enviar para revisão</button><p role="status" id="retorno"></p></form></details>
+<div id="gestao" class="painelCasa" hidden></div>
+</template>
+<script>
+ if(tela==='detalhe'){
+  const campos=document.getElementById('campos-casa');
+  campos.replaceWith(campos.content);
+ }
+</script>
+<div id="lista"></div><button hidden class="botao" id="mais">Ver mais casas</button>
+<div id="aprovadas"></div><aside id="viagem" aria-label="Próximos passos do Hamburguei">
+<img src="img/capa-pequena.svg" alt="Capa do BurguerPorte" width="210" loading="lazy">
+<div><h2>O que vem por aí</h2>
+<details id="passaporte" open><summary>Passaporte</summary>
+<p>O BurguerPorte vai guardar um carimbo de cada casa que você visitar. Os carimbos ainda estão em preparação. Já dá pra salvar as próximas paradas neste navegador.</p>
+<a href="guia?rota=1">Ver minha rota</a></details>
+<details id="ranking"><summary>Ranking</summary>
+<p>Quem foi lá e comeu vai poder avaliar. O ranking começa quando houver visitas confirmadas e votos reais. Nenhuma casa poderá comprar posição.</p>
+<a href="guia#busca">Escolher uma casa</a></details>
+<details id="clube"><summary>Clube</summary>
+<p>Estamos preparando benefícios pra quem gosta de conhecer hamburguerias. Ainda não há cupons ou assinaturas disponíveis.</p>
+<a href="guia?pedir=1">Ver casas com pedido online</a></details>
+<details id="comunidades"><summary>Comunidades</summary>
+<p>Os grupos por cidade ainda estão em preparação. Hoje você já pode abrir a ficha de uma casa e enviar uma foto sua do pedido pra revisão.</p>
+<a href="guia#busca">Encontrar a casa</a></details>
+</div></aside>
+<footer><a href="/equipamentos/">Equipamentos</a> · <a href="guia?pedir=1">Casas com pedido online</a> · <a href="guia?rota=1">Minha rota</a> · <a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Confirme o funcionamento antes de ir.</p></footer></main><script type="module">import(modulo.href);</script></body></html>

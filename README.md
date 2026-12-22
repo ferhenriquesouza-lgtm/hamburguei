@@ -129,3 +129,17 @@ Sugestões de contas autenticadas ficam pendentes em /admin/casas. Verifique dir
 
 ## 2026-12-22 • Entrada pelo guia real
 A raiz usa a mesma página de public/portal/guia.html com base /portal/. O conteúdo fictício foi arquivado fora da pasta pública. Os links antigos levam ao guia ou à conta. A vitrine usa anúncios comuns. Revisar o aviso de comissão ao incluir links de afiliado.
+
+## Portal modular
+
+Use Node 22.13 ou superior. Rode `npm ci` e `npm run build` ao alterar o portal. Os arquivos prontos ficam em `public/` para o Pages servir diretamente. Para validar consultas e permissões com SQLite em memória, use `npm test`.
+
+- Edite a abertura e o guia em `portal/pagina.html`. O gerador `portal/build.mjs` produz a raiz e `/portal/guia` com a mesma base. Ele também junta as folhas de estilo do guia, da conta e do cadastro. Os arquivos CSS gerados são portal.css, acesso.css e cadastro.css.
+- `portal/inicio.js` reúne busca, paginação e cartões. `portal/detalhe.js` cuida da ficha e do pedido de propriedade. Os dois usam os módulos de rota e navegação. Os dois arquivos homônimos em public/portal/js são gerados.
+- `functions/api/explorar.js` recebe termo, posição e filtro de pedido. A primeira página traz seis casas, total e cadastros manuais aprovados. Cada página seguinte traz até nove casas do guia. O filtro da rota usa POST com os identificadores locais no corpo e não os grava no banco. A consulta antiga continua disponível em /api/guia.
+- `servidor/catalogo.js` contém a leitura do guia e da conta. `servidor/sessao.js` reúne sessão e respostas. `servidor/revisao.js` trata a moderação após autenticação no admin. As consultas usam as migrações existentes até 0007.
+- Em desenvolvimento, rode o Pages local com D1 de testes. Um servidor de arquivos simples não atende /api. Para a vitrine, rode `node gera-vitrine.cjs --conferir`.
+
+### Desempenho na cópia local
+
+Chrome em 390 × 844, cinco contextos limpos por versão, latência simulada de 100 ms e download de 190.000 bytes/s. Base local com 1.001 registros do guia e um cadastro manual aprovado para teste. O primeiro cartão apareceu em mediana de 1.416 ms antes e 599 ms depois. O teste mede a inserção do link na página, sem aguardar sua foto. Os dados iniciais das consultas caíram de 176.328 para 1.015 bytes antes da compressão. As 1.001 fichas foram percorridas na ordem original. Em escala maior, medir a leitura de JSON das fichas publicadas e o custo de busca por trecho antes de ampliar a base.

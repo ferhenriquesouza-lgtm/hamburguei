@@ -1,0 +1,13 @@
+{
+  "name": "hamburguei",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node portal/build.mjs",
+    "test": "node --test testes/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.6.2"
+  }
+}

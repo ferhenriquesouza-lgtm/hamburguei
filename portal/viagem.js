@@ -4,13 +4,14 @@ function abrirDestino() {
   for (const item of document.querySelectorAll('#viagem details')) {
     item.open = item === destino;
   }
-  destino.querySelector('summary').focus({preventScroll:true});
-  destino.scrollIntoView({block:'center'});
+  destino.querySelector('summary').focus({ preventScroll: true });
+  destino.scrollIntoView({ block: 'center' });
 }
 window.addEventListener('hashchange', abrirDestino);
 window.addEventListener('load', abrirDestino);
-document.querySelectorAll('nav a').forEach(link => {
+document.querySelectorAll('nav a').forEach((link) => {
   link.addEventListener('click', () => {
     if (link.hash && link.hash === location.hash) abrirDestino();
   });
 });
+if (document.readyState === 'complete') abrirDestino();
