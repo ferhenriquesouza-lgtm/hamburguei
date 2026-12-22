@@ -85,3 +85,4 @@
 @media(min-width:760px){.busca .mapa{height:clamp(460px,63vh,680px)}}
 .resultados .rota-mapa {margin-top:10px;justify-content:center}
 @media(max-width:759px) and (max-height:700px){.busca .mapa{height:224px}.busca h1{font-size:25px}}
+.casas-reais{padding-block:48px 96px}.casas-reais ul{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.casas-reais li{padding:20px;background:var(--folha);border-radius:12px;box-shadow:var(--sombra-1)}.casas-reais li h3{margin:0 0 8px}.casas-reais li p{margin:0}

@@ -142,9 +142,9 @@
   document.querySelectorAll('[data-selo]').forEach(el=>el.innerHTML=carimbo(viajante.visitas.at(-1),+el.dataset.selo||230));
   document.querySelectorAll('.matriz .selo').forEach(el=>el.innerHTML=matriz(casa.nome,cidade));
   const avisos = {
-    criar:['Ainda não dá pra criar o passaporte','Enquanto o cadastro não abre, espia o passaporte da Lia.','Espiar o passaporte da Lia','passaporte.html'],
+    criar:['Crie sua conta','Sua conta permite enviar uma hamburgueria para revisão. O passaporte com carimbos abre depois.','Criar conta','conta.html'],
     assinar:['O clube ainda não abriu','Por enquanto não dá pra assinar, e pode ficar tranquilo que nada foi cobrado. Quer ir vendo as casas parceiras?','Ver as parceiras','clube.html#parceiras'],
-    assumir:['Ainda é só um ensaio','O que você escreveu não foi enviado nem guardado. Quer ver como fica a página de uma casa parceira?','Ver a página da casa','hamburgueria.html'],
+    assumir:['Envie sua hamburgueria','Entre na sua conta e complete os dados da casa. Ela aparece no guia depois da revisão.','Cadastrar casa','para-hamburguerias.html#cadastro'],
     turma:['Essa comunidade ainda não abriu','Por enquanto dá pra visitar duas, a de Andradina e a Faço em casa. As outras estão aqui pra você ver como a lista vai ficar.','Entrar na de Andradina','comunidade.html'],
     mostrar:['Ainda não dá pra mostrar o passaporte','Quando o guia abrir, você vai poder mandar o link do seu passaporte pros amigos.','Ver o ranking de Viajantes','ranking.html'],
     video:['O vídeo ainda não foi gravado','Quando o vídeo estiver pronto, o chapeiro da casa mostra o passo a passo aqui. Por enquanto fica a receita escrita, logo abaixo.','Ver a receita','#receita']

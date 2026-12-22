@@ -171,3 +171,21 @@
   // Sem mapa de rua (arquivo aberto direto, sem rede ou servidor de mapas recusando), o aviso da chegada sai assim mesmo.
   ligarMapaDeRua().catch(()=>{}).then(()=>{if(!rua) receber()});
 })();
+
+// Casas reais, separadas dos exemplos visuais usados no restante da página.
+(async()=>{
+  const lista=document.querySelector('#casas-reais-lista');
+  const estado=document.querySelector('#casas-reais-estado');
+  try {
+    const r=await fetch('/api/casas');
+    const dados=await r.json();
+    if(!dados.ok)throw new Error('consulta');
+    estado.textContent=dados.casas.length?'':'Ainda não há casas aprovadas. Você pode enviar a primeira.';
+    lista.replaceChildren(...dados.casas.map(c=>{
+      const li=document.createElement('li');
+      const h=document.createElement('h3');h.textContent=c.nome;
+      const p=document.createElement('p');p.textContent=`${c.endereco} · ${c.cidade}, ${c.estado}`;
+      li.append(h,p);return li;
+    }));
+  } catch { estado.textContent='Não foi possível carregar as casas cadastradas agora.'; }
+})();

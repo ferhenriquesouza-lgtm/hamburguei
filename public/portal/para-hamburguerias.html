@@ -73,12 +73,16 @@
         <h2>Dados da hamburgueria</h2>
         <div class="matriz"><span class="selo"></span></div>
       </div>
-      <form class="centro folha" autocomplete="off">
+      <form class="centro folha" id="cadastro-casa" autocomplete="on">
         <label class="campo">Nome da casa<input id="nome" maxlength="28" required></label>
         <label class="campo">Cidade<input id="local" maxlength="26" required></label>
         <label class="campo">WhatsApp com DDD<input id="contato" type="tel" placeholder="(00) 00000-0000" maxlength="20" required></label>
-        <p>Teste sem envio de dados.</p>
-        <button class="botao chapa" data-cta="assumir" type="submit">Assumir a página</button>
+        <label class="campo">Estado (UF)<input id="estado" maxlength="2" placeholder="SP" required></label>
+        <label class="campo">Endereço completo<input id="endereco" maxlength="180" autocomplete="street-address" required></label>
+        <label class="campo">CNPJ, se tiver<input id="cnpj" inputmode="numeric" maxlength="18"></label>
+        <p>Para enviar, entre na sua conta. A casa aparece no guia depois da revisão.</p>
+        <p id="cadastro-estado" role="status" aria-live="polite"></p>
+        <button class="botao chapa" data-cta="assumir" type="submit">Enviar para revisão</button>
       </form>
     </div>
   </section>

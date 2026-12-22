@@ -176,6 +176,20 @@ export async function onRequest({ request, env, params }) {
     if (rota === 'lista' && metodo === 'GET') return await lista(env);
     if (rota === 'planilha' && metodo === 'GET') return await planilha(env);
     if (rota === 'cliques' && metodo === 'GET') return await cliques(env);
+    if (rota === 'casas' && metodo === 'GET') {
+      const { results } = await env.DB.prepare("SELECT h.id,h.nome,h.cidade,h.estado,h.endereco,h.cnpj,h.whatsapp,h.estado_cadastro,h.criado_em,u.nome AS responsavel,u.email FROM hamburguerias h JOIN usuarios u ON u.id=h.responsavel_id ORDER BY CASE h.estado_cadastro WHEN 'pendente' THEN 0 ELSE 1 END,h.id DESC LIMIT 500").all();
+      return json({ ok: true, casas: results });
+    }
+    if (rota === 'casas/revisar' && metodo === 'POST') {
+      if (!mesmaOrigem(request)) return json({ ok: false, erro: 'origem' }, 403);
+      let dados; try { dados = await request.json(); } catch { return json({ ok: false, erro: 'dados' }, 400); }
+      const id = Number(dados.id);
+      const estado = dados.estado;
+      if (!Number.isSafeInteger(id) || id < 1 || !['aprovada','recusada'].includes(estado)) return json({ ok: false, erro: 'dados' }, 400);
+      const resultado = await env.DB.prepare("UPDATE hamburguerias SET estado_cadastro=?,revisado_em=datetime('now') WHERE id=? AND estado_cadastro='pendente'").bind(estado,id).run();
+      if (!resultado.meta.changes) return json({ ok: false, erro: 'nao_pendente' }, 409);
+      return json({ ok: true });
+    }
     return json({ ok: false, erro: 'rota' }, 404);
   } catch (e) {
     return json({ ok: false, erro: 'servidor' }, 500);

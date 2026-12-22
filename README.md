@@ -110,3 +110,10 @@ Pedido pra sair da lista: apagar a linha pelo WhatsApp (`DELETE FROM lista WHERE
 
 ## Portal na página principal (2026-12-21)
 O portal visual fica em `public/portal/` e a página inicial em `public/index.html` usa os recursos dessa pasta. As páginas do guia usam conteúdo ilustrativo de `public/portal/dados/exemplo.js`. O aviso visível deixa isso claro; cadastro, carimbo e assinatura avisam que ainda não estão abertos. A vitrine de equipamentos segue em `/equipamentos/` e o admin da lista em `/admin/`. A página inicial foi medida com 100/100 em `chicote/portal/chicotada/`.
+
+## Contas e envio de hamburguerias (2026-12-22)
+- `migrations/0004_contas_casas.sql` cria usuários, sessões, limite de tentativas e hamburguerias. Aplicar no D1 remoto antes de enviar o site.
+- `/portal/conta.html` permite criar conta e entrar com e-mail e senha de pelo menos 12 caracteres. A senha usa PBKDF2-SHA256 com sal individual. Sessões duram 30 dias em cookie HttpOnly, Secure e SameSite Strict. O usuário pode sair. Recuperação de senha por e-mail ainda não existe.
+- `/portal/para-hamburguerias.html#cadastro` envia nome, cidade, UF, endereço, WhatsApp e CNPJ opcional. É preciso entrar na conta. Casas novas ficam pendentes, com limite de cinco envios por conta por dia e conferência de duplicata. O cadastro não comprova propriedade da casa. A equipe precisa conferir antes da aprovação.
+- `/admin/casas.html` usa a sessão já existente do admin para aprovar ou recusar casas. Só aprovadas aparecem na seção de casas cadastradas em `/portal/explorar.html` e na API pública `GET /api/casas`.
+- O resto do portal continua com conteúdo ilustrativo. Conta e casa cadastradas ainda não geram carimbo, voto, avaliação, ranking ou benefício.
