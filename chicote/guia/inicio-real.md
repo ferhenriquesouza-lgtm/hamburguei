@@ -1,51 +1,46 @@
 # Chicotada · 100/100
 
-`http://127.0.0.1:8794/` · público `geral` · aparelho `medio`
+`http://127.0.0.1:18763/` · público `geral` · aparelho `medio`
 
 ## Portões medidos: 70.0/70
 
 | Portão | Nota | Medida |
 |---|---|---|
-| ✓ `cta-360` | 8/8 | #buscar (data-cta=principal) · topo 337px, base 387px, dobra 640px |
-| ✓ `cta-desktop` | 2/2 | #buscar · base 423px, dobra 900px |
+| ✓ `cta-360` | 8/8 | a.botao.chapa "Explorar hamburguerias" (data-cta=principal) · topo 416px, base 466px, dobra 640px |
+| ✓ `cta-desktop` | 2/2 | a.botao.chapa "Explorar hamburguerias" · base 497px, dobra 900px |
 | ✓ `sem-rolagem-lateral` | 3/3 | nenhuma |
-| ✓ `contraste` | 7/7 | 90/90 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8 |
-| ✓ `alvos` | 4/4 | 38/38 alvos no celular com ≥ 44px |
-| ✓ `fonte` | 4/4 | 24/24 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px |
-| ✓ `lcp` | 5/5 | LCP 1.72 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: img |
+| ✓ `contraste` | 7/7 | 156/156 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8 |
+| ✓ `alvos` | 4/4 | 68/68 alvos no celular com ≥ 44px |
+| ✓ `fonte` | 4/4 | 27/27 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px |
+| ✓ `lcp` | 5/5 | LCP 1.97 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: img |
 | ✓ `cls` | 2/2 | CLS 0.003 |
-| ✓ `peso` | 3/3 | 208 KB transferidos (orçamento 1200 KB) · JS 4 KB (orçamento 250 KB) |
+| ✓ `peso` | 3/3 | 516 KB transferidos (orçamento 1200 KB) · JS 9 KB (orçamento 250 KB) |
 | ✓ `seo` | 4/4 | ✓ lang="pt-BR" · ✓ title com 40 caracteres · ✓ description com 100 caracteres · ✓ 1 h1 · ✓ og:image ok, viewport ok |
 | ✓ `movimento` | 2/2 | nada infinito com prefers-reduced-motion |
 | ✓ `atmosfera` | 6/6 | 6/6 capítulos com camada visual (gradiente, luz, textura, foto) |
-| ✓ `visual` | 5/5 | tipo sistema: fotos não exigidas |
-| ✓ `tipografia` | 3/3 | h1 em "Baloo 2" (carregada) · 65px a 1440 (mín. 56) · letter-spacing -0.015em (≤ −0,01) · entrelinha 1.05 (≤ 1,12) |
-| ✓ `profundidade` | 5/5 | 7 elementos com sombra em camadas (mín. 3) · CTA com relevo |
-| ✓ `eixo` | 4/4 | 1/1 cards e botões centralizados (ou à direita com texto à esquerda) · 0 cards · conteúdo dos cards centralizado |
+| ✓ `visual` | 5/5 | 3 fotos/vídeos + 0 efeitos (canvas, 3D, SVG) · tem visual na primeira tela · mínimo: 3 peças visuais, 1 na dobra |
+| ✓ `tipografia` | 3/3 | h1 em "Baloo 2" (carregada) · 67px a 1440 (mín. 56) · letter-spacing -0.015em (≤ −0,01) · entrelinha 1.05 (≤ 1,12) |
+| ✓ `profundidade` | 5/5 | 9 elementos com sombra em camadas (mín. 3) · CTA com relevo |
+| ✓ `eixo` | 4/4 | 2/2 cards e botões centralizados (ou à direita com texto à esquerda) · 0 cards · conteúdo dos cards centralizado |
 | ✓ `enxuto` | 3/3 | 5/5 capítulos dentro do orçamento (hero ≤ 35, seção ≤ 90 palavras) · jargão: nenhum |
-
-### Onde corrigir
-
-**visual**
-- faltam peças visuais: baixe fotos (node scripts/pexels.mjs) ou desenhe com efeitos/ (pontos, maquete, holofote)
 
 ## Rubrica: 30/30
 
 | Item | Nota | Evidência |
 |---|---|---|
-| `nivel` | 6/6 | Marca Check-in, título Baloo, faixa azul com ondas e fichas de papel com sombra e filete interno no #lista. |
-| `hero-frase` | 4/4 | Onde você quer comer? acompanhado de busca por cidade ou casa com exemplo Andradina. |
-| `roteiro` | 3/3 | Busca, quantidade encontrada, fichas individuais e solicitação de vínculo seguem a ordem da visita. |
-| `metafora` | 4/4 | O destino do passaporte fica no alto das fichas, com cidade e UF em cada entrada. |
-| `composicao` | 3/3 | Grade responsiva com cidade antes do nome e largura mínima de 275px, uma coluna no celular. |
-| `costuras` | 3/3 | A faixa de ondas encerra a busca. A contagem separa a consulta dos resultados. |
-| `copy` | 2/2 | A indicação de origem e data deixa explícita a necessidade de confirmar atendimento. |
-| `publico` | 2/2 | Uma entrada sem login e busca sem acentos. Chrome em 360px confirmou pedido com retorno à casa. |
-| `imagem` | 3/3 | Tela de sistema. Logo vetorial e ondas da marca. Nenhuma foto genérica atribuída aos estabelecimentos. |
+| `nivel` | 6/6 | A foto do ensaio em moldura inclinada, o selo e a capa do BurguerPorte usam o mesmo papel e tipografia da identidade Check-in. |
+| `hero-frase` | 4/4 | O verdadeiro guia do hambúrguer perfeito. O apoio delimita São Paulo e o botão Explorar hamburguerias abre a busca. |
+| `roteiro` | 3/3 | Da foto à busca por cidade, da lista à ficha e à rota. A seção final explica o que ainda está em preparação. |
+| `metafora` | 4/4 | A foto carimbada abre a viagem, Minha rota guarda as paradas e #passaporte distingue a rota dos futuros carimbos. |
+| `composicao` | 3/3 | A grade .miolo dá 56% ao título e 41% à foto. Abaixo de 760px a foto segue a ação para manter o botão na primeira tela. |
+| `costuras` | 3/3 | A foto ultrapassa a pauta e liga a abertura à busca. A capa marinho de #viagem retoma a faixa do topo. |
+| `copy` | 2/2 | Onde você quer comer? leva a Nome da casa ou cidade. Dados a confirmar distingue os registros incompletos. |
+| `publico` | 2/2 | Busca sem conta, filtro de pedido online e aviso de que a rota fica neste navegador, com ações de toque grandes. |
+| `imagem` | 3/3 | Ensaio-capa na abertura sem atribuição comercial, foto do Original na ficha correspondente e capa vetorial no Passaporte. |
 
 ## Avisos (não pontuam, mas pesam na rubrica)
-- CTA visível em só 1 de 4 telas de rolagem a 360px: repita o CTA a cada ~1,5 tela ou use barra fixa
-- imagens maiores que o necessário: img 1000px exibida a 273px
+- CTA visível em só 2 de 6 telas de rolagem a 360px: repita o CTA a cada ~1,5 tela ou use barra fixa
+- imagens maiores que o necessário: img 1000px exibida a 246px
 - sem dados estruturados JSON-LD (LocalBusiness, Product, FAQPage)
 - sem link canonical
 

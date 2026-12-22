@@ -5,9 +5,31 @@
 <style>
 body{min-height:100vh}header,main{width:min(94%,980px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}header a,footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:bold}
 section{background:#192947 url(img/fio-ondas.svg) bottom center/100% 18px no-repeat;color:#fff8e9;border-radius:24px;padding:clamp(22px,5vw,54px);box-shadow:0 15px 32px #15243b22;display:grid;gap:18px}small{color:#efc575;letter-spacing:.1em;font:bold 16px Nunito}input{border:1px solid #bfb8a9;padding:14px;border-radius:12px;font:inherit;width:100%;display:block;margin-top:6px}#lista{min-height:56vh;align-content:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px;margin:20px 0}#lista a,form{border-radius:15px;padding:22px;background:linear-gradient(120deg,#fffefa,#fff9ea);box-shadow:0 5px 16px #18253c12,inset 0 0 0 1px #ddcfb7;text-decoration:none;overflow-wrap:anywhere}#lista b{font:800 23px/1.1 'Baloo 2';display:block;margin-top:10px}#lista a:hover{outline:2px solid #bd3628}footer,#status,form{margin:22px 0}form button{margin-top:18px}[hidden]{display:none!important}#acao{justify-self:start}footer{padding-bottom:40px}
-#lista:empty{min-height:65vh}#buscar,#acao{justify-self:center}section{text-align:center}#nota{margin:auto}section{background-color:#192947}</style><script defer src="js/ficha.js"></script><script defer src="js/guia.js?v=3"></script><link rel="stylesheet" href="css/ficha.css?v=3"></head>
-<body><header><a href="/"><img src="img/logo-principal.svg" width="160" alt="Hamburguei"></a><a href="conta">Minha conta</a></header>
-<main><section><small id="local">GUIA • SÃO PAULO</small><h1>Onde você quer comer?</h1>
+#lista:empty{min-height:65vh}#buscar,#acao{justify-self:center}section{text-align:center}#nota{margin:auto}section{background-color:#192947}</style><script defer src="js/ficha.js"></script><script defer src="js/guia.js?v=3"></script><link rel="stylesheet" href="css/ficha.css?v=3"><link rel="stylesheet" href="css/inicio-real.css"></head>
+<body>
+<div class="faixa">Quem acha é quem come.</div>
+<header><a href="/"><img src="img/logo-principal.svg" width="222" alt="Hamburguei"></a>
+<nav><a href="/">Início</a><a href="guia#busca">Explorar</a><a href="/#passaporte">Passaporte</a><a href="/#ranking">Ranking</a><a href="/#clube">Clube</a><a href="/#comunidades">Comunidades</a></nav>
+<a class="conta" href="conta">Minha conta</a></header>
+<div id="abertura" hidden><div class="miolo">
+<div><h1>O verdadeiro guia do hambúrguer perfeito.</h1>
+<p>Encontre hamburguerias em São Paulo e monte sua rota com as casas que você quer conhecer.</p>
+<a class="botao chapa" data-cta="principal" href="guia#busca"><img width="21" src="img/simbolo-ouro.svg" alt=""> Explorar hamburguerias</a></div>
+<figure><img src="img/fotos/ensaio-capa-800.jpg" alt="Hambúrguer duplo com queijo derretido na chapa">
+<div class="selo" aria-hidden="true">GUIA<img src="img/simbolo.svg" alt="">BRASIL</div></figure>
+</div></div>
+<main><section><small id="local">GUIA • SÃO PAULO</small><h2 id="titulo">Onde você quer comer?</h2>
+<script>
+if(location.search){
+ const titulo=document.createElement('h1');
+ titulo.textContent=document.querySelector('#titulo').textContent;
+ document.querySelector('#titulo').replaceWith(titulo);
+ document.querySelector('#abertura').remove();
+}else{
+ document.querySelector('#abertura').hidden=false;
+ document.body.classList.add('inicio');
+}
+</script>
 <label id="busca">Nome da casa ou cidade<input type="search" placeholder="Ex. Andradina"></label><button id="buscar" class="botao chapa" data-cta="principal">Ver resultados</button>
 <p id="nota"><a href="guia?pedir=1">Com pedido online</a>　<a href="guia?rota=1">Minha rota</a></p>
 <a hidden class="botao chapa" id="acao">Sou proprietário desta hamburgueria</a></section>
@@ -35,4 +57,20 @@ section{background:#192947 url(img/fio-ondas.svg) bottom center/100% 18px no-rep
 <button class="botao chapa">Enviar para revisão</button><p role="status" id="retorno"></p></form></details>
 <div id="gestao" class="painelCasa" hidden></div>
 <div id="lista"></div><button hidden class="botao" id="mais">Ver mais casas</button>
-<div id="aprovadas"></div><footer><a href="/equipamentos/">Equipamentos</a> · <a href="guia?pedir=1">Casas com pedido online</a> · <a href="guia?rota=1">Minha rota</a> · <a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Confirme o funcionamento antes de ir. Fonte — <a href="https://huggingface.co/datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-11">Dados abertos do CNPJ, novembro de 2026</a></p></footer></main></body></html>
+<div id="aprovadas"></div><aside id="viagem" aria-label="Próximos passos do Hamburguei">
+<img src="img/capa-pequena.svg" alt="Capa do BurguerPorte" width="210" loading="lazy">
+<div><h2>O que vem por aí</h2>
+<details id="passaporte" open><summary>Passaporte</summary>
+<p>O BurguerPorte vai guardar um carimbo de cada casa que você visitar. Os carimbos ainda estão em preparação. Já dá pra salvar as próximas paradas neste navegador.</p>
+<a href="guia?rota=1">Ver minha rota</a></details>
+<details id="ranking"><summary>Ranking</summary>
+<p>Quem foi lá e comeu vai poder avaliar. O ranking começa quando houver visitas confirmadas e votos reais. Nenhuma casa poderá comprar posição.</p>
+<a href="guia#busca">Escolher uma casa</a></details>
+<details id="clube"><summary>Clube</summary>
+<p>Estamos preparando benefícios pra quem gosta de conhecer hamburguerias. Ainda não há cupons ou assinaturas disponíveis.</p>
+<a href="guia?pedir=1">Ver casas com pedido online</a></details>
+<details id="comunidades"><summary>Comunidades</summary>
+<p>Os grupos por cidade ainda estão em preparação. Hoje você já pode abrir a ficha de uma casa e enviar uma foto sua do pedido pra revisão.</p>
+<a href="guia#busca">Encontrar a casa</a></details>
+</div></aside>
+<script src="js/viagem.js" defer></script><footer><a href="/equipamentos/">Equipamentos</a> · <a href="guia?pedir=1">Casas com pedido online</a> · <a href="guia?rota=1">Minha rota</a> · <a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Confirme o funcionamento antes de ir. Fonte — <a href="https://huggingface.co/datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-11">Dados abertos do CNPJ, novembro de 2026</a></p></footer></main></body></html>

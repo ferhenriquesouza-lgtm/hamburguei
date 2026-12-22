@@ -1,0 +1,55 @@
+.faixa{background:#1c2b4a url(../img/fio-ondas.svg) center/cover;color:#fbf8f2;text-align:center;padding:5px;font-weight:700;font-size:15px}
+header,main,.miolo{width:min(1200px,100% - 40px);margin:auto}
+header,nav{display:flex;align-items:center;gap:24px}
+header a{text-decoration:none}
+header a:hover,#nota a:hover{color:#ba3029;text-decoration:underline}
+.conta{color:#b22b26}
+#abertura{background:repeating-linear-gradient(#1c2b4a0a 0 1px,transparent 1px 9px),#fbf8f2}
+.miolo{display:grid;grid-template-columns:56% 41%;gap:3%;align-items:center;padding:40px 0}
+.miolo h1{font-size:clamp(44px,4.65vw,68px);text-wrap:balance}
+.miolo p{max-width:430px;margin:24px 0;font-size:19px}
+.miolo figure{position:relative;transform:translateY(42px) rotate(-2deg);border:8px solid #fffcf5;box-shadow:0 9px 22px #40250638}
+figure>img{display:block;width:100%;aspect-ratio:1.28;object-fit:cover}
+.selo{position:absolute;bottom:-7%;right:-2%;width:max(100px,30%);aspect-ratio:1;border-radius:50%;display:grid;justify-items:center;align-content:center;background:#fffaf0;border:5px double;outline:6px solid #fffaf0;color:#bb332c;transform:rotate(-12deg);font:800 clamp(13px,1vw,16px) 'Baloo 2';letter-spacing:.06em}
+.selo img{width:34%}
+main{overflow:visible}
+.inicio section{background:none;color:inherit;text-align:left;padding:72px 0 0;box-shadow:none;grid-template-columns:1fr auto;align-items:end;gap:16px}
+.inicio #local{display:none}
+#titulo,.inicio #nota{grid-column:1/-1}
+#titulo{font-size:clamp(32px,3vw,46px)}
+.inicio #nota{margin:0;font-weight:bold}
+.inicio #buscar{margin-bottom:3px}
+#busca{scroll-margin-top:100px}
+@media(max-width:1050px){
+header{flex-wrap:wrap;gap:0;padding:8px 0}
+nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:15px}
+header>a img{width:165px}
+}
+@media(max-width:760px){
+.miolo{display:flex;flex-direction:column;gap:24px;padding:28px 0}
+.miolo h1{font-size:clamp(34px,8vw,46px)}
+.miolo p{font-size:16px;margin:16px 0}
+.miolo figure{width:min(94%,410px);transform:rotate(-2deg);border-width:5px}
+figure>img{aspect-ratio:1.95}
+.selo{width:94px}
+nav a:first-child,nav a:last-child{display:none}
+.inicio section{padding-top:32px;grid-template-columns:1fr}
+.inicio #buscar{width:100%}
+}
+#viagem{display:grid;grid-template-columns:34% 1fr;align-items:center;margin:48px auto 24px;padding:clamp(24px,5vw,72px);gap:32px;color:#fbf8f2;background:#1c2b4a url(../img/fio-ondas.svg) bottom/cover;border-radius:24px;box-shadow:0 12px 24px #19294722}
+#viagem>img{width:min(80%,242px);justify-self:center;transform:rotate(-7deg);background:#192947;border-radius:14px;box-shadow:inset 3px 2px 6px #ffffff30,0 12px 24px #101b31}
+#viagem h2{margin-bottom:16px}
+#viagem details{border-top:1px solid #efc57570}
+#viagem summary{cursor:pointer;padding:14px 0;font:800 22px/1.2 'Baloo 2'}
+#viagem a,#nota a{display:inline-flex;min-height:48px;align-items:center;font-weight:700}
+#viagem a,#viagem summary:hover{color:#efc575}
+#viagem p{max-width:52ch}
+#nota{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.inicio #nota{margin:auto}
+@media(max-width:760px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+nav a,nav a:first-child,nav a:last-child{display:flex;justify-content:center;font-size:16px}
+#viagem{grid-template-columns:1fr}
+#viagem>img{width:112px}
+}
+#viagem summary{display:list-item}
