@@ -121,3 +121,8 @@ O portal visual fica em `public/portal/` e a página inicial em `public/index.ht
 ## Guia de SP • 22/12/2026
 A migração 0005 separa as fichas de origem cadastral dos envios manuais. Para repetir a carga use python3 importar-guia.py ../triagem-sp-2026-11.sqlite com saída para um SQL temporário fora do repositório e execute esse arquivo no D1. O lote prevê 1.000 registros. O CNPJ já presente conserva a página e o vínculo. O endereço fiscal não é publicado.
 Em /portal/guia a busca aceita cidade ou nome. O parâmetro casa abre a ficha. A solicitação exige login e telefone. Em /admin/casas a equipe confere por canal independente antes de aprovar. A aprovação só vincula a conta. Não habilita edição, cobrança ou carimbos. Para retirar uma ficha da consulta, definir visivel=0 na tabela guia.
+
+## Fichas e rotas • 22/12/2026
+As migrações 0006 e 0007 criam versões das informações e incluem o Original como ficha adicional, sem destaque. Fontes em originalandradina.com.br/sobre, site-v17 do Original (acervo próprio), pedido.brendi.com.br/nugrill-hamburgueria-artesanal, descubrariopreto.com.br (artigo sobre sete hamburguerias), cabanaburger.com.br e iFood da unidade Cerâmica. As URLs de pedido ficam nos dados das migrações.
+A consulta /portal/guia?pedir=1 filtra fichas com pedido online. Minha rota é local ao navegador, sem votos ou carimbos.
+Sugestões de contas autenticadas ficam pendentes em /admin/casas. Verifique direitos da imagem, domínio, unidade e endereço comercial antes de aprovar. A aprovação mescla campos e substitui a foto de contribuição anterior. Galerias editoriais ficam separadas. Fotos recebidas são reduzidas pelo navegador. Não há publicação automática.

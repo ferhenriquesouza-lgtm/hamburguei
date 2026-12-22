@@ -176,6 +176,16 @@ export async function onRequest({ request, env, params }) {
     if (rota === 'lista' && metodo === 'GET') return await lista(env);
     if (rota === 'planilha' && metodo === 'GET') return await planilha(env);
     if (rota === 'cliques' && metodo === 'GET') return await cliques(env);
+    if(rota==='fichas' && metodo==='GET'){
+      return json((await env.DB.prepare("SELECT f.id,g.nome,g.cidade,f.dados,u.email FROM fichas f JOIN guia g USING(slug) JOIN usuarios u ON u.id=f.autor WHERE f.estado='pendente' ORDER BY f.id LIMIT 4").all()).results);
+    }
+    if(rota==='fichas' && metodo==='POST'){
+      if(!mesmaOrigem(request))return json({ok:false},403);
+      const {id,estado}=await request.json();
+      if(!Number.isSafeInteger(id)||!['publicada','recusada'].includes(estado))return json({ok:false},400);
+      const r=await env.DB.prepare("UPDATE fichas SET dados=CASE WHEN ?='publicada' THEN json_patch(coalesce((SELECT a.dados FROM fichas a WHERE a.slug=fichas.slug AND a.estado='publicada'),'{}'),dados) ELSE dados END,estado=?,revisado=CURRENT_TIMESTAMP WHERE id=? AND estado='pendente'").bind(estado,estado,id).run();
+      return json({ok:!!r.meta.changes});
+    }
     if(rota==='vinculos' && metodo==='GET'){
       return json((await env.DB.prepare("SELECT p.id,g.nome,g.cidade,g.cnpj,u.email,u.nome AS pessoa,p.contato FROM pedidos_guia p JOIN guia g USING(slug) JOIN usuarios u ON u.id=p.usuario WHERE p.situacao='pendente' ORDER BY p.id").all()).results);
     }

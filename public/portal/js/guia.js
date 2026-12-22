@@ -10,6 +10,7 @@ async function iniciar(){
   document.title=d.nome+' • '+d.cidade+' | Hamburguei';
   $('#local').textContent=d.cidade+' • '+d.uf;
   msg.textContent=d.minha?'Você é o responsável confirmado.':d.vinculada?'Responsável confirmado pela equipe.':d.pedido==='pendente'?'Seu pedido aguarda revisão.':d.pedido==='recusado'?'Pedido recusado. Confira o contato antes de reenviar.':'Esta página ainda não tem responsável confirmado.';
+  fichaPublica(d,slug);
   if(d.vinculada||d.pedido==='pendente')return;
   btn.hidden=false;
   btn.href='conta?voltar='+encodeURIComponent('guia?casa='+slug);
@@ -26,16 +27,21 @@ async function iniciar(){
   };
   return;
  }
+ const rota=params.has('rota');
+ if(rota){$('h1').textContent='Minha rota';$('#nota').textContent='Casas salvas neste navegador.'}
  const input=$('#busca input'),more=$('#mais'),list=$('#lista');
  input.value=[params.get('nome'),params.get('cidade')].filter(Boolean).join(' ');
  let limit=9;
  function render(){
   const terms=normal(input.value).split(' ');
-  const hits=d.filter(c=>terms.every(t=>c.busca.includes(t)));
+  const saved=rota?JSON.parse(localStorage.getItem("hg-rota")||"[]"):[];const hits=d.filter(c=>(!params.has("pedir")||c.menu||c.ifood)&&(!rota||saved.includes(c.slug))&&terms.every(t=>c.busca.includes(t)));
   msg.textContent=hits.length+' resultado(s) no guia';
   list.replaceChildren(...hits.slice(0,limit).map(c=>{
    const a=document.createElement('a'),b=document.createElement('b');
-   a.href='guia?casa='+c.slug;a.textContent=c.cidade+' • '+c.uf;b.textContent=c.nome;a.append(b);return a
+   a.href='guia?casa='+c.slug;a.textContent=c.cidade+' • '+c.uf;b.textContent=c.nome;a.append(b);
+   if(c.slug==='original-andradina'){const img=new Image();img.src='img/casas/original-1000.webp';img.alt='Burguer Original';a.prepend(img)}
+   if(c.menu||c.ifood)a.append(document.createElement('br'),[c.menu?'Cardápio digital':'',c.ifood?'iFood':''].filter(Boolean).join(' • '));
+   return a
   }));
   more.hidden=limit>=hits.length;
  }

@@ -48,3 +48,26 @@ async function vinculos(){
  }
 }
 vinculos();
+async function fotos(){
+ const area=document.querySelector('#revisarFotos');
+ const rows=await fetch('/api/admin/fichas').then(r=>r.json());
+ area.textContent=rows.length?'':'Sem sugestões pendentes.';
+ for(const row of rows){
+  const card=document.createElement('article');
+  card.textContent=[row.nome,row.cidade,row.email].join(' • ');
+  for(const [k,v] of Object.entries(JSON.parse(row.dados))){
+   const item=document.createElement(k==='foto'?'img':'p');
+   if(k==='foto'){item.src=v;item.width=220}else item.textContent=k+' — '+v;
+   card.append(item)
+  }
+  for(const estado of ['publicada','recusada']){
+   const b=document.createElement('button');b.textContent=estado==='publicada'?'Publicar sugestão':'Recusar';
+   b.onclick=async()=>{
+    if(!confirm('Marcar como '+estado+'?'))return;
+    const res=await fetch('/api/admin/fichas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:row.id,estado})}).then(r=>r.json());
+    if(!res.ok)alert('Confira a sessão.');await fotos()
+   };card.append(b)
+  }area.append(card)
+ }
+}
+fotos();
