@@ -12,7 +12,7 @@
 | ✓ `contraste` | 7/7 | 156/156 textos passam em 4.5:1 (texto grande: 3:1) · sobre imagem (conferir no print): 8 |
 | ✓ `alvos` | 4/4 | 68/68 alvos no celular com ≥ 44px |
 | ✓ `fonte` | 4/4 | 27/27 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px |
-| ✓ `lcp` | 5/5 | LCP 1.97 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: img |
+| ✓ `lcp` | 5/5 | LCP 1.98 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: img |
 | ✓ `cls` | 2/2 | CLS 0.003 |
 | ✓ `peso` | 3/3 | 516 KB transferidos (orçamento 1200 KB) · JS 9 KB (orçamento 250 KB) |
 | ✓ `seo` | 4/4 | ✓ lang="pt-BR" · ✓ title com 40 caracteres · ✓ description com 100 caracteres · ✓ 1 h1 · ✓ og:image ok, viewport ok |

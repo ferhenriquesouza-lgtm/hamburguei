@@ -32,7 +32,7 @@ async function iniciar(){
  const rota=params.has('rota');
  if(rota){$('h1').textContent='Minha rota';$('#nota').textContent='Casas salvas neste navegador.'}
  const input=$('#busca input'),more=$('#mais'),list=$('#lista');
- input.value=[params.get('nome'),params.get('cidade')].filter(Boolean).join(' ');
+ if(!input.value)input.value=[params.get('nome'),params.get('cidade')].filter(Boolean).join(' ');
  if(params.has('pedir'))$('h1').textContent='Onde pedir online?';
  let limit=6;
  if(!rota&&!params.has('pedir'))fetch('/api/casas').then(r=>r.json()).then(a=>{aprovadas=a.casas||[];render()}).catch(()=>{});
