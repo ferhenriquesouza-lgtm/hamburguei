@@ -176,6 +176,16 @@ export async function onRequest({ request, env, params }) {
     if (rota === 'lista' && metodo === 'GET') return await lista(env);
     if (rota === 'planilha' && metodo === 'GET') return await planilha(env);
     if (rota === 'cliques' && metodo === 'GET') return await cliques(env);
+    if(rota==='vinculos' && metodo==='GET'){
+      return json((await env.DB.prepare("SELECT p.id,g.nome,g.cidade,g.cnpj,u.email,u.nome AS pessoa,p.contato FROM pedidos_guia p JOIN guia g USING(slug) JOIN usuarios u ON u.id=p.usuario WHERE p.situacao='pendente' ORDER BY p.id").all()).results);
+    }
+    if(rota==='vinculos' && metodo==='POST'){
+      if(!mesmaOrigem(request))return json({ok:false},403);
+      const {id,situacao}=await request.json();
+      if(!Number.isSafeInteger(id)||!['aprovado','recusado'].includes(situacao))return json({ok:false},400);
+      const r=await env.DB.prepare("UPDATE pedidos_guia SET situacao=?,revisado=CURRENT_TIMESTAMP WHERE id=? AND situacao='pendente' AND slug IN (SELECT slug FROM guia WHERE dono IS NULL AND visivel=1)").bind(situacao,id).run();
+      return json({ok:!!r.meta.changes});
+    }
     if (rota === 'casas' && metodo === 'GET') {
       const { results } = await env.DB.prepare("SELECT h.id,h.nome,h.cidade,h.estado,h.endereco,h.cnpj,h.whatsapp,h.estado_cadastro,h.criado_em,u.nome AS responsavel,u.email FROM hamburguerias h JOIN usuarios u ON u.id=h.responsavel_id ORDER BY CASE h.estado_cadastro WHEN 'pendente' THEN 0 ELSE 1 END,h.id DESC LIMIT 500").all();
       return json({ ok: true, casas: results });

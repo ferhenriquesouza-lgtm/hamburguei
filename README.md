@@ -117,3 +117,7 @@ O portal visual fica em `public/portal/` e a página inicial em `public/index.ht
 - `/portal/para-hamburguerias.html#cadastro` envia nome, cidade, UF, endereço, WhatsApp e CNPJ opcional. É preciso entrar na conta. Casas novas ficam pendentes, com limite de cinco envios por conta por dia e conferência de duplicata. O cadastro não comprova propriedade da casa. A equipe precisa conferir antes da aprovação.
 - `/admin/casas.html` usa a sessão já existente do admin para aprovar ou recusar casas. Só aprovadas aparecem na seção de casas cadastradas em `/portal/explorar.html` e na API pública `GET /api/casas`.
 - O resto do portal continua com conteúdo ilustrativo. Conta e casa cadastradas ainda não geram carimbo, voto, avaliação, ranking ou benefício.
+
+## Guia de SP • 22/12/2026
+A migração 0005 separa as fichas de origem cadastral dos envios manuais. Para repetir a carga use python3 importar-guia.py ../triagem-sp-2026-11.sqlite com saída para um SQL temporário fora do repositório e execute esse arquivo no D1. O lote prevê 1.000 registros. O CNPJ já presente conserva a página e o vínculo. O endereço fiscal não é publicado.
+Em /portal/guia a busca aceita cidade ou nome. O parâmetro casa abre a ficha. A solicitação exige login e telefone. Em /admin/casas a equipe confere por canal independente antes de aprovar. A aprovação só vincula a conta. Não habilita edição, cobrança ou carimbos. Para retirar uma ficha da consulta, definir visivel=0 na tabela guia.

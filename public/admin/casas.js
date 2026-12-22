@@ -24,3 +24,27 @@ async function carregar(){
   }))
 }
 carregar().catch(()=>estado.textContent='Não foi possível carregar as casas.');
+async function vinculos(){
+ const area=document.querySelector('#vinculos');
+ const r=await fetch('/api/admin/vinculos');
+ if(!r.ok){area.textContent='Entre novamente no painel.';return}
+ const pedidos=await r.json();
+ area.textContent=pedidos.length?'':'Nenhum pedido pendente.';
+ for(const p of pedidos){
+  const card=document.createElement('article');
+  card.textContent=[p.nome,p.cidade,p.cnpj,p.pessoa,p.email,p.contato].join(' · ');
+  for(const s of ['aprovado','recusado']){
+   const b=document.createElement('button');
+   b.textContent=s==='aprovado'?'Confirmar responsável':'Recusar';
+   b.onclick=async()=>{
+    if(!confirm('Marcar o pedido de '+p.pessoa+' como '+s+'?'))return;
+    const a=await fetch('/api/admin/vinculos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id,situacao:s})}).then(x=>x.json());
+    if(!a.ok)alert('Confira a sessão e atualize a lista.');
+    await vinculos()
+   };
+   card.append(b)
+  }
+  area.append(card)
+ }
+}
+vinculos();

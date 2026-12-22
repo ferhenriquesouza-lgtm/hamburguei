@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:image" content="https://hamburguei.com.br/portal/img/Compartilhamento.jpg"><title>Guia de hamburguerias de SP | Hamburguei</title>
+<meta name="description" content="Procure uma hamburgueria pelo nome ou cidade no estado de São Paulo e solicite a página da sua casa.">
+<link rel="stylesheet" href="css/fontes.css"><link rel="stylesheet" href="css/escala.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+<style>
+body{min-height:100vh}header,main{width:min(94%,980px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}header a,footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:bold}
+section{background:#192947 url(img/fio-ondas.svg) bottom center/100% 18px no-repeat;color:#fff8e9;border-radius:24px;padding:clamp(22px,5vw,54px);box-shadow:0 15px 32px #15243b22;display:grid;gap:18px}small{color:#efc575;letter-spacing:.1em;font:bold 16px Nunito}input{border:1px solid #bfb8a9;padding:14px;border-radius:12px;font:inherit;width:100%;display:block;margin-top:6px}#lista{min-height:56vh;align-content:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px;margin:20px 0}#lista a,form{border-radius:15px;padding:22px;background:linear-gradient(120deg,#fffefa,#fff9ea);box-shadow:0 5px 16px #18253c12,inset 0 0 0 1px #ddcfb7;text-decoration:none;overflow-wrap:anywhere}#lista b{font:800 23px/1.1 'Baloo 2';display:block;margin-top:10px}#lista a:hover{outline:2px solid #bd3628}footer,#status,form{margin:22px 0}form button{margin-top:18px}[hidden]{display:none!important}#acao{justify-self:start}footer{padding-bottom:40px}
+#lista:empty{min-height:65vh}#buscar,#acao{justify-self:center}section{text-align:center}#nota{margin:auto}section{background-color:#192947}</style><script defer src="js/guia.js"></script></head>
+<body><header><a href="/"><img src="img/logo-principal.svg" width="160" alt="Hamburguei"></a><a href="conta">Minha conta</a></header>
+<main><section><small id="local">GUIA • SÃO PAULO</small><h1>Onde você quer comer?</h1>
+<label id="busca">Nome da casa ou cidade<input type="search" placeholder="Ex. Andradina"></label><button id="buscar" class="botao chapa" data-cta="principal">Ver resultados</button>
+<p id="nota">Dados do CNPJ de novembro de 2026. Confirme o atendimento antes da visita.</p>
+<a hidden class="botao chapa" id="acao">Sou proprietário desta hamburgueria</a></section>
+<p role="status" id="status">Consultando o guia…</p>
+<form hidden><label>WhatsApp comercial com DDD<input type="tel" required maxlength="20" autocomplete="tel"></label>
+<p>Usaremos o número para conferir seu vínculo com a casa. Ele fica restrito à equipe.</p>
+<button class="botao chapa">Enviar para revisão</button></form>
+<div id="lista"></div><button hidden class="botao" id="mais">Ver mais casas</button>
+<footer><a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Fonte — <a href="https://huggingface.co/datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-11">Dados abertos do CNPJ, novembro de 2026</a></p></footer></main></body></html>

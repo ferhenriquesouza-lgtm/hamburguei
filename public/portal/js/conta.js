@@ -1,6 +1,6 @@
 const estado=document.querySelector('#estado');
 const voltar=new URLSearchParams(location.search).get('voltar');
-function destino(){if(voltar && /^[a-z-]+\.html(?:#[a-z-]+)?$/.test(voltar)) location.href=voltar;}
+function destino(){if(voltar && /^guia\?casa=[a-z0-9-]+$/.test(voltar)){location.href=voltar;return} if(voltar && /^[a-z-]+\.html(?:#[a-z-]+)?$/.test(voltar)) location.href=voltar;}
 async function carregar(){
   try{
     const r=await fetch('/api/conta/eu',{credentials:'same-origin'}),dados=await r.json();
@@ -11,6 +11,11 @@ async function carregar(){
     const casas=await fetch('/api/casas?minhas=1',{credentials:'same-origin'}).then(r=>r.json());
     document.querySelector('#minhas-casas').replaceChildren(...(casas.casas||[]).map(c=>{const li=document.createElement('li');li.textContent=c.nome+' · '+c.cidade+', '+c.estado+' · '+c.estado_cadastro;return li}));
     destino();
+    const pedidos=await fetch('/api/guia?meus=1').then(r=>r.json());
+    for(const p of pedidos){
+      const li=document.createElement('li'),a=document.createElement('a');
+      a.href='guia?casa='+p.slug;a.textContent=p.nome+' • vínculo '+p.situacao;li.append(a);document.querySelector('#minhas-casas').append(li);
+    }
   }catch{estado.textContent='Não foi possível consultar sua conta agora.'}
 }
 for(const id of ['criar','entrar'])document.querySelector('#'+id).addEventListener('submit',async e=>{
