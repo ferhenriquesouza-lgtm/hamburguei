@@ -5,13 +5,13 @@
 <style>
 body{min-height:100vh}header,main{width:min(94%,980px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}header a,footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:bold}
 section{background:#192947 url(img/fio-ondas.svg) bottom center/100% 18px no-repeat;color:#fff8e9;border-radius:24px;padding:clamp(22px,5vw,54px);box-shadow:0 15px 32px #15243b22;display:grid;gap:18px}small{color:#efc575;letter-spacing:.1em;font:bold 16px Nunito}input{border:1px solid #bfb8a9;padding:14px;border-radius:12px;font:inherit;width:100%;display:block;margin-top:6px}#lista{min-height:56vh;align-content:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px;margin:20px 0}#lista a,form{border-radius:15px;padding:22px;background:linear-gradient(120deg,#fffefa,#fff9ea);box-shadow:0 5px 16px #18253c12,inset 0 0 0 1px #ddcfb7;text-decoration:none;overflow-wrap:anywhere}#lista b{font:800 23px/1.1 'Baloo 2';display:block;margin-top:10px}#lista a:hover{outline:2px solid #bd3628}footer,#status,form{margin:22px 0}form button{margin-top:18px}[hidden]{display:none!important}#acao{justify-self:start}footer{padding-bottom:40px}
-#lista:empty{min-height:65vh}#buscar,#acao{justify-self:center}section{text-align:center}#nota{margin:auto}section{background-color:#192947}</style><script defer src="js/ficha.js"></script><script defer src="js/guia.js"></script><link rel="stylesheet" href="css/ficha.css"></head>
+#lista:empty{min-height:65vh}#buscar,#acao{justify-self:center}section{text-align:center}#nota{margin:auto}section{background-color:#192947}</style><script defer src="js/ficha.js"></script><script defer src="js/guia.js?v=3"></script><link rel="stylesheet" href="css/ficha.css?v=3"></head>
 <body><header><a href="/"><img src="img/logo-principal.svg" width="160" alt="Hamburguei"></a><a href="conta">Minha conta</a></header>
 <main><section><small id="local">GUIA • SÃO PAULO</small><h1>Onde você quer comer?</h1>
 <label id="busca">Nome da casa ou cidade<input type="search" placeholder="Ex. Andradina"></label><button id="buscar" class="botao chapa" data-cta="principal">Ver resultados</button>
-<p id="nota">Dados do CNPJ de novembro de 2026. Confirme o atendimento antes da visita.</p>
+<p id="nota"><a href="guia?pedir=1">Com pedido online</a>　<a href="guia?rota=1">Minha rota</a></p>
 <a hidden class="botao chapa" id="acao">Sou proprietário desta hamburgueria</a></section>
-<p role="status" id="status">Consultando o guia…</p>
+<p role="status" id="status">Buscando hamburguerias…</p>
 <form hidden><label>WhatsApp comercial com DDD<input type="tel" required maxlength="20" autocomplete="tel"></label>
 <p>Usaremos o número para conferir seu vínculo com a casa. Ele fica restrito à equipe.</p>
 <button class="botao chapa">Enviar para revisão</button></form>
@@ -35,4 +35,4 @@ section{background:#192947 url(img/fio-ondas.svg) bottom center/100% 18px no-rep
 <button class="botao chapa">Enviar para revisão</button><p role="status" id="retorno"></p></form></details>
 <div id="gestao" class="painelCasa" hidden></div>
 <div id="lista"></div><button hidden class="botao" id="mais">Ver mais casas</button>
-<footer><a href="guia?pedir=1">Casas com pedido online</a> · <a href="guia?rota=1">Minha rota</a> · <a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Fonte — <a href="https://huggingface.co/datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-11">Dados abertos do CNPJ, novembro de 2026</a></p></footer></main></body></html>
+<div id="aprovadas"></div><footer><a href="/equipamentos/">Equipamentos</a> · <a href="guia?pedir=1">Casas com pedido online</a> · <a href="guia?rota=1">Minha rota</a> · <a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Confirme o funcionamento antes de ir. Fonte — <a href="https://huggingface.co/datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-11">Dados abertos do CNPJ, novembro de 2026</a></p></footer></main></body></html>

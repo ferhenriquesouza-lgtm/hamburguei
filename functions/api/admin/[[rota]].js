@@ -6,7 +6,7 @@
 
 import catalogo from '../../../vitrine/produtos.json';
 
-import plataforma from '../../../admin-privado/plataforma.txt';
+
 
 const COOKIE = 'hb_admin';
 const SESSAO_DIAS = 30;
@@ -165,10 +165,6 @@ export async function onRequest({ request, env, params }) {
     if (rota === 'entrar' && metodo === 'POST') return await entrar(request, env);
     if (rota === 'sair' && metodo === 'POST') return sair(request);
     if (!(await sessaoValida(env, request))) return json({ ok: false, erro: 'entrar' }, 401);
-    if (rota === 'plataforma.js' && metodo === 'GET') {
-      return new Response(plataforma, { headers: { ...BASE, 'Content-Type': 'text/javascript; charset=utf-8',
-        'Cross-Origin-Resource-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff' } });
-    }
     if (rota === 'resumo' && metodo === 'GET') {
       const total = await env.DB.prepare('SELECT COUNT(*) AS total FROM lista').first('total');
       return json({ ok: true, total });

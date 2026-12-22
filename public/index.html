@@ -1,100 +1,38 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <base href="/portal/">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://hamburguei.com.br/">
-  <title>Hamburguei | O verdadeiro guia do hambúrguer perfeito.</title>
-  <meta name="description" content="Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.">
-  <meta property="og:title" content="Hamburguei | O verdadeiro guia do hambúrguer perfeito.">
-  <meta property="og:description" content="Acha hamburguerias perto de você, faz o check-in e coleciona carimbos. Cria seu passaporte grátis e vê as mais votadas por quem esteve lá.">
-  <meta property="og:image" content="img/Compartilhamento.jpg">
-  <link rel="icon" href="img/simbolo.svg">
-  <script>
-    if (location.protocol !== 'file:') {
-      for (const nome of ['baloo-2-latin-800-normal','nunito-latin-700-normal']) {
-        const link = Object.assign(document.createElement('link'), {
-          rel:'preload', as:'font', type:'font/woff2', href:'fontes/'+nome+'.woff2', crossOrigin:'anonymous'
-        });
-        document.head.append(link);
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="css/fontes.css">
-  <link rel="stylesheet" href="css/escala.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/componentes.css">
-  <link rel="stylesheet" href="css/inicio.css">
-  <script src="dados/exemplo.js" defer></script>
-  <script src="js/carimbo.js" defer></script>
-  <script src="js/portal.js" defer></script>
-  <script src="js/inicio.js" defer></script>
-</head>
-<body data-tela="inicio" id="topo">
-<div class="faixa">Guia em preparação · conteúdo ilustrativo</div>
-<header class="topo miolo"></header>
-<main>
-  <section class="frase">
-        <h1>O verdadeiro guia do hambúrguer perfeito.</h1>
-        <p>Quem dá a nota é quem foi lá e comeu, e cada casa vira um carimbo no seu passaporte.</p>
-        <button class="botao chapa" data-cta="principal" data-abrir="criar"><span data-icon="passaporte"></span>Quero o meu passaporte</button>
-  </section>
-  <figure class="viagem">
-        <div class="postal">
-          <img class="foto" src="img/fotos/ensaio-capa-800.jpg" srcset="img/fotos/ensaio-capa-800.jpg 800w, img/fotos/ensaio-capa-1600.jpg 1600w" sizes="(min-width: 760px) min(42vw, 510px), 100vw" width="800" height="533" alt="Duplo do Trilho com duas carnes na chapa, cheddar derretido e cebola dourada no pão com gergelim" fetchpriority="high">
-        </div>
-        <figcaption class="disco"><span class="selo carimba" style="--giro:0deg" data-selo></span></figcaption>
-  </figure>
-  <section class="miolo semana" id="semana">
-    <h2>Essa semana no Hamburguei</h2>
-    <div class="fileira mosaico" tabindex="0" role="group" aria-label="Destaques da semana"></div>
-  </section>
-  <div class="miolo rede">
-    <section id="pessoal">
-      <h2>O que o pessoal anda comendo</h2>
-      <section id="perto">
-        <h2>Perto de você</h2>
-        <form class="busca-dupla procura" action="guia" method="get" role="search">
-          <div class="linha"><span data-icon="lupa"></span><input name="nome" type="search" aria-label="Qual casa você procura?" placeholder="Nome da casa" autocomplete="off"></div>
-          <div class="linha"><span data-icon="pin"></span><input name="cidade" type="search" list="cidades" aria-label="Buscar por cidade" placeholder="Cidade ou estado" value="Andradina, SP" autocomplete="off"></div>
-          <datalist id="cidades"></datalist>
-          <div class="acoes">
-            <button class="botao" type="submit" data-cta="procurar">Procurar</button>
-            <button class="texto-link" type="button" data-cta="onde">Usar minha localização</button>
-          </div>
-        </form>
-        <div class="fileira arredores" tabindex="0" role="group" aria-label="Casas de Andradina"></div>
-        <a class="texto-link" data-cta="explorar" href="explorar.html">Ver todas de Andradina</a>
-      </section>
-      <section id="clube" class="vale">
-        <h2>Fritas por conta da casa na Chapa do Trilho</h2>
-        <p>É o agrado de dezembro pra quem é do clube, e cada parceira tem o seu.</p>
-        <a class="texto-link" data-cta="clube" href="clube.html">Conhecer o clube</a>
-      </section>
-      <a class="texto-link" data-cta="posts" href="comunidade.html#fotos">Ver mais posts de Andradina</a>
-    </section>
-    <aside hidden><div class="placar-lateral">
-      <h2>Título de dezembro</h2>
-      <p></p>
-      <a class="texto-link" href="ranking.html?tipo=casas">Ver a disputa</a>
-    </div></aside>
-  </div>
-  <section class="donos miolo">
-    <div class="dono">
-      <h2>Tem uma hamburgueria?</h2>
-      <p>A sua casa já está no guia. Assumir a página é de graça e vem com a placa do QR Code pro balcão. Pagar só faz a casa aparecer mais, porque a nota quem dá é o pessoal.</p>
-      <a class="texto-link" data-cta="assumir" href="para-hamburguerias.html">Assumir a página da minha casa</a>
-    </div>
-    <div id="quem">
-      <figure class="vaga folha"><img src="img/simbolo.svg" width="56" height="56" alt="" loading="lazy"></figure>
-      <div><h2>Quem começou isso</h2>
-        <p>Foi o Fernando, dono de hamburgueria em Andradina, SP. Ele aprendeu no balcão que quem dá a nota é o cliente.</p>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="rodape noite"></footer>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><base href="/portal/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:image" content="https://hamburguei.com.br/portal/img/Compartilhamento.jpg"><title>Guia de hamburguerias de SP | Hamburguei</title>
+<meta name="description" content="Procure uma hamburgueria pelo nome ou cidade no estado de São Paulo e solicite a página da sua casa.">
+<link rel="stylesheet" href="css/fontes.css"><link rel="stylesheet" href="css/escala.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+<style>
+body{min-height:100vh}header,main{width:min(94%,980px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}header a,footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:bold}
+section{background:#192947 url(img/fio-ondas.svg) bottom center/100% 18px no-repeat;color:#fff8e9;border-radius:24px;padding:clamp(22px,5vw,54px);box-shadow:0 15px 32px #15243b22;display:grid;gap:18px}small{color:#efc575;letter-spacing:.1em;font:bold 16px Nunito}input{border:1px solid #bfb8a9;padding:14px;border-radius:12px;font:inherit;width:100%;display:block;margin-top:6px}#lista{min-height:56vh;align-content:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px;margin:20px 0}#lista a,form{border-radius:15px;padding:22px;background:linear-gradient(120deg,#fffefa,#fff9ea);box-shadow:0 5px 16px #18253c12,inset 0 0 0 1px #ddcfb7;text-decoration:none;overflow-wrap:anywhere}#lista b{font:800 23px/1.1 'Baloo 2';display:block;margin-top:10px}#lista a:hover{outline:2px solid #bd3628}footer,#status,form{margin:22px 0}form button{margin-top:18px}[hidden]{display:none!important}#acao{justify-self:start}footer{padding-bottom:40px}
+#lista:empty{min-height:65vh}#buscar,#acao{justify-self:center}section{text-align:center}#nota{margin:auto}section{background-color:#192947}</style><script defer src="js/ficha.js"></script><script defer src="js/guia.js?v=3"></script><link rel="stylesheet" href="css/ficha.css?v=3"></head>
+<body><header><a href="/"><img src="img/logo-principal.svg" width="160" alt="Hamburguei"></a><a href="conta">Minha conta</a></header>
+<main><section><small id="local">GUIA • SÃO PAULO</small><h1>Onde você quer comer?</h1>
+<label id="busca">Nome da casa ou cidade<input type="search" placeholder="Ex. Andradina"></label><button id="buscar" class="botao chapa" data-cta="principal">Ver resultados</button>
+<p id="nota"><a href="guia?pedir=1">Com pedido online</a>　<a href="guia?rota=1">Minha rota</a></p>
+<a hidden class="botao chapa" id="acao">Sou proprietário desta hamburgueria</a></section>
+<p role="status" id="status">Buscando hamburguerias…</p>
+<form hidden><label>WhatsApp comercial com DDD<input type="tel" required maxlength="20" autocomplete="tel"></label>
+<p>Usaremos o número para conferir seu vínculo com a casa. Ele fica restrito à equipe.</p>
+<button class="botao chapa">Enviar para revisão</button></form>
+<div id="perfil" hidden>
+<div id="fotos"></div>
+<div id="pedir"></div>
+<div class="painelCasa"><h2>Antes de ir</h2><p id="descricao"></p><p id="end"></p><p id="hora"></p><p id="canal"></p><div id="links"></div></div>
+</div><article class="painelCasa rota" hidden><b id="progresso"></b><p>Escolha três casas pra conhecer. Sua rota fica neste navegador.</p><button class="botao chapa" id="salvar">Quero conhecer</button> <a href="guia?rota=1">Ver minha rota</a></article>
+<details hidden class="painelCasa"><summary>Enviar foto ou atualizar dados</summary>
+<a id="loginFicha" hidden>Entrar para contribuir</a>
+<form id="editar"><p>Preencha só o que você conhece. A equipe confere cada sugestão.</p>
+<label>Foto da casa ou do pedido<input type="file" accept="image/jpeg,image/webp,image/png"></label>
+<label><input type="checkbox" name="direitos"> Tenho autorização para publicar a foto.</label>
+<label>O que tem na casa<input name="descricao" maxlength="500"></label>
+<label>Endereço comercial<input name="endereco"></label>
+<label>Horário de atendimento<input name="horario"></label>
+<label>WhatsApp comercial com DDD<input name="telefone" inputmode="numeric" pattern="[0-9]{10,11}"></label>
+<label>Link do cardápio para pedidos<input name="menu" type="url"></label>
+<label>Link da loja no iFood<input name="ifood" type="url"></label>
+<label>Site ou rede oficial<input name="site" type="url"></label>
+<button class="botao chapa">Enviar para revisão</button><p role="status" id="retorno"></p></form></details>
+<div id="gestao" class="painelCasa" hidden></div>
+<div id="lista"></div><button hidden class="botao" id="mais">Ver mais casas</button>
+<div id="aprovadas"></div><footer><a href="/equipamentos/">Equipamentos</a> · <a href="guia?pedir=1">Casas com pedido online</a> · <a href="guia?rota=1">Minha rota</a> · <a href="guia">Todas as casas</a> · <a href="para-hamburguerias#cadastro">Cadastrar outra casa</a><p>Confirme o funcionamento antes de ir. Fonte — <a href="https://huggingface.co/datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-11">Dados abertos do CNPJ, novembro de 2026</a></p></footer></main></body></html>

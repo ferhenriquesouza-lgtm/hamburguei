@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Comunidades de quem come hambúrguer | Hamburguei</title>
+  <meta name="description" content="Acha a sua turma no Hamburguei: a comunidade da sua cidade, o Time do picles, quem faz em casa e quem pega estrada só pra carimbar.">
+  <meta property="og:title" content="Comunidades de quem come hambúrguer | Hamburguei">
+  <meta property="og:description" content="Acha a sua turma no Hamburguei: a comunidade da sua cidade, o Time do picles, quem faz em casa e quem pega estrada só pra carimbar.">
+  <meta property="og:image" content="img/Compartilhamento.jpg">
+  <link rel="icon" href="img/simbolo.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const nome of ['baloo-2-latin-800-normal','nunito-latin-700-normal']) {
+        const link = Object.assign(document.createElement('link'), {
+          rel:'preload', as:'font', type:'font/woff2', href:'fontes/'+nome+'.woff2', crossOrigin:'anonymous'
+        });
+        document.head.append(link);
+      }
+      // O fio de ondas do painel é a maior peça da primeira tela: pedir cedo adianta a primeira pintura completa.
+      document.head.append(Object.assign(document.createElement('link'), {rel:'preload', as:'image', href:'img/fio-ondas.svg', fetchPriority:'high'}));
+    }
+  </script>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/escala.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/comunidades.css">
+  <script src="dados/exemplo.js" defer></script>
+  <script src="js/carimbo.js" defer></script>
+  <script src="js/portal.js" defer></script>
+  <script src="js/comunidades.js" defer></script>
+</head>
+<body data-tela="comunidades" id="topo">
+<div class="faixa">Guia em preparação · conteúdo ilustrativo</div>
+<header class="topo miolo"></header>
+<main>
+  <section class="painel noite capa-turma lista">
+    <h1>Comunidades</h1>
+    <div class="folha caderneta" id="andradina">
+      <img class="foto" src="img/fotos/ensaio-salao-800.jpg" srcset="img/fotos/ensaio-salao-800.jpg 800w, img/fotos/ensaio-salao-1600.jpg 1600w" sizes="(min-width:760px) 550px, 96vw" width="800" height="533" alt="Mesas e banco de madeira junto à parede de azulejos, sob as luzes do salão" fetchpriority="high">
+      <div class="centro">
+        <h2 data-valor="turma.nome">Andradina come hambúrguer</h2>
+        <p data-valor="turma.frase">A turma de Andradina está escolhendo a casa de dezembro.</p>
+        <p class="membros"><span class="discos" aria-hidden="true"></span><span><span data-valor="turma.membros">312</span> membros</span></p>
+        <a class="botao chapa" data-cta="principal" href="comunidade.html">Ver comunidade</a>
+      </div>
+    </div>
+  </section>
+  <section class="turmas" aria-label="Comunidades de quem pede sempre igual">
+    <div class="grupo"></div>
+  </section>
+  <section class="turmas" aria-label="Comunidades de quem cozinha e de quem viaja">
+    <div class="grupo"></div>
+  </section>
+</main>
+<footer class="rodape noite"></footer>
+</body>
+</html>

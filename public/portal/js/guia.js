@@ -27,25 +27,33 @@ async function iniciar(){
   };
   return;
  }
+ d.sort((a,b)=>Number(!!(b.menu||b.ifood))-Number(!!(a.menu||a.ifood)));
+ let aprovadas=[];
  const rota=params.has('rota');
  if(rota){$('h1').textContent='Minha rota';$('#nota').textContent='Casas salvas neste navegador.'}
  const input=$('#busca input'),more=$('#mais'),list=$('#lista');
  input.value=[params.get('nome'),params.get('cidade')].filter(Boolean).join(' ');
- let limit=9;
+ if(params.has('pedir'))$('h1').textContent='Onde pedir online?';
+ let limit=6;
+ if(!rota&&!params.has('pedir'))fetch('/api/casas').then(r=>r.json()).then(a=>{aprovadas=a.casas||[];render()}).catch(()=>{});
+ 
  function render(){
   const terms=normal(input.value).split(' ');
   const saved=rota?JSON.parse(localStorage.getItem("hg-rota")||"[]"):[];const hits=d.filter(c=>(!params.has("pedir")||c.menu||c.ifood)&&(!rota||saved.includes(c.slug))&&terms.every(t=>c.busca.includes(t)));
-  msg.textContent=hits.length+' resultado(s) no guia';
+  const outras=aprovadas.filter(c=>terms.every(t=>normal(c.nome+' '+c.cidade+' '+c.estado).includes(t)));
+  $('#aprovadas').replaceChildren(...outras.map(c=>{const p=document.createElement('p');p.textContent=c.nome+' • '+c.endereco+', '+c.cidade+' '+c.estado;return p}));
+  const count=hits.length+outras.length;
+  msg.textContent=count?count+' casas encontradas':rota?'Sua rota está vazia. Abra uma casa e toque em “Quero conhecer”.':'Nenhuma casa encontrada. Tente outro nome ou cidade.';
   list.replaceChildren(...hits.slice(0,limit).map(c=>{
    const a=document.createElement('a'),b=document.createElement('b');
    a.href='guia?casa='+c.slug;a.textContent=c.cidade+' • '+c.uf;b.textContent=c.nome;a.append(b);
    if(c.slug==='original-andradina'){const img=new Image();img.src='img/casas/original-1000.webp';img.alt='Burguer Original';a.prepend(img)}
-   if(c.menu||c.ifood)a.append(document.createElement('br'),[c.menu?'Cardápio digital':'',c.ifood?'iFood':''].filter(Boolean).join(' • '));
+   if(!c.menu&&!c.ifood)a.append('Dados a confirmar');else a.append(document.createElement('br'),[c.menu?'Cardápio digital':'',c.ifood?'iFood':''].filter(Boolean).join(' • '));
    return a
   }));
   more.hidden=limit>=hits.length;
  }
  $('#buscar').onclick=()=>{render();msg.scrollIntoView();};
- input.oninput=()=>{limit=9;render()};more.onclick=()=>{limit+=9;render()};render();
+ input.onkeydown=e=>{if(e.key==='Enter')$('#buscar').click()};input.oninput=()=>{limit=6;render()};more.onclick=()=>{limit+=9;render()};render();
 }
 iniciar().catch(()=>msg.textContent='Não conseguimos consultar o guia agora.');

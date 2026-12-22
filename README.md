@@ -126,3 +126,6 @@ Em /portal/guia a busca aceita cidade ou nome. O parâmetro casa abre a ficha. A
 As migrações 0006 e 0007 criam versões das informações e incluem o Original como ficha adicional, sem destaque. Fontes em originalandradina.com.br/sobre, site-v17 do Original (acervo próprio), pedido.brendi.com.br/nugrill-hamburgueria-artesanal, descubrariopreto.com.br (artigo sobre sete hamburguerias), cabanaburger.com.br e iFood da unidade Cerâmica. As URLs de pedido ficam nos dados das migrações.
 A consulta /portal/guia?pedir=1 filtra fichas com pedido online. Minha rota é local ao navegador, sem votos ou carimbos.
 Sugestões de contas autenticadas ficam pendentes em /admin/casas. Verifique direitos da imagem, domínio, unidade e endereço comercial antes de aprovar. A aprovação mescla campos e substitui a foto de contribuição anterior. Galerias editoriais ficam separadas. Fotos recebidas são reduzidas pelo navegador. Não há publicação automática.
+
+## 2026-12-22 • Entrada pelo guia real
+A raiz usa a mesma página de public/portal/guia.html com base /portal/. O conteúdo fictício foi arquivado fora da pasta pública. Os links antigos levam ao guia ou à conta. A vitrine usa anúncios comuns. Revisar o aviso de comissão ao incluir links de afiliado.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Assume a página da sua hamburgueria | Hamburguei</title>
+  <meta name="description" content="Escreve o nome da sua hamburgueria pra ver o carimbo. Conhece a página grátis, o QR Code oficial e as opções de destaque no mapa.">
+  <meta property="og:title" content="Assume a página da sua hamburgueria | Hamburguei">
+  <meta property="og:description" content="Escreve o nome da sua hamburgueria pra ver o carimbo. Conhece a página grátis, o QR Code oficial e as opções de destaque no mapa.">
+  <meta property="og:image" content="img/Compartilhamento.jpg">
+  <link rel="icon" href="img/simbolo.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const nome of ['baloo-2-latin-800-normal','nunito-latin-700-normal']) {
+        const link = Object.assign(document.createElement('link'), {
+          rel:'preload', as:'font', type:'font/woff2', href:'fontes/'+nome+'.woff2', crossOrigin:'anonymous'
+        });
+        document.head.append(link);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/escala.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/para-hamburguerias.css">
+  <script src="dados/exemplo.js" defer></script>
+  <script src="js/carimbo.js" defer></script>
+  <script src="js/portal.js" defer></script>
+  <script src="js/para-hamburguerias.js" defer></script>
+</head>
+<body data-tela="para-hamburguerias" id="topo">
+<div class="faixa">Guia em preparação · conteúdo ilustrativo</div>
+<header class="topo miolo"></header>
+<main>
+  <section class="painel noite oficina">
+    <div class="miolo">
+      <h1>O carimbo da sua hamburgueria</h1>
+      <div class="matriz"><span class="selo"></span></div>
+      <div class="centro teste">
+        <label class="campo">Digite o nome pra ver como fica
+          <input id="modelo" maxlength="28" autocomplete="off" placeholder="Nome da casa">
+        </label>
+        <a class="botao chapa" data-cta="principal" href="#cadastro">Assumir a página da minha casa</a>
+      </div>
+    </div>
+  </section>
+  <section class="miolo par basico">
+    <figure><img class="foto" width="800" height="533" src="img/fotos/ensaio-cozinha-800.jpg" srcset="img/fotos/ensaio-cozinha-800.jpg 800w, img/fotos/ensaio-cozinha-1600.jpg 1600w" sizes="(min-width:760px) 550px, 96vw" alt="Cozinha aberta com chapa de aço e azulejos claros vista do balcão de madeira" loading="lazy" decoding="async"></figure>
+    <div class="centro">
+      <h2>Página e carimbo grátis</h2>
+      <p>Você recebe a página no guia e a plaquinha com o QR Code pro balcão. Participar do clube também é grátis. Você escolhe o agrado.</p>
+      <a class="texto-link" href="hamburgueria.html" data-cta="exemplo">Ver a página de uma casa</a>
+    </div>
+  </section>
+  <section class="painel folha plano">
+    <div class="miolo par">
+      <div class="centro">
+        <h2>Plano pago</h2>
+        <p>Destaque sua casa na busca e no mapa, publique promoções e acompanhe quantas visitas viraram carimbos.</p>
+        <span class="etiqueta"><span data-valor="precoPlano"></span></span>
+        <strong>Só quem carimbou a visita pode dar nota.</strong>
+        <a class="texto-link" href="ranking.html?tipo=casas" data-cta="ranking">Entender como funciona a nota</a>
+      </div>
+      <figure><img class="foto" width="800" height="533" src="img/fotos/ensaio-queijo-800.jpg" srcset="img/fotos/ensaio-queijo-800.jpg 800w, img/fotos/ensaio-queijo-1600.jpg 1600w" sizes="(min-width:760px) 550px, 96vw" alt="Mão colocando uma fatia de cheddar sobre a carne na chapa de aço" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+  <section class="painel noite registro" id="cadastro">
+    <div class="miolo par">
+      <div class="centro">
+        <h2>Dados da hamburgueria</h2>
+        <div class="matriz"><span class="selo"></span></div>
+      </div>
+      <form class="centro folha" id="cadastro-casa" autocomplete="on">
+        <label class="campo">Nome da casa<input id="nome" maxlength="28" required></label>
+        <label class="campo">Cidade<input id="local" maxlength="26" required></label>
+        <label class="campo">WhatsApp com DDD<input id="contato" type="tel" placeholder="(00) 00000-0000" maxlength="20" required></label>
+        <label class="campo">Estado (UF)<input id="estado" maxlength="2" placeholder="SP" required></label>
+        <label class="campo">Endereço completo<input id="endereco" maxlength="180" autocomplete="street-address" required></label>
+        <label class="campo">CNPJ, se tiver<input id="cnpj" inputmode="numeric" maxlength="18"></label>
+        <p>Para enviar, entre na sua conta. A casa aparece no guia depois da revisão.</p>
+        <p id="cadastro-estado" role="status" aria-live="polite"></p>
+        <button class="botao chapa" data-cta="assumir" type="submit">Enviar para revisão</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="rodape noite"></footer>
+</body>
+</html>
