@@ -1,3 +1,4 @@
+import { esquecerIndice } from './indice.js';
 import { mesmaOrigem } from './sessao.js';
 
 export async function revisar({ rota, metodo, request, env, json }) {
@@ -5,7 +6,7 @@ export async function revisar({ rota, metodo, request, env, json }) {
     return json(
       (
         await env.DB.prepare(
-          "SELECT f.id,g.nome,g.cidade,f.dados,u.email FROM fichas f JOIN guia g USING(slug) JOIN usuarios u ON u.id=f.autor WHERE f.estado='pendente' ORDER BY f.id LIMIT 4",
+          "SELECT f.id,g.nome,g.cidade,f.dados,a.dados AS atual,u.email FROM fichas f JOIN guia g USING(slug) LEFT JOIN fichas a ON a.slug=f.slug AND a.estado='publicada' JOIN usuarios u ON u.id=f.autor WHERE f.estado='pendente' ORDER BY f.id LIMIT 4",
         ).all()
       ).results,
     );
@@ -20,6 +21,7 @@ export async function revisar({ rota, metodo, request, env, json }) {
     )
       .bind(estado, estado, id)
       .run();
+    if (estado === 'publicada') await esquecerIndice();
     return json({ ok: !!r.meta.changes });
   }
   if (rota === 'vinculos' && metodo === 'GET') {
@@ -69,6 +71,7 @@ export async function revisar({ rota, metodo, request, env, json }) {
       .bind(estado, id)
       .run();
     if (!resultado.meta.changes) return json({ ok: false, erro: 'nao_pendente' }, 409);
+    if (estado === 'aprovada') await esquecerIndice();
     return json({ ok: true });
   }
   return json({ ok: false, erro: 'rota' }, 404);

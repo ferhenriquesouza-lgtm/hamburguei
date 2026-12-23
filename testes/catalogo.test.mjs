@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { explorar, consultarCasa } from '../servidor/catalogo.js';
+import { explorar, lerIndice, consultarCasa } from '../servidor/catalogo.js';
 
 function banco() {
   const sql = new DatabaseSync(':memory:');
@@ -40,7 +40,7 @@ function banco() {
     batch: (consultas) => consultas.map((q) => ({ results: q.all() })),
   };
 }
-const buscar = (db, opcoes = {}) => explorar(db, { busca: '', inicio: 0, ...opcoes });
+const buscar = async (db, opcoes = {}) => explorar(await lerIndice(db), { busca: '', inicio: 0, ...opcoes });
 test('paginação respeita a ordem e a visibilidade sem repetir registros', async () => {
   const db = banco();
   const a = await buscar(db);

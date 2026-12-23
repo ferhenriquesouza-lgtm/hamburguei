@@ -1,4 +1,11 @@
 import { mesmaOrigem } from '../../../servidor/sessao.js';
+import {
+  aparelhoConhecido,
+  cookieDoAparelho,
+  endereco,
+  limparTentativas,
+  reservarTentativa,
+} from '../../../servidor/freio.js';
 import { revisar } from '../../../servidor/revisao.js';
 // Admin da lista de espera (só o Fernando): POST /api/admin/entrar e /sair, GET /api/admin/lista, /planilha e /cliques
 // (os cliques da vitrine de equipamentos nos últimos 30 dias).
@@ -9,9 +16,10 @@ import { revisar } from '../../../servidor/revisao.js';
 import catalogo from '../../../vitrine/produtos.json';
 
 const COOKIE = 'hb_admin';
+const APARELHO = 'hb_admin_aparelho';
 const SESSAO_DIAS = 30;
 const ERRADAS_POR_ENDERECO = 5; // em 15 minutos
-const ERRADAS_NO_TOTAL = 50; // em 15 minutos, somando todos os endereços (freio contra muitos de uma vez)
+const ERRADAS_NO_TOTAL = 50; // em 15 minutos, somando os endereços; não vale pra aparelho que já entrou
 
 const BASE = {
   'Cache-Control': 'no-store',
@@ -64,40 +72,41 @@ async function sessaoValida(env, request) {
 async function entrar(request, env) {
   if (!mesmaOrigem(request)) return json({ ok: false, erro: 'origem' }, 403);
   const db = env.DB;
-  const ipHash = hex(
-    await sha256((request.headers.get('cf-connecting-ip') || '') + (env.SAL || 'hamburguei')),
-  );
-  await db.prepare("DELETE FROM admin_tentativas WHERE criado_em < datetime('now', '-1 day')").run();
-  const doEndereco = await db
-    .prepare(
-      "SELECT COUNT(*) AS n FROM admin_tentativas WHERE ip_hash = ?1 AND criado_em > datetime('now', '-15 minutes')",
-    )
-    .bind(ipHash)
-    .first('n');
-  const noTotal = await db
-    .prepare(
-      "SELECT COUNT(*) AS n FROM admin_tentativas WHERE criado_em > datetime('now', '-15 minutes')",
-    )
-    .first('n');
-  if (doEndereco >= ERRADAS_POR_ENDERECO || noTotal >= ERRADAS_NO_TOTAL)
-    return json({ ok: false, erro: 'muitas' }, 429);
-
   let dados;
   try {
     dados = await request.json();
   } catch {
     return json({ ok: false, erro: 'dados' }, 400);
   }
+  await db.prepare("DELETE FROM admin_tentativas WHERE criado_em < datetime('now', '-1 day')").run();
+  // aparelho que já entrou não depende do limite geral: ninguém de fora tranca o dono
+  const conhecido = await aparelhoConhecido(request, env.SAL, APARELHO, 'admin');
+  const chave = conhecido || hex(await sha256(endereco(request) + (env.SAL || 'hamburguei')));
+  const liberada = await reservarTentativa(
+    db,
+    'admin_tentativas',
+    chave,
+    ERRADAS_POR_ENDERECO,
+    conhecido ? null : ERRADAS_NO_TOTAL,
+  );
+  if (!liberada) return json({ ok: false, erro: 'muitas' }, 429);
+
   const senha = String((dados && dados.senha) || '').slice(0, 200);
   if (!iguais(await sha256(senha), await sha256(env.ADMIN_SENHA))) {
-    await db.prepare('INSERT INTO admin_tentativas (ip_hash) VALUES (?1)').bind(ipHash).run();
     await new Promise((fim) => setTimeout(fim, 600)); // atrasa quem tenta adivinhar
     return json({ ok: false, erro: 'senha' }, 401);
   }
-  await db.prepare('DELETE FROM admin_tentativas WHERE ip_hash = ?1').bind(ipHash).run();
+  await limparTentativas(db, 'admin_tentativas', chave);
   const exp = Math.floor(Date.now() / 1000) + SESSAO_DIAS * 86400;
   const cookie = `${COOKIE}=${exp}.${await assinar(env, exp)}; Path=/api/admin; Max-Age=${SESSAO_DIAS * 86400}; HttpOnly; Secure; SameSite=Strict`;
-  return json({ ok: true }, 200, { 'Set-Cookie': cookie });
+  return lembrarAparelho(request, env, json({ ok: true }, 200, { 'Set-Cookie': cookie }));
+}
+
+// Só chamar com a senha conferida ou a sessão válida.
+async function lembrarAparelho(request, env, resposta) {
+  if (env.SAL && !(await aparelhoConhecido(request, env.SAL, APARELHO, 'admin')))
+    resposta.headers.append('Set-Cookie', await cookieDoAparelho(env.SAL, APARELHO, 'admin', '/api/admin'));
+  return resposta;
 }
 
 function sair(request) {
@@ -246,7 +255,7 @@ export async function onRequest({ request, env, params }) {
       const total = await env.DB.prepare('SELECT COUNT(*) AS total FROM lista').first('total');
       return json({ ok: true, total });
     }
-    if (rota === 'lista' && metodo === 'GET') return await lista(env);
+    if (rota === 'lista' && metodo === 'GET') return await lembrarAparelho(request, env, await lista(env));
     if (rota === 'planilha' && metodo === 'GET') return await planilha(env);
     if (rota === 'cliques' && metodo === 'GET') return await cliques(env);
     return await revisar({ rota, metodo, request, env, json });

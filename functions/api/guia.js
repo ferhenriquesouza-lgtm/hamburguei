@@ -1,11 +1,12 @@
 import { todas, pedidos, consultarCasa } from '../../servidor/catalogo.js';
+import { indice } from '../../servidor/indice.js';
 import { usuarioAtual, resposta, mesmaOrigem } from '../../servidor/sessao.js';
-export async function onRequest({ env, request }) {
+export async function onRequest({ env, request, waitUntil }) {
   const db = env.DB,
     p = new URL(request.url).searchParams;
   const slug = p.get('casa');
   if (request.method === 'GET' && !p.has('meus') && !slug)
-    return resposta((await db.prepare(todas).all()).results);
+    return resposta(todas(await indice(db, waitUntil)));
   const user = await usuarioAtual(request, db);
   if (request.method === 'GET') {
     if (p.has('meus')) {

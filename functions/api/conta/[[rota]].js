@@ -8,8 +8,17 @@ import {
   senhaHash,
   aleatorio,
 } from '../../../servidor/sessao.js';
+import {
+  aparelhoConhecido,
+  cookieDoAparelho,
+  endereco,
+  limparTentativas,
+  reservarTentativa,
+} from '../../../servidor/freio.js';
 import { minhas, pedidos } from '../../../servidor/catalogo.js';
 
+const APARELHO = 'hb_aparelho';
+const ERRADAS_POR_CONTA = 10; // em 15 minutos, somando os endereços desconhecidos
 export async function onRequest({ request, env, params }) {
   const rota = [].concat(params.rota || []).join('/');
   const metodo = request.method;
@@ -36,11 +45,11 @@ export async function onRequest({ request, env, params }) {
           .prepare('DELETE FROM sessoes WHERE token_hash=?')
           .bind(await hash(token))
           .run();
-      return resposta({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });
+      return resposta({ ok: true }, 200, [cookie('', 0)]);
     }
     if (!['criar', 'entrar'].includes(rota) || metodo !== 'POST')
       return resposta({ ok: false, erro: 'rota' }, 404);
-    const ipHash = await hash((request.headers.get('cf-connecting-ip') || '') + env.SAL);
+    const ipHash = await hash(endereco(request) + env.SAL);
     const tentativas = await db
       .prepare(
         "SELECT COUNT(*) AS n FROM tentativas_conta WHERE ip_hash=? AND criado_em>datetime('now','-1 hour')",
@@ -80,12 +89,17 @@ export async function onRequest({ request, env, params }) {
         .prepare('INSERT INTO usuarios(nome,email,cidade,senha_hash,senha_sal) VALUES(?,?,?,?,?)')
         .bind(nome, email, cidade, await senhaHash(senha, sal), sal)
         .run();
-      return resposta(
-        { ok: true, usuario: { id: resultado.meta.last_row_id, nome, email, cidade } },
-        201,
-        { 'Set-Cookie': await criarSessao(db, resultado.meta.last_row_id) },
-      );
+      return resposta({ ok: true, usuario: { id: resultado.meta.last_row_id, nome, email, cidade } }, 201, [
+        await criarSessao(db, resultado.meta.last_row_id),
+        await cookieDoAparelho(env.SAL, APARELHO, email, '/api/conta'),
+      ]);
     }
+    // Vale também pra e-mail sem conta: o limite não revela quem tem cadastro.
+    const freio =
+      (await aparelhoConhecido(request, env.SAL, APARELHO, email)) ||
+      (await hash(`conta|${email}|${env.SAL}`));
+    if (!(await reservarTentativa(db, 'tentativas_conta', freio, ERRADAS_POR_CONTA)))
+      return resposta({ ok: false, erro: 'muitas' }, 429);
     const usuario = await db
       .prepare('SELECT id,nome,email,cidade,senha_hash,senha_sal FROM usuarios WHERE email=?')
       .bind(email)
@@ -95,17 +109,17 @@ export async function onRequest({ request, env, params }) {
     let diferenca = 0;
     for (let i = 0; i < 64; i++) diferenca |= esperado.charCodeAt(i) ^ recebido.charCodeAt(i);
     if (!usuario || diferenca) return resposta({ ok: false, erro: 'credenciais' }, 401);
+    await limparTentativas(db, 'tentativas_conta', freio);
     return resposta(
       {
         ok: true,
         usuario: { id: usuario.id, nome: usuario.nome, email: usuario.email, cidade: usuario.cidade },
       },
       200,
-      { 'Set-Cookie': await criarSessao(db, usuario.id) },
+      [await criarSessao(db, usuario.id), await cookieDoAparelho(env.SAL, APARELHO, email, '/api/conta')],
     );
   } catch (erro) {
-    if (String(erro).includes('UNIQUE constraint'))
-      return resposta({ ok: false, erro: 'email_em_uso' }, 409);
+    if (String(erro).includes('UNIQUE constraint')) return resposta({ ok: false, erro: 'email_em_uso' }, 409);
     return resposta({ ok: false, erro: 'servidor' }, 500);
   }
 }

@@ -67,7 +67,7 @@ export async function onRequest({ request, env }) {
     if (envios >= 5) return resposta({ ok: false, erro: 'muitas' }, 429);
     const duplicata = await db
       .prepare(
-        'SELECT id FROM hamburguerias WHERE lower(nome)=lower(?) AND lower(cidade)=lower(?) AND estado=?',
+        "SELECT id FROM hamburguerias WHERE lower(nome)=lower(?) AND lower(cidade)=lower(?) AND estado=? AND estado_cadastro<>'recusada'",
       )
       .bind(nome, cidade, estado)
       .first();
@@ -80,8 +80,7 @@ export async function onRequest({ request, env }) {
       .run();
     return resposta({ ok: true, id: resultado.meta.last_row_id, estado: 'pendente' }, 201);
   } catch (erro) {
-    if (String(erro).includes('UNIQUE constraint'))
-      return resposta({ ok: false, erro: 'duplicata' }, 409);
+    if (String(erro).includes('UNIQUE constraint')) return resposta({ ok: false, erro: 'duplicata' }, 409);
     return resposta({ ok: false, erro: 'servidor' }, 500);
   }
 }

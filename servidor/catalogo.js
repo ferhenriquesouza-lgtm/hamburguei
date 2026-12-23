@@ -5,7 +5,6 @@ const publicadas = "FROM guia g LEFT JOIN fichas f ON f.slug=g.slug AND f.estado
 const colunas = `g.nome,g.cidade,g.uf,g.slug,(${menu}) AS menu,(${ifood}) AS ifood`;
 const ordem = 'ORDER BY (menu OR ifood) DESC,g.cidade,g.nome,g.rowid';
 
-export const todas = `SELECT ${colunas},g.busca ${publicadas} WHERE g.visivel=1 ORDER BY g.cidade,g.nome`;
 export const manuais = `SELECT id,nome,cidade,estado,endereco FROM hamburguerias
   WHERE estado_cadastro='aprovada' ORDER BY nome LIMIT 200`;
 export const minhas =
@@ -20,41 +19,40 @@ const normal = (s) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
-export async function explorar(db, { busca, inicio, pedir, rota }) {
-  const termos = normal(busca).split(' ').filter(Boolean);
-  const filtros = ['g.visivel=1'];
-  const valores = [];
-  if (termos.length) {
-    filtros.push('NOT EXISTS (SELECT 1 FROM json_each(?) t WHERE instr(g.busca,t.value)=0)');
-    valores.push(JSON.stringify(termos));
-  }
-  if (rota) {
-    filtros.push('g.slug IN (SELECT value FROM json_each(?))');
-    valores.push(JSON.stringify(rota));
-  }
-  if (pedir) filtros.push(`(${menu} OR ${ifood})`);
-  const onde = filtros.join(' AND ');
-  const pagina = inicio ? 9 : 6;
-  const consultas = [
-    db
-      .prepare(`SELECT ${colunas} ${publicadas} WHERE ${onde} ${ordem} LIMIT ? OFFSET ?`)
-      .bind(...valores, pagina, inicio),
-  ];
-  // A contagem e os cadastros manuais só são necessários na primeira página.
-  if (!inicio) {
-    const origem = pedir ? publicadas : 'FROM guia g';
-    const total = db.prepare(`SELECT count(*) AS n ${origem} WHERE ${onde}`);
-    consultas.push(valores.length ? total.bind(...valores) : total);
-    if (!rota && !pedir) consultas.push(db.prepare(manuais));
-  }
-  const [itens, total, outras] = await db.batch(consultas);
-  if (inicio) return { casas: itens.results };
-  const aprovadas = (outras?.results || []).filter((c) => {
-    const texto = normal([c.nome, c.cidade, c.estado].join(' '));
-    return termos.every((t) => texto.includes(t));
-  });
-  return { casas: itens.results, total: total.results[0].n, aprovadas };
+export async function lerIndice(db) {
+  const [casas, aprovadas] = await db.batch([
+    db.prepare(`SELECT ${colunas},g.busca ${publicadas} WHERE g.visivel=1 ${ordem}`),
+    db.prepare(manuais),
+  ]);
+  return { casas: casas.results, aprovadas: aprovadas.results };
 }
+
+const publica = ({ busca, ...casa }) => casa;
+
+export function explorar(indice, { busca, inicio, pedir, rota }) {
+  const termos = normal(busca).split(' ').filter(Boolean);
+  const naRota = rota && new Set(rota);
+  const achadas = indice.casas.filter(
+    (c) =>
+      termos.every((t) => c.busca.includes(t)) &&
+      (!naRota || naRota.has(c.slug)) &&
+      (!pedir || c.menu || c.ifood),
+  );
+  const casas = achadas.slice(inicio, inicio + (inicio ? 9 : 6)).map(publica);
+  if (inicio) return { casas };
+  const aprovadas =
+    rota || pedir
+      ? []
+      : indice.aprovadas.filter((c) => {
+          const texto = normal([c.nome, c.cidade, c.estado].join(' '));
+          return termos.every((t) => texto.includes(t));
+        });
+  return { casas, total: achadas.length, aprovadas };
+}
+
+const comparar = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+export const todas = (indice) =>
+  [...indice.casas].sort((a, b) => comparar(a.cidade, b.cidade) || comparar(a.nome, b.nome));
 
 export async function consultarCasa(db, slug, usuario) {
   const registro = await db

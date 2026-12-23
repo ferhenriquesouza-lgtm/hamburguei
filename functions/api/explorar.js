@@ -1,7 +1,8 @@
 import { explorar } from '../../servidor/catalogo.js';
+import { indice } from '../../servidor/indice.js';
 import { resposta, mesmaOrigem } from '../../servidor/sessao.js';
 
-export async function onRequest({ request, env }) {
+export async function onRequest({ request, env, waitUntil }) {
   const p = new URL(request.url).searchParams;
   const busca = p.get('q') || '';
   const inicio = Number(p.get('inicio') || 0);
@@ -11,9 +12,13 @@ export async function onRequest({ request, env }) {
   if (request.method === 'POST') {
     if (!mesmaOrigem(request)) return resposta({ erro: 'Origem inválida.' }, 403);
     rota = await request.json().catch(() => null);
-    if (!Array.isArray(rota) || rota.some((s) => typeof s !== 'string' || s.length > 250))
+    if (
+      !Array.isArray(rota) ||
+      rota.length > 500 ||
+      rota.some((s) => typeof s !== 'string' || s.length > 250)
+    )
       return invalido();
   } else if (request.method !== 'GET') return resposta({ erro: 'Método inválido.' }, 405);
-  const resultado = await explorar(env.DB, { busca, inicio, pedir: p.has('pedir'), rota });
+  const resultado = explorar(await indice(env.DB, waitUntil), { busca, inicio, pedir: p.has('pedir'), rota });
   return resposta(resultado);
 }

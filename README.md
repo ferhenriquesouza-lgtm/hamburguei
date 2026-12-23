@@ -67,7 +67,8 @@ em ordem de chegada com o botão de chamar no WhatsApp e a planilha (CSV com `;`
   `printf '%s' "$(ratoeira-chave HAMBURGUEI_ADMIN_SENHA)" | wrangler pages secret put ADMIN_SENHA --project-name hamburguei`
   (o `printf` tira a quebra de linha) e um push pra publicar. Trocar a senha derruba as sessões abertas.
 - Sessão de 30 dias num cookie assinado, só em `/api/admin`. Freio: 5 senhas erradas por endereço em
-  15 min (ou 50 no total) travam por 15 min; tabela `admin_tentativas` (migração `0002`).
+  15 min (ou 50 no total) travam por 15 min; tabela `admin_tentativas` (migração `0002`). O aparelho que já entrou
+  tem contagem própria (cookie `hb_admin_aparelho`) e não depende do limite total.
 - Página fora do Google e sem cache (`public/_headers`). Nada do formulário vira HTML na tela, e a
   planilha neutraliza célula que pareça fórmula.
 
@@ -143,3 +144,11 @@ Use Node 22.13 ou superior. Rode `npm ci` e `npm run build` ao alterar o portal.
 ### Desempenho na cópia local
 
 Chrome em 390 × 844, cinco contextos limpos por versão, latência simulada de 100 ms e download de 190.000 bytes/s. Base local com 1.001 registros do guia e um cadastro manual aprovado para teste. O primeiro cartão apareceu em mediana de 1.416 ms antes e 599 ms depois. O teste mede a inserção do link na página, sem aguardar sua foto. Os dados iniciais das consultas caíram de 176.328 para 1.015 bytes antes da compressão. As 1.001 fichas foram percorridas na ordem original. Em escala maior, medir a leitura de JSON das fichas publicadas e o custo de busca por trecho antes de ampliar a base.
+
+## Segurança • 23/12/2026
+
+- `servidor/freio.js`: limite de senha errada do admin e das contas (10 por conta em 15 min) e o aparelho reconhecido, assinado com o `SAL`. Endereço IPv6 conta por bloco /64.
+- `servidor/indice.js`: a lista pública fica 5 minutos em memória e no cache da Cloudflare. `/api/explorar` e a lista de `/api/guia` procuram nela. Aprovação no admin pode levar até 5 minutos pra aparecer na busca.
+- Migração `0008`: cadastro recusado não prende mais o CNPJ. Aplicar no D1 remoto (`npx wrangler d1 migrations apply hamburguei --remote`) antes de enviar o código.
+- A revisão em `/admin/casas` mostra antes e depois e avisa quando troca WhatsApp, cardápio, iFood ou site. O aviso "e-mail não confirmado" é fixo até existir confirmação por e-mail.
+- Pendente: limite de fotos por armazenamento, encerrar sessão do admin no servidor e confirmação de e-mail.
